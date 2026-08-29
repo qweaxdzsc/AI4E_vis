@@ -9,6 +9,8 @@ from fastapi.testclient import TestClient
 
 import api_app as api_module
 from api_app import app
+from modules.reportManage import api as report_api
+from modules.visGeometry.api import api_o3dv_representation
 from modules.visTaskManage.catalog import FUNCTIONS
 from modules.visTaskManage.parameterRegistry import normalize_and_validate, parameter_contract
 
@@ -153,7 +155,7 @@ def test_fusion_station_glb_is_profiled_and_streamed_without_conversion():
     assert profile["points"] == 1_828_671
     assert profile["cells"] == 2_658_695
 
-    response = api_module.api_o3dv_representation("A-1114")
+    response = api_o3dv_representation("A-1114")
     source = Path(response.path)
     assert source.resolve() == (Path(api_module.DATA_DIR) / "fusion_station_geometry.glb").resolve()
     with source.open("rb") as handle:
@@ -489,7 +491,7 @@ def test_miller_npz_is_a_real_temporal_physical_field_and_report_source():
 
 def test_builtin_report_export_freezes_the_current_reader_payload(tmp_path, monkeypatch):
     monkeypatch.setenv("QODER_REPORT_DB", str(tmp_path / "reader-export.sqlite3"))
-    monkeypatch.setattr(api_module, "start_export", lambda _export_id: None)
+    monkeypatch.setattr(report_api, "start_export", lambda _export_id: None)
 
     response = client.post(
         "/api/reports/rep-miller-tokamak-timeseries/exports",

@@ -8,14 +8,81 @@ from __future__ import annotations
 
 import uuid
 
-from fastapi import APIRouter, Body, HTTPException
+from fastapi import APIRouter, Body, HTTPException, Request
 
 from . import append_version, create_spec, get_version, list_specs, list_versions
-from .catalog import FUNCTIONS, KINDS, canonical_function, function_response
+from .catalog import FUNCTIONS, KINDS, canonical_function, catalog_response, function_response
 from .parameterRegistry import enrich_function
+from modules.visDatasets import build_example, ensure_builtin_artifacts, get_artifact, recommend_artifact
+from .examples import CASES, example_payload
 
 
 router = APIRouter(tags=["visTaskManage"])
+
+
+@router.get("/api/catalog")
+def api_catalog() -> dict:
+    """返回 5 家族、19 语义类型、23 方法及其可运行案例摘要。"""
+
+    ensure_builtin_artifacts()
+
+    def example_entry(artifact_id: str) -> dict:
+        """把案例标识转换为目录使用的公开摘要。"""
+
+        case = CASES.get(artifact_id)
+        if case is not None:
+            return {
+                "id": case["id"], "name": case["name"],
+                "case_type": case["case_type"], "case_type_label": case["case_type_label"],
+            }
+        try:
+            artifact = get_artifact(artifact_id)
+        except KeyError:
+            return {"id": artifact_id, "name": artifact_id, "case_type": "generated-demo", "case_type_label": "确定性生成演示"}
+        return {
+            "id": artifact_id, "name": artifact["name"],
+            "case_type": "file-fixture", "case_type_label": "文件型工程案例",
+        }
+
+    payload = catalog_response()
+    payload["kinds"] = [
+        {**kind, "examples": [example_entry(artifact_id) for artifact_id in kind["example_ids"]]}
+        for kind in payload["kinds"]
+    ]
+    return payload
+
+
+@router.get("/api/examples/{artifact_id}")
+def api_example(artifact_id: str, request: Request, recommendation_id: str | None = None) -> dict:
+    """返回确定性生成案例，或根据真实文件画像生成可运行案例。"""
+
+    ensure_builtin_artifacts()
+    try:
+        stored = get_artifact(artifact_id)
+        dynamic_builtin = {"A-1027", "A-1028", "A-1029", "A-1030", "A-1031", "A-1032", "A-1033", "A-1108", "A-1114", "A-1115"}
+        if stored["source"] in {"uploaded", "gs-fixture"} or artifact_id in dynamic_builtin:
+            return build_example(artifact_id, str(request.base_url), recommendation_id)
+        if artifact_id in CASES:
+            return example_payload(artifact_id, str(request.base_url))
+        return build_example(artifact_id, str(request.base_url), recommendation_id)
+    except KeyError as exc:
+        if artifact_id not in CASES:
+            raise HTTPException(404, f"未知案例 Artifact: {artifact_id}") from exc
+        return example_payload(artifact_id, str(request.base_url))
+
+
+@router.get("/api/artifact/{artifact_id}/recommend")
+def api_recommend(artifact_id: str, function_id: str | None = None) -> dict:
+    """返回指定数据资产的推荐，允许按方法标识选择候选。"""
+
+    return recommend_artifact(artifact_id, function_id=function_id)
+
+
+@router.get("/api/artifacts/{artifact_id}/recommendations")
+def api_artifact_recommendations(artifact_id: str) -> dict:
+    """返回数据资产的完整确定性推荐候选集合。"""
+
+    return recommend_artifact(artifact_id)
 
 
 def _validate_spec_payload(payload: dict) -> dict:
