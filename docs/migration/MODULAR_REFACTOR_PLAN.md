@@ -84,3 +84,19 @@
 - 后端模块测试、完整契约测试、前端架构测试、Vitest、生产构建和关键Playwright E2E通过。
 - 5个数据家族、19种语义类型、23种方法、O3DV、Trame九类场景、VisualizationSpec、报告编排与导出可用。
 - 数据库完整性为 `ok`，记录数和索引与迁移前基线一致；新写入只保存 `storage_key`。
+
+## 执行记录
+
+> 本节记录已经由代码和测试证实的状态；未完成项不能仅因目录存在而标记完成。
+
+- 已建立重构前 Git 恢复点和三次模块迁移提交；旧源码删除均可从 Git 恢复。
+- `visDatasets`、`visIO`、`visTaskManage`、`visConvertor`、`visPhysField` 已迁移并通过各自模块测试。
+- `reportManage` 与 `reportDesigner` 已分离：文档骨架、校验、草稿读取及乐观锁更新归
+  `reportDesigner`，报告实体、不可变版本和导出任务归 `reportManage`；报告与 Quarto 组合测试
+  结果为 `10 passed, 1 skipped`。
+- 前端业务页面已进入一级模块，旧 `src/pages` 页面、`pages/v2` 兼容门面和 `App 2.jsx` 已在
+  引用归零后删除。
+- 前端测试环境固定为兼容 Node 20 的 `jsdom 26.1.0`；删除旧页面后架构检查通过、Vitest
+  `11 passed`、生产构建通过。
+- 当前待完成：拆除 `api_app.py` 上帝入口、迁移报告/Quarto根文件、补齐其余一级模块实现与测试、
+  删除 `react-vite` 兼容链接、更新便携清单与文档、运行全量后端/前端/Playwright/SQLite验收。
