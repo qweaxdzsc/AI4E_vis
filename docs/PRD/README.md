@@ -1,6 +1,6 @@
 # AI4E_Vis PRD 索引
 
-产品需求以用户确认和本目录文档为准，代码结构与文件职责由 [`.context/index.md`](../../.context/index.md) 导航。十二个一级模块与同名 PRD 一一对应，不能用代码现状反推需求。
+产品需求以用户确认和本目录文档为准，代码结构与文件职责由 [`.context/index.md`](../../.context/index.md) 导航。十三级一级模块与同名 PRD 一一对应，不能用代码现状反推需求。
 
 当前本轮只调整开发治理，不改变产品功能，因此记录在 [`CHANGELOG.md`](CHANGELOG.md)。以后每次代码修改至少更新：
 
@@ -10,6 +10,7 @@
 
 | 一级模块 | PRD 文件 |
 | --- | --- |
+| `dataAssets` | [`dataAssets.md`](dataAssets.md) |
 | `visTaskManage` | [`visTaskManage.md`](visTaskManage.md) |
 | `visGeometry` | [`visGeometry.md`](visGeometry.md) |
 | `visDatasets` | [`visDatasets.md`](visDatasets.md) |

@@ -10,15 +10,20 @@
 | `GET /api/health` | `server` | API、目录修订和内置资产健康 |
 | `GET /api/renderer-health` | `server` + Infrastructure | ECharts、Perspective、O3DV、Trame 技术可达性 |
 
-## `visDatasets`
+## `dataAssets`
 
 | 路径组 | 作用 |
 | --- | --- |
 | `GET /api/artifacts`、`GET /api/artifacts/{artifact_id}` | 资产列表与详情 |
-| `GET /api/artifact/{artifact_id}/parse`、`POST .../analyze` | 解析画像与显式分析 |
 | `PATCH /api/artifacts/{artifact_id}/classification` | 分类修正与版本历史 |
 | `GET /api/artifact/{artifact_id}/file/{file_name}` | 白名单原始文件读取 |
 | `POST /api/artifacts`、`POST /api/upload` | 批量上传与旧单文件兼容入口 |
+
+## `visDatasets`
+
+| 路径组 | 作用 |
+| --- | --- |
+| `GET /api/artifact/{artifact_id}/parse`、`POST .../analyze` | 解析画像、质量检测与显式分析 |
 | `GET /api/gs-fixture/{relative_path:path}` | G-S fixture 受控读取 |
 
 ## `visTaskManage`

@@ -2,7 +2,7 @@
 
 ## 目标与完成定义
 
-前后端以十二个一级业务模块为限界上下文。完成不是“建立空目录”，而是同时满足：
+前后端以十三级一级业务模块为限界上下文。第十三级`dataAssets`是数据恢复后确认的独立资产域；完成不是“建立空目录”，而是同时满足：
 
 1. 真实实现、Router、Application、Domain、Repository、SQL、Page、API和业务Component进入所属模块。
 2. Server与App只通过模块公开门面注册，不直接引用模块内部实现。
@@ -23,37 +23,39 @@
 
 ### 批次一：持久化模块
 
-1. `visDatasets`
-   - 将 `artifact_store.py` 中 `artifacts`、`artifact_classification_history` 的表、SQL和映射迁入模块Repository。
-   - 解析、上传、SHA-256去重、画像、检测与分类修正进入模块Application/Domain。
-   - 测试：临时SQLite迁移、上传去重、详情、画像、分类历史和API契约。
-2. `visIO`
+1. `dataAssets`
+   - 拥有`artifacts`、`artifact_classification_history`、上传、SHA-256去重、列表/详情、分类版本和原始文件定位。
+   - 测试：临时SQLite、上传去重、详情、分类历史、文件落盘和API契约。
+2. `visDatasets`
+   - 拥有格式解析、画像、检测、统计和内容查看；分析结果只通过`dataAssets`公开门面写回。
+   - 测试：格式注册、画像、体检、显式分析和跨模块接入。
+3. `visIO`
    - 将 `artifact_visualizations` 的SQL、表现清单、保存和查询迁入模块Repository。
    - 测试：创建、查询、冲突、表现更新、VisualizationSpec引用和API契约。
-3. `visTaskManage`
+4. `visTaskManage`
    - 完成VisualizationSpec Repository接管；推荐、参数Schema、默认值和乐观锁进入模块。
    - 测试：23方法、动态参数、创建版本、过期基线冲突和工作台路由。
-4. `reportManage`
+5. `reportManage`
    - 迁移报告实体、冻结版本、复制和导出任务SQL。
    - 测试：CRUD、冻结、复制、导出状态、版本读取和报告API。
-5. `reportDesigner`
+6. `reportDesigner`
    - 迁移草稿、文档校验、布局与历史操作相关持久化。
    - 测试：草稿修订冲突、文档校验、冻结前编排和编辑路由。
 
 ### 批次二：可视化与转换模块
 
-6. `visGeometry`：几何解析、O3DV表现、结构树与视角适配；测试PLY/OBJ/GLB/VTU表现和降级。
-7. `visFigure`：PNG/JPG解析与预览；测试格式、尺寸、静态表现和错误输入。
-8. `visConvertor`：迁移 `geo_conversion.py`；测试现有VTK兼容几何到GLB及失败诊断。
-9. `visPhysField`：迁移Trame场景与Miller时序到三个二级业务模块，共享一级Trame会话。
+7. `visGeometry`：几何解析、O3DV表现、结构树与视角适配；测试PLY/OBJ/GLB/VTU表现和降级。
+8. `visFigure`：PNG/JPG解析与预览；测试格式、尺寸、静态表现和错误输入。
+9. `visConvertor`：迁移 `geo_conversion.py`；测试现有VTK兼容几何到GLB及失败诊断。
+10. `visPhysField`：迁移Trame场景与Miller时序到三个二级业务模块，共享一级Trame会话。
    - 测试九类场景注册、Miller时序、拓扑复用、二级模块禁止项和旧深链接。
-10. `visEngine`：仅接收从物理场中提取的纯VTK/数值内核、缓存和性能代码。
+11. `visEngine`：仅接收从物理场中提取的纯VTK/数值内核、缓存和性能代码。
     - 测试纯函数、缓存淘汰、抽样边界以及禁止FastAPI/Trame Server/SQLite依赖。
 
 ### 批次三：集成模块
 
-11. `automation`：脚本模型、保存和公开用例；未实现能力保持明确状态，不伪造完成。
-12. `MCP`：只封装其他一级模块公开接口；测试工具Schema与禁止访问内部Repository。
+12. `automation`：脚本模型、保存和公开用例；未实现能力保持明确状态，不伪造完成。
+13. `MCP`：只封装其他一级模块公开接口；测试工具Schema与禁止访问内部Repository。
 
 ## 前端迁移与模块测试
 
@@ -79,7 +81,7 @@
 
 ## 最终验收
 
-- 十二个后端模块全部由Server模块注册；前端只保留有UI的模块。
+- 十三级后端模块全部由Server模块注册；前端只保留有UI或公开前端能力的模块。
 - 旧生产源码引用为零，旧兼容文件删除。
 - 后端模块测试、完整契约测试、前端架构测试、Vitest、生产构建和关键Playwright E2E通过。
 - 5个数据家族、19种语义类型、23种方法、O3DV、Trame九类场景、VisualizationSpec、报告编排与导出可用。
@@ -89,6 +91,7 @@
 
 > 本节记录已经由代码和测试证实的状态；未完成项不能仅因目录存在而标记完成。
 
+- `dataAssets`已从`visDatasets`拆出资产表、上传和资产页面；`visDatasets`保留解析与体检。跨模块组合58项、后端最终全量89项、前端13项契约与生产构建通过，SQLite表与公开URL未改名。
 - 已建立重构前 Git 恢复点和逐批模块迁移提交；旧源码删除均可从 Git 恢复。
 - `visDatasets`、`visIO`、`visTaskManage`、`visConvertor`、`visPhysField` 已迁移并通过各自模块测试。
 - `reportManage` 与 `reportDesigner` 已分离：文档骨架、校验、草稿读取及乐观锁更新归

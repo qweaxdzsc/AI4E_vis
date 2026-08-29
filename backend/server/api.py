@@ -1,6 +1,6 @@
 """AI4E_Vis FastAPI 进程装配入口。
 
-Server 只创建应用、配置跨域、注册十二个一级模块 Router，并暴露技术健康检查。
+Server只创建应用、配置跨域、注册十三级一级模块Router，并暴露技术健康检查。
 业务规则、SQL、文件解析和渲染逻辑全部留在所属模块或 Infrastructure。
 """
 
@@ -13,12 +13,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from infrastructure.config import REPOSITORY_ROOT
 from infrastructure.observability.health import renderer_health
+from modules.dataAssets import list_artifacts
+from modules.dataAssets.api import router as data_assets_router
 from modules.MCP.api import router as mcp_router
 from modules.automation.api import router as automation_router
 from modules.reportDesigner.api import router as report_designer_router
 from modules.reportManage.api import router as report_manage_router
 from modules.visConvertor.api import router as vis_convertor_router
-from modules.visDatasets import ensure_builtin_artifacts, list_artifacts
+from modules.visDatasets import ensure_builtin_artifacts
 from modules.visDatasets.api import router as vis_datasets_router
 from modules.visFigure.api import router as vis_figure_router
 from modules.visGeometry.api import router as vis_geometry_router
@@ -60,6 +62,7 @@ def api_renderer_health() -> dict:
 
 for module_router in (
     health_router,
+    data_assets_router,
     vis_task_manage_router,
     vis_geometry_router,
     vis_datasets_router,

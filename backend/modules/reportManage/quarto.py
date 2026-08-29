@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from modules.visDatasets import get_artifact
+from modules.dataAssets import get_artifact
 from modules.visIO import get_visualization
 from modules.visConvertor import convert_to_glb
 from modules.reportManage import get_export, get_report_version

@@ -19,6 +19,7 @@ var/
 
 - 公共连接、WAL、外键和事务：`infrastructure/persistence`。
 - 业务表、SQL、索引与映射：所属一级模块 Repository。
+- `dataAssets`独占`artifacts`、分类历史和上传文件落盘；`visDatasets`只通过其公开门面保存分析结果。
 - Router、Server 和 `visEngine` 禁止直接执行 SQL；新表必须带模块前缀。
 - 测试必须通过环境变量指向临时数据库，禁止写真实 `var/db`。
 

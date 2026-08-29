@@ -1,12 +1,12 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { App as AntApp, Avatar, Badge, Button, ConfigProvider, Result, Skeleton, theme, Tooltip } from 'antd';
+import { App as AntApp, Avatar, Button, ConfigProvider, Result, Skeleton, theme, Tooltip } from 'antd';
 import zhCN from 'antd/locale/zh_CN';
 import {
   BellOutlined, BulbOutlined, CodeOutlined, DatabaseOutlined, FileTextOutlined,
   MenuOutlined, QuestionCircleOutlined, SyncOutlined
 } from '@ant-design/icons';
 import { HashRouter, Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArtifactDetailPage as ArtifactDetail, DataAssetsPage as DataAssets } from './modules/visDatasets/index.js';
+import { ArtifactDetailPage as ArtifactDetail, DataAssetsPage as DataAssets } from './modules/dataAssets/index.js';
 import { runningTasks, workspace } from './app/workspace.js';
 
 // 应用壳只从模块index.js加载业务页面，避免跨模块访问内部文件。
@@ -22,7 +22,7 @@ const navItems = [
   { key: 'assets', label: '数据资产', mobileLabel: '资产', icon: DatabaseOutlined, to: '/' },
   { key: 'recommendations', label: '可视化推荐', mobileLabel: '推荐', icon: BulbOutlined, to: '/recommendations/scalar' },
   { key: 'specs', label: '方法与配置', mobileLabel: '方法配置', icon: CodeOutlined, to: '/specs' },
-  { key: 'reports', label: '报告中心', mobileLabel: '报告', icon: FileTextOutlined, to: '/reports', count: 6 }
+  { key: 'reports', label: '报告中心', mobileLabel: '报告', icon: FileTextOutlined, to: '/reports' }
 ];
 
 function readSeedTokens() {
@@ -97,13 +97,13 @@ function Shell() {
   const active = location.pathname.startsWith('/recommendations') || location.pathname.startsWith('/examples') ? 'recommendations' : location.pathname.startsWith('/specs') ? 'specs' : location.pathname.startsWith('/reports') ? 'reports' : 'assets';
   const pageLabel = navItems.find((item) => item.key === active)?.label;
   return <div className="v2-shell">
-    <aside className={`v2-sidebar ${mobileMenu ? 'is-open' : ''}`}><Brand /><nav aria-label="主导航">{navItems.map((item) => { const Icon = item.icon; return <Link key={item.key} className={active === item.key ? 'is-active' : ''} to={item.to} onClick={() => setMobileMenu(false)}><Icon /><span>{item.label}</span>{item.count ? <Badge count={item.count} size="small" /> : null}</Link>; })}</nav><div className="v2-storage"><span>存储用量</span><strong>{workspace.storageUsedGB} / {workspace.storageQuotaGB} GB</strong><i><b style={{ width: `${workspace.storageUsedGB / workspace.storageQuotaGB * 100}%` }} /></i></div></aside>
+    <aside className={`v2-sidebar ${mobileMenu ? 'is-open' : ''}`}><Brand /><nav aria-label="主导航">{navItems.map((item) => { const Icon = item.icon; return <Link key={item.key} className={active === item.key ? 'is-active' : ''} to={item.to} onClick={() => setMobileMenu(false)}><Icon /><span>{item.label}</span></Link>; })}</nav><div className="v2-storage"><span>存储用量</span><strong>{workspace.storageUsedGB} / {workspace.storageQuotaGB} GB</strong><i><b style={{ width: `${workspace.storageUsedGB / workspace.storageQuotaGB * 100}%` }} /></i></div></aside>
     {mobileMenu ? <button className="mobile-scrim" aria-label="关闭导航" onClick={() => setMobileMenu(false)} /> : null}
     <div className="v2-main-column">
       <header className="v2-topbar"><button className="mobile-menu-button" aria-label="打开导航" onClick={() => setMobileMenu(true)}><MenuOutlined /></button><div className="mobile-brand"><Brand /></div><div className="v2-workspace"><strong>{pageLabel}</strong><span>{workspace.id} · 租户工作区</span></div><div className="v2-top-actions"><Button className="task-button" icon={<SyncOutlined spin />}><b>{runningTasks.length}</b> 个任务进行中</Button><Tooltip title="通知"><Button type="text" aria-label="通知" icon={<BellOutlined />} /></Tooltip><Tooltip title="帮助"><Button type="text" aria-label="帮助" icon={<QuestionCircleOutlined />} /></Tooltip><Avatar size={30}>原</Avatar><span className="user-name">{workspace.user}</span></div></header>
       <main ref={contentRef} className="v2-content"><Suspense fallback={<div className="workspace-page"><Skeleton active paragraph={{ rows: 10 }} /></div>}><WorkspaceRoutes /></Suspense></main>
     </div>
-    <nav className="mobile-bottom-nav" aria-label="移动端主导航">{navItems.map((item) => { const Icon = item.icon; return <Link key={item.key} className={active === item.key ? 'is-active' : ''} to={item.to}><Icon /><span>{item.mobileLabel}</span>{item.count ? <Badge count={item.count} size="small" /> : null}</Link>; })}</nav>
+    <nav className="mobile-bottom-nav" aria-label="移动端主导航">{navItems.map((item) => { const Icon = item.icon; return <Link key={item.key} className={active === item.key ? 'is-active' : ''} to={item.to}><Icon /><span>{item.mobileLabel}</span></Link>; })}</nav>
   </div>;
 }
 

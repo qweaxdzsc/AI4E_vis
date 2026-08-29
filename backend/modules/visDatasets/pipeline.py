@@ -26,7 +26,7 @@ from modules.visTaskManage.catalog import FUNCTIONS, KINDS, canonical_function
 from modules.visTaskManage.examples import CASES
 from modules.visTaskManage.parameterRegistry import enrich_recommendations, normalize_and_validate
 
-from .repository import (
+from modules.dataAssets import (
     get_artifact, list_artifacts as stored_artifacts, save_analysis,
     save_analysis_error, upsert_artifact,
 )
@@ -1197,10 +1197,22 @@ def build_example(
     return _example_for_stored(artifact_id, base_url, recommendation_id, parameters)
 
 
-def resolve_artifact_file(artifact_id: str) -> tuple[dict, str]:
-    """解析数据资产登记信息与真实文件路径，供公开模块协作使用。"""
+def artifact_to_public_dto(item: dict) -> dict:
+    """把数据资产记录转换为数据集查看页面使用的稳定DTO。"""
 
-    return _resolve(artifact_id)
+    return _public_artifact(item)
+
+
+def supported_upload_formats() -> dict[str, str]:
+    """返回解析管线当前接受的上传扩展名与格式映射副本。"""
+
+    return dict(FORMAT_BY_EXTENSION)
+
+
+def supported_kind_names() -> tuple[str, ...]:
+    """返回允许用户声明的数据语义类型名称。"""
+
+    return tuple(FAMILY_BY_KIND)
 
 
 def _size_label(size: int) -> str:

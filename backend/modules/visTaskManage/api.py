@@ -13,7 +13,8 @@ from fastapi import APIRouter, Body, HTTPException, Request
 from . import append_version, create_spec, get_version, list_specs, list_versions
 from .catalog import FUNCTIONS, KINDS, canonical_function, catalog_response, function_response
 from .parameterRegistry import enrich_function
-from modules.visDatasets import build_example, ensure_builtin_artifacts, get_artifact, recommend_artifact
+from modules.dataAssets import get_artifact
+from modules.visDatasets import build_example, ensure_builtin_artifacts, recommend_artifact
 from .examples import CASES, example_payload
 
 

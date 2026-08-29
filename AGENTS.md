@@ -22,7 +22,7 @@ backend/.venv/bin/python run_project.py start
 ## 修改前后的强制链路
 
 1. 修改前从 [`.context/index.md`](.context/index.md) 找到所属一级模块，完整阅读相关 PRD、前端页面/调用方、API、Application、Domain、Repository、持久化和测试链路；不得只看报错文件或单个函数。
-2. 实现时保持十二个一级业务模块高内聚。跨后端模块只用目标 `__init__.py`，跨前端模块只用目标 `index.js`；二级物理场模块共享一级 Router、Repository、Store 与 Trame 基座。
+2. 实现时保持十三级一级业务模块高内聚。`dataAssets`拥有资产登记、上传、文件和`artifacts`表，`visDatasets`拥有解析、画像、体检和内容查看；跨后端模块只用目标 `__init__.py`，跨前端模块只用目标 `index.js`。
 3. 每次修改必须同步对应 `.context` 文件、[`docs/PRD/`](docs/PRD/) 中的模块需求或变更记录，以及对应测试用例。新增、删除、移动文件时必须同步文件索引和职责。
 4. 发现、复现或修复错误时，立即在根 [`error.log`](error.log) 记录日期、链路、现象、根因、修复和验证；不得记录密钥、用户数据或大段堆栈。
 5. 每个 Python、JS、JSX 和 CSS 文件必须有中文文件头；公开 Python 项必须有中文 Docstring，导出前端项必须有中文 JSDoc，复杂分支、SQL、Effect 和性能取舍必须解释原因。

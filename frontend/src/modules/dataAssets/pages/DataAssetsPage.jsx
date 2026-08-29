@@ -1,4 +1,4 @@
-/** 数据资产列表路由页；过渡期复用已验证页面，业务归属已收口到visDatasets。 */
+/** 数据资产一级模块的列表路由页。 */
 
 import DataAssets from './DataAssets.jsx';
 

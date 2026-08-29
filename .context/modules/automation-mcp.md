@@ -6,7 +6,7 @@
 
 ## `MCP`
 
-[`backend/modules/MCP/`](../../backend/modules/MCP/) 只把十二个一级模块已经公开的应用操作描述为 MCP 工具。它不能直接导入其他模块 Repository、SQL、私有 Domain，也不能把 `visEngine` 内核暴露成绕过业务校验的工具。
+[`backend/modules/MCP/`](../../backend/modules/MCP/) 只把十三级一级模块已经公开的应用操作描述为 MCP 工具。它不能直接导入其他模块 Repository、SQL、私有 Domain，也不能把 `visEngine` 内核暴露成绕过业务校验的工具。
 
 两者当前没有独立前端模块，也没有正式 HTTP 路由；未来若增加入口，应先明确是脚本业务、MCP 协议还是 Server 装配，并同步 API 注册表。
 

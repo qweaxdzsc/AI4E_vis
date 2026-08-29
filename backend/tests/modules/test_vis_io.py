@@ -1,6 +1,6 @@
 """visIO模块Repository接入测试，验证其与数据集外键协作。"""
 
-from modules.visDatasets import repository as dataset_repository
+from modules.dataAssets import repository as dataset_repository
 from modules.visIO import repository
 
 

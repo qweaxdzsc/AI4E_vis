@@ -11,6 +11,7 @@
 - 一级模块可以按实际规模选择 `model.js`、`api.js`、`hooks/`、`components/` 和 `pages/`，禁止为了目录对称创建空文件。
 - `module.js` 只声明路由、导航和权限元数据；`index.js` 是其他模块唯一允许导入的公开门面。
 - 跨模块不得导入目标模块的内部 Page、Component、Hook、Model 或 API 文件。
+- `dataAssets`拥有数据资产页面、上传和资产API；`visDatasets`拥有解析、画像和体检能力，两者必须分别通过`index.js`协作。
 
 ## 页面与业务对象
 

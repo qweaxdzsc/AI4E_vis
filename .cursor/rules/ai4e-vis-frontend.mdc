@@ -10,6 +10,7 @@ alwaysApply: false
 - 使用 JavaScript/JSX、React 18、Vite 5、Ant Design；依赖由 `frontend/package.json` 和 `package-lock.json` 管理，不擅自改 TypeScript 或替换框架。
 - 业务第一层固定为 `frontend/src/modules/<一级模块>`；禁止恢复全局业务 pages、api、Store、Components 或 Hooks。
 - `index.js` 是跨模块唯一门面；`module.js` 只定义路由/导航；`api.js` 集中 Endpoint、请求和 DTO 转换，不另建 `url.js`。
+- 数据资产列表/详情/API归`dataAssets`；`visDatasets`只暴露解析、画像和体检能力。资产详情组合数据集分析和任务推荐时只能导入两个目标模块的`index.js`。
 - Page 只编排业务区；Hook 编排 Query、Command 和副作用；业务 Component 通过 Props/事件协作，不直接请求 API。
 - 无业务含义的 HTTP、运行时、Renderer、通用 Hook 与组件放 `infrastructure`；Infrastructure 不得导入业务模块。
 - O3DV 继续负责几何，Trame + VTK 继续负责物理场；`visPhysField/modules/*` 共享一级 API、Provider、Store、路由和 Trame 连接，禁止二级 `api.js/module.js/index.js`。

@@ -21,7 +21,7 @@ class BackendModule:
 
 
 _NO_FRONTEND = {"visConvertor", "MCP", "visEngine"}
-_PERSISTENT = {"visTaskManage", "visDatasets", "visPhysField", "visIO", "automation", "reportManage", "reportDesigner"}
+_PERSISTENT = {"dataAssets", "visTaskManage", "visPhysField", "visIO", "automation", "reportManage", "reportDesigner"}
 
 MODULE_REGISTRY = tuple(
     BackendModule(name=name, has_frontend=name not in _NO_FRONTEND, has_persistence=name in _PERSISTENT)
@@ -30,6 +30,6 @@ MODULE_REGISTRY = tuple(
 
 
 def module_names() -> tuple[str, ...]:
-    """返回按架构约定排序的十二个模块名，供健康检查和测试使用。"""
+    """返回按架构约定排序的十三级模块名，供健康检查和测试使用。"""
 
     return tuple(module.name for module in MODULE_REGISTRY)

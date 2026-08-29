@@ -7,10 +7,10 @@
 | 文件 | 作用 |
 | --- | --- |
 | [`src/main.jsx`](../../frontend/src/main.jsx) | React DOM 启动入口 |
-| [`src/App.jsx`](../../frontend/src/App.jsx) | 应用壳、HashRouter 与模块页面装配 |
+| [`src/App.jsx`](../../frontend/src/App.jsx) | 应用壳、HashRouter 与模块页面装配；不硬编码报告等业务数量 |
 | [`src/qoder-design-runtime.jsx`](../../frontend/src/qoder-design-runtime.jsx) | 设计画布运行时桥接 |
 | [`src/styles.css`](../../frontend/src/styles.css) | 应用级基础样式与主题覆盖 |
-| [`app/moduleRegistry.js`](../../frontend/src/app/moduleRegistry.js) | 只消费一级模块 `index.js` 的注册表 |
+| [`app/moduleRegistry.js`](../../frontend/src/app/moduleRegistry.js) | 只消费一级模块 `index.js` 的注册表；包含dataAssets与visDatasets独立条目 |
 | [`app/workspace.js`](../../frontend/src/app/workspace.js) | 工作区级无业务状态组合 |
 
 ## 公共 Components、Hooks 与 HTTP

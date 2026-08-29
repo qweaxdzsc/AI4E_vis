@@ -1,6 +1,7 @@
 """几何可视化及 O3DV 派生表现的 HTTP 适配层。
 
-几何模块通过 visDatasets 公开门面取得源文件，通过 visConvertor 公开门面生成 GLB；
+几何模块通过dataAssets公开门面取得源文件，通过visDatasets完成内容分析，再由
+visConvertor公开门面生成GLB；
 派生文件写入统一运行目录，不在源码树建立缓存、Server 或业务数据库。
 """
 
@@ -10,10 +11,9 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 
 from infrastructure.config import runtime_paths
+from modules.dataAssets import get_artifact, resolve_data_asset_file
 from modules.visConvertor import convert_to_glb
-from modules.visDatasets import (
-    analyze_artifact, ensure_builtin_artifacts, get_artifact, resolve_artifact_file,
-)
+from modules.visDatasets import analyze_artifact, ensure_builtin_artifacts
 
 
 router = APIRouter(tags=["visGeometry"])
@@ -34,7 +34,7 @@ def api_o3dv_representation(artifact_id: str) -> FileResponse:
     inferred_kind = (stored.get("profile") or {}).get("inferred_kind") or stored.get("detected_kind")
     if inferred_kind != "mesh":
         raise HTTPException(404, f"Artifact 没有 O3DV 表示: {artifact_id}")
-    _, source_path = resolve_artifact_file(artifact_id)
+    _, source_path = resolve_data_asset_file(artifact_id)
     source = Path(source_path)
     if not source.exists():
         raise HTTPException(404, f"源模型不存在: {artifact_id}")

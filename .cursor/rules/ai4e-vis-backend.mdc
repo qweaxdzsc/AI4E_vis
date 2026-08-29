@@ -10,6 +10,7 @@ alwaysApply: false
 - 使用 Python 3.11+（推荐 3.13）、FastAPI、SQLite、Trame、VTK；依赖只写 `backend/requirements.txt`，不得私建第二套依赖清单。
 - 业务只放 `backend/modules/<一级模块>`；进程装配归 `server`，无业务技术基座归 `infrastructure`。
 - 跨模块只能导入目标模块 `__init__.py`；禁止访问其他模块 Repository、SQL、内部 Domain。小模块按需分层，不制造空壳。
+- `dataAssets`独占资产登记、上传、原始文件、`artifacts`与分类历史；`visDatasets`只做解析、画像、体检、统计和内容查看，不得重建资产Repository。
 - Router 只做 HTTP 适配；Application 编排用例和事务；Domain 保存纯规则；Repository 独占模块表、SQL 和映射，并复用 `infrastructure.persistence`。
 - `visPhysField/modules/*` 共享一级 Router、Application、Repository、SQLite 与 Trame 会话；禁止二级 Router、Repository、Server、端口。
 - `visEngine` 只允许 VTK/数值内核、缓存和性能原语，禁止 FastAPI、Trame Server、URL、SQLite、任务、资产和报告语义。

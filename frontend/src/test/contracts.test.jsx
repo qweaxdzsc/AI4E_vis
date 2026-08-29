@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import App from '../App.jsx';
 import { API_BASE } from '../infrastructure/http/client.js';
+import { FRONTEND_MODULES } from '../app/moduleRegistry.js';
 import { fallbackCatalog, fallbackFunctions, fallbackSpecs } from '../modules/visTaskManage/fallback.js';
 import { UI_TERMS } from '../modules/visTaskManage/terminology.js';
 import {
@@ -16,6 +17,14 @@ afterEach(() => {
 });
 
 describe('visualization registry contract', () => {
+  it('registers dataAssets and visDatasets as separate bounded contexts', () => {
+    const names = FRONTEND_MODULES.map((module) => module.name);
+    expect(names).toContain('dataAssets');
+    expect(names).toContain('visDatasets');
+    expect(FRONTEND_MODULES.find((module) => module.name === 'dataAssets').routes).toEqual(['/', '/assets/:artifactId']);
+    expect(FRONTEND_MODULES.find((module) => module.name === 'visDatasets').routes).toEqual([]);
+  });
+
   it('uses one unambiguous set of interface terms', () => {
     expect(UI_TERMS).toEqual({
       artifact: '数据资产',
@@ -65,6 +74,15 @@ describe('backend transport contract', () => {
 });
 
 describe('hash routes', () => {
+  it('does not hard-code report business counts in the application shell', () => {
+    window.location.hash = '#/reports';
+    render(<App />);
+    // Ant Design 图标会参与无障碍名称计算，因此这里同时覆盖桌面端和移动端导航文本。
+    const reportLinks = screen.getAllByRole('link', { name: /报告中心|报告$/ });
+    expect(reportLinks.length).toBeGreaterThan(0);
+    expect(reportLinks.every((link) => !link.textContent.includes('6'))).toBe(true);
+  });
+
   it('renders three readable catalog counters without exposing an internal revision', async () => {
     window.location.hash = '#/recommendations/field';
     render(<App />);

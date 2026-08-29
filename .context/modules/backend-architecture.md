@@ -1,6 +1,6 @@
 # 后端 Server 与 Infrastructure 文件索引
 
-调用方向：`server.api → modules.<module>.api → application → domain/repository/adapters`；Repository 再使用 Infrastructure。十二个业务模块逐文件见 [总索引](../index.md)。
+调用方向：`server.api → modules.<module>.api → application → domain/repository/adapters`；Repository 再使用 Infrastructure。十三级业务模块逐文件见 [总索引](../index.md)。
 
 ## Server
 
@@ -8,7 +8,7 @@
 | --- | --- |
 | [`server/__init__.py`](../../backend/server/__init__.py) | Server 包声明 |
 | [`server/api.py`](../../backend/server/api.py) | FastAPI 唯一装配入口、Router 注册与技术健康 |
-| [`server/moduleRegistry.py`](../../backend/server/moduleRegistry.py) | 十二模块能力元数据和注册顺序 |
+| [`server/moduleRegistry.py`](../../backend/server/moduleRegistry.py) | 十三级模块能力元数据和注册顺序 |
 | [`server/trame.py`](../../backend/server/trame.py) | Trame 进程级技术装配入口，不含物理场业务 |
 | [`run_project.py`](../../run_project.py) | 三服务统一启动、健康探测和旧 API 入口拒绝策略 |
 

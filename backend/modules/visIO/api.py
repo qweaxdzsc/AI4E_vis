@@ -14,7 +14,8 @@ from typing import Any
 
 from fastapi import APIRouter, Body, HTTPException, Request
 
-from modules.visDatasets import build_example, get_artifact, recommend_artifact
+from modules.dataAssets import get_artifact
+from modules.visDatasets import build_example, recommend_artifact
 from modules.visTaskManage import list_versions, save_visualization_spec, validate_visualization_parameters
 
 from . import create_visualization, get_visualization, list_visualizations

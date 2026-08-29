@@ -12,10 +12,11 @@
 | PRD | [`docs/PRD/README.md`](../docs/PRD/README.md) 与 [`docs/PRD/CHANGELOG.md`](../docs/PRD/CHANGELOG.md) |
 | 数据、日志与埋点 | 运行目录 `var/`；规则见 [`storage-observability.md`](modules/storage-observability.md) |
 
-## 十二个一级模块文件入口
+## 十三级一级模块文件入口
 
 | 模块 | 后端位置 | 前端位置 | PRD | 逐文件索引/二级索引 |
 | --- | --- | --- | --- | --- |
+| `dataAssets` | [`backend/modules/dataAssets/`](../backend/modules/dataAssets/) | [`frontend/src/modules/dataAssets/`](../frontend/src/modules/dataAssets/) | [`dataAssets.md`](../docs/PRD/dataAssets.md) | [`模块索引`](modules/dataAssets.md) |
 | `visTaskManage` | [`backend/modules/visTaskManage/`](../backend/modules/visTaskManage/) | [`frontend/src/modules/visTaskManage/`](../frontend/src/modules/visTaskManage/) | [`visTaskManage.md`](../docs/PRD/visTaskManage.md) | [`模块索引`](modules/visTaskManage.md) |
 | `visGeometry` | [`backend/modules/visGeometry/`](../backend/modules/visGeometry/) | [`frontend/src/modules/visGeometry/`](../frontend/src/modules/visGeometry/) | [`visGeometry.md`](../docs/PRD/visGeometry.md) | [`模块索引`](modules/visGeometry.md) |
 | `visDatasets` | [`backend/modules/visDatasets/`](../backend/modules/visDatasets/) | [`frontend/src/modules/visDatasets/`](../frontend/src/modules/visDatasets/) | [`visDatasets.md`](../docs/PRD/visDatasets.md) | [`模块索引`](modules/visDatasets.md) |

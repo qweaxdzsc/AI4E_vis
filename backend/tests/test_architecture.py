@@ -14,7 +14,7 @@ BACKEND_ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY_ROOT = BACKEND_ROOT.parent
 MODULES_ROOT = BACKEND_ROOT / "modules"
 MODULE_NAMES = {
-    "visTaskManage", "visGeometry", "visDatasets", "visPhysField",
+    "dataAssets", "visTaskManage", "visGeometry", "visDatasets", "visPhysField",
     "visFigure", "visIO", "visConvertor", "automation", "MCP",
     "reportManage", "reportDesigner", "visEngine",
 }
@@ -32,11 +32,21 @@ def _source(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def test_twelve_backend_modules_exist() -> None:
-    """十二个一级限界上下文必须全部存在且可作为Python包导入。"""
+def test_thirteen_backend_modules_exist() -> None:
+    """十三级一级限界上下文必须全部存在且可作为Python包导入。"""
 
     actual = {path.name for path in MODULES_ROOT.iterdir() if path.is_dir() and (path / "__init__.py").exists()}
     assert MODULE_NAMES <= actual
+
+
+def test_data_assets_owns_asset_persistence_boundary() -> None:
+    """资产表只能属于dataAssets，visDatasets不得恢复Repository。"""
+
+    assert (MODULES_ROOT / "dataAssets" / "repository.py").exists()
+    assert not (MODULES_ROOT / "visDatasets" / "repository.py").exists()
+    repository_source = _source(MODULES_ROOT / "dataAssets" / "repository.py")
+    assert "CREATE TABLE IF NOT EXISTS artifacts" in repository_source
+    assert "artifact_classification_history" in repository_source
 
 
 def test_phys_field_second_level_modules_share_first_level_base() -> None:

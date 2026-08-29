@@ -1,30 +1,24 @@
 # visDatasets 文件索引
 
-职责：上传、SHA-256 去重、解析、画像、检测、分类和数据资产。PRD：[`visDatasets.md`](../../docs/PRD/visDatasets.md)。
+职责：格式解析、数据画像、质量体检、统计和数据内容查看；不拥有资产表、上传或资产页面。PRD：[`visDatasets.md`](../../docs/PRD/visDatasets.md)。
 
 ## 后端文件
 
 | 文件 | 作用 |
 | --- | --- |
-| [`__init__.py`](../../backend/modules/visDatasets/__init__.py) | 数据集公开门面 |
-| [`api.py`](../../backend/modules/visDatasets/api.py) | 上传、资产、解析和分类 Router |
-| [`application.py`](../../backend/modules/visDatasets/application.py) | 上传、去重、分析和分类用例编排 |
-| [`domain.py`](../../backend/modules/visDatasets/domain.py) | 数据集实体、分类与校验规则 |
-| [`inspection.py`](../../backend/modules/visDatasets/inspection.py) | 文件体检、数据质量与统计检测 |
-| [`pipeline.py`](../../backend/modules/visDatasets/pipeline.py) | 多格式解析、画像和结构化管线 |
-| [`repository.py`](../../backend/modules/visDatasets/repository.py) | artifacts、分类历史和 storage key SQL |
+| [`__init__.py`](../../backend/modules/visDatasets/__init__.py) | 数据集解析能力公开门面 |
+| [`api.py`](../../backend/modules/visDatasets/api.py) | 显式解析、分析和G-S fixture Router |
+| [`application.py`](../../backend/modules/visDatasets/application.py) | 数据体检应用门面 |
+| [`domain.py`](../../backend/modules/visDatasets/domain.py) | 数据质量问题领域定义 |
+| [`inspection.py`](../../backend/modules/visDatasets/inspection.py) | 文件体检、数据质量和统计检测 |
+| [`pipeline.py`](../../backend/modules/visDatasets/pipeline.py) | 多格式解析、画像、语义推断和结构化管线；通过dataAssets公开门面保存结果 |
 
 ## 前端文件
 
 | 文件 | 作用 |
 | --- | --- |
-| [`index.js`](../../frontend/src/modules/visDatasets/index.js) | 数据集页面/能力公开门面 |
-| [`module.js`](../../frontend/src/modules/visDatasets/module.js) | 数据资产路由和导航元数据 |
-| [`model.js`](../../frontend/src/modules/visDatasets/model.js) | Artifact、画像和分类模型 |
-| [`api.js`](../../frontend/src/modules/visDatasets/api.js) | 上传、资产和分析 API 防腐层 |
-| [`pages/DataAssets.jsx`](../../frontend/src/modules/visDatasets/pages/DataAssets.jsx) | 数据资产列表业务视图 |
-| [`pages/DataAssetsPage.jsx`](../../frontend/src/modules/visDatasets/pages/DataAssetsPage.jsx) | 列表路由页面壳 |
-| [`pages/ArtifactDetail.jsx`](../../frontend/src/modules/visDatasets/pages/ArtifactDetail.jsx) | 资产详情业务视图 |
-| [`pages/ArtifactDetailPage.jsx`](../../frontend/src/modules/visDatasets/pages/ArtifactDetailPage.jsx) | 详情路由页面壳 |
+| [`index.js`](../../frontend/src/modules/visDatasets/index.js) | 解析与画像能力公开门面 |
+| [`module.js`](../../frontend/src/modules/visDatasets/module.js) | 无独立页面的模块注册元数据 |
+| [`api.js`](../../frontend/src/modules/visDatasets/api.js) | 显式解析和重新分析API |
 
-测试：[`test_vis_datasets.py`](../../backend/tests/modules/test_vis_datasets.py)、[`test_contract.py`](../../backend/tests/test_contract.py)、前端契约与上传推荐 E2E。
+测试：[`test_vis_datasets.py`](../../backend/tests/modules/test_vis_datasets.py)、[`test_contract.py`](../../backend/tests/test_contract.py)及数据资产详情页前端契约。

@@ -1,3 +1,3 @@
-/** 数据集查看模块路由和导航元数据。 */
+/** 数据集查看模块注册元数据；当前能力被数据资产详情页聚合，无独立路由页面。 */
 
-export const visDatasetsModule = Object.freeze({ name: 'visDatasets', navigation: { key: 'assets', label: '数据资产', mobileLabel: '资产', to: '/' }, routes: ['/', '/assets/:artifactId'] });
+export const visDatasetsModule = Object.freeze({ name: 'visDatasets', routes: [] });

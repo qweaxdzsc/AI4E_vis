@@ -1,12 +1,13 @@
-"""数据集元数据、分类历史和画像结果Repository实现。
+"""数据资产元数据、分类历史和画像结果Repository实现。
 
-本模块独占 ``artifacts`` 与 ``artifact_classification_history`` 的表、SQL和映射；SQLite
+dataAssets独占 ``artifacts`` 与 ``artifact_classification_history`` 的表、SQL和映射；SQLite
 连接与事务使用Infrastructure。所有SQL使用参数绑定，分类修正和历史记录在同一事务提交。
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
@@ -47,7 +48,7 @@ def _now() -> str:
 
 
 def initialize() -> None:
-    """初始化数据集模块拥有的表与索引。"""
+    """初始化数据资产模块拥有的表与索引。"""
 
     with transaction(_database_path()) as connection:
         connection.executescript(SCHEMA_SQL)
@@ -90,7 +91,7 @@ def _storage_key(value: str | Path) -> str:
 
 
 def upsert_artifact(item: dict[str, Any]) -> dict[str, Any]:
-    """新增或更新数据集登记信息，并保持已有画像字段不被空值覆盖。"""
+    """新增或更新数据资产登记信息，并保持已有画像字段不被空值覆盖。"""
 
     initialize()
     now = item.get("updated_at") or _now()
@@ -128,7 +129,7 @@ def upsert_artifact(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def get_artifact(artifact_id: str) -> dict[str, Any]:
-    """读取一个数据集；不存在时抛出KeyError。"""
+    """读取一个数据资产；不存在时抛出KeyError。"""
 
     initialize()
     with closing(connect(_database_path())) as connection:
@@ -139,7 +140,7 @@ def get_artifact(artifact_id: str) -> dict[str, Any]:
 
 
 def list_artifacts() -> list[dict[str, Any]]:
-    """按上传优先和更新时间倒序列出数据集。"""
+    """按上传优先和更新时间倒序列出数据资产。"""
 
     initialize()
     with closing(connect(_database_path())) as connection:
@@ -148,12 +149,29 @@ def list_artifacts() -> list[dict[str, Any]]:
 
 
 def find_uploaded_by_sha256(digest: str) -> dict[str, Any] | None:
-    """按SHA-256查找最早上传的重复数据集。"""
+    """按SHA-256查找最早上传的重复数据资产。"""
 
     initialize()
     with closing(connect(_database_path())) as connection:
         row = connection.execute("SELECT * FROM artifacts WHERE sha256 = ? AND source = 'uploaded' ORDER BY created_at LIMIT 1", (digest,)).fetchone()
     return _decode(row) if row else None
+
+
+def store_uploaded_bytes(content: bytes, file_name: str, digest: str, root: str | Path) -> Path:
+    """把上传字节原子写入模块对象目录，并返回最终文件路径。
+
+    临时文件和最终文件位于同一对象目录，``os.replace``可避免进程中断后留下半文件；
+    文件名只取``Path.name``，不能通过上传名称越过资产目录。
+    """
+
+    safe_name = Path(file_name).name
+    target = Path(root) / digest / safe_name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if not target.exists():
+        temporary = target.with_suffix(f"{target.suffix}.part")
+        temporary.write_bytes(content)
+        os.replace(temporary, target)
+    return target
 
 
 def save_analysis(artifact_id: str, profile: dict[str, Any], recommendations: dict[str, Any], *, validation_status: str, family: str, last_snapshot: str | None = None) -> dict[str, Any]:
@@ -197,4 +215,4 @@ def update_classification(artifact_id: str, declared_kind: str, reason: str) -> 
         connection.execute("INSERT INTO artifact_classification_history VALUES (?, ?, ?, ?, ?, ?)", (artifact_id, version, declared_kind, row["detected_kind"], reason, now))
     return get_artifact(artifact_id)
 
-__all__ = ["find_uploaded_by_sha256", "get_artifact", "list_artifacts", "save_analysis", "save_analysis_error", "update_classification", "upsert_artifact"]
+__all__ = ["find_uploaded_by_sha256", "get_artifact", "list_artifacts", "save_analysis", "save_analysis_error", "store_uploaded_bytes", "update_classification", "upsert_artifact"]

@@ -9,7 +9,8 @@
 ## 依赖方向
 
 ```text
-visGeometry → visDatasets 公开文件解析
+visGeometry → dataAssets 公开资产/文件读取
+            → visDatasets 公开内容解析
             → visConvertor 公开转换
             → var/derived/conversions
 visFigure   → resources/examples/assets

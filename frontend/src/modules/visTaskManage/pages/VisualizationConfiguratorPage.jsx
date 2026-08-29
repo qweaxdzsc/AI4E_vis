@@ -10,7 +10,8 @@ import {
   ReloadOutlined, SaveOutlined, SettingOutlined
 } from '@ant-design/icons';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { apiArtifact, apiArtifactRecommendations } from '../../visDatasets/index.js';
+import { apiArtifact } from '../../dataAssets/index.js';
+import { apiArtifactRecommendations } from '../api.js';
 import { apiCreateArtifactVisualization, apiPreviewArtifactVisualization, apiVisualization } from '../../visIO/index.js';
 import ExamplePreview from '../components/ExamplePreview.jsx';
 import PageTitle from '../../../infrastructure/components/PageTitle.jsx';

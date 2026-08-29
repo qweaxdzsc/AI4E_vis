@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from server.api import app
-from modules.visDatasets import api as dataset_api
+from modules.dataAssets import application as data_assets_application
 from modules.visDatasets.pipeline import DATA_DIR
 from modules.reportManage.gradShafranovReport import ROOT as GS_ROOT
 from modules.reportManage import api as report_api
@@ -283,7 +283,7 @@ def test_upload_is_persistent_deduplicated_and_creates_multiple_visual_tasks(tmp
     upload_dir = tmp_path / "uploads"
     monkeypatch.setenv("QODER_ASSET_DB", str(database))
     monkeypatch.setenv("QODER_SPEC_DB", str(database))
-    monkeypatch.setattr(dataset_api, "UPLOAD_DIR", str(upload_dir))
+    monkeypatch.setattr(data_assets_application, "UPLOAD_DIR", upload_dir)
     content = b"epoch,train_loss,val_loss\n1,1.0,1.2\n2,0.5,0.7\n3,0.25,0.42\n"
 
     first = client.post("/api/artifacts", files={"files": ("metrics.csv", content, "text/csv")})

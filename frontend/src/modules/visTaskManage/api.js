@@ -17,6 +17,8 @@ export async function apiSpecs() {
 }
 
 export const apiExample = (artifactId, recommendationId) => requestJson(`/api/examples/${encodeURIComponent(artifactId)}${recommendationId ? `?recommendation_id=${encodeURIComponent(recommendationId)}` : ''}`);
+/** 获取一个数据资产的确定性可视化推荐候选。 */
+export const apiArtifactRecommendations = (artifactId) => requestJson(`/api/artifacts/${encodeURIComponent(artifactId)}/recommendations`);
 export const apiRendererHealth = () => requestJson('/api/renderer-health');
 export const apiVisualization = (visualizationId) => requestJson(`/api/visualizations/${encodeURIComponent(visualizationId)}`);
 export const apiVisualizationSpecVersions = (specId) => requestJson(`/api/visualization-specs/${encodeURIComponent(specId)}/versions`);

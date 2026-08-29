@@ -6,6 +6,16 @@ import { join, relative, resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..', 'src');
 const violations = [];
 
+// dataAssets拥有页面，visDatasets只保留解析能力；防止以后又把两个限界上下文揉回去。
+const dataAssets = join(root, 'modules', 'dataAssets');
+const visDatasets = join(root, 'modules', 'visDatasets');
+if (!statSync(join(dataAssets, 'pages')).isDirectory()) violations.push('dataAssets 必须拥有数据资产页面');
+try {
+  if (statSync(join(visDatasets, 'pages')).isDirectory()) violations.push('visDatasets 不得重新拥有数据资产页面');
+} catch {
+  // 无pages目录是当前边界要求。
+}
+
 /** 递归列出目录中的文件。 */
 function files(directory) {
   return readdirSync(directory).flatMap((name) => {

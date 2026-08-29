@@ -81,7 +81,7 @@ def main() -> None:
         from modules.visDatasets import build_example, recommend_artifact
         from modules.reportDesigner import replace_draft
         from modules.reportManage import create_export, create_report, freeze_report, get_export
-        from modules.visDatasets import upsert_artifact
+        from modules.dataAssets import upsert_artifact
         from modules.visIO import create_visualization
 
         quarto_service.EXPORT_ROOT = root / "exports"

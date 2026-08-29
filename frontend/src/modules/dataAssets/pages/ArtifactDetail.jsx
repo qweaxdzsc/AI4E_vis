@@ -8,12 +8,11 @@ import {
   ArrowLeftOutlined, CopyOutlined, ExperimentOutlined,
   FileSearchOutlined, ReloadOutlined, SettingOutlined, WarningOutlined
 } from '@ant-design/icons';
-import {
-  apiAnalyzeArtifact, apiArtifact, apiArtifactRecommendations, apiClassifyArtifact
-} from '../api.js';
+import { apiArtifact, apiClassifyArtifact } from '../api.js';
 import useRemoteSnapshot from '../../../infrastructure/hooks/useRemoteSnapshot.js';
 import ConnectionStatus from '../../../infrastructure/components/ConnectionStatus.jsx';
-import { ExamplePreview } from '../../visTaskManage/index.js';
+import { apiAnalyzeArtifact } from '../../visDatasets/index.js';
+import { apiArtifactRecommendations, ExamplePreview } from '../../visTaskManage/index.js';
 
 const KIND_LABELS = {
   scalar: 'PLT / 标量（scalar）', table: 'PLT / 表格（table）', series: 'PLT / 序列（series）', timeseries: 'PLT / 序列（series）', distribution: 'PLT / 分布（distribution）',
