@@ -17,9 +17,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from artifact_store import get_artifact, get_visualization
-from geo_conversion import convert_to_glb
-from report_store import get_export, get_report_version, update_export
+from modules.visDatasets import get_artifact
+from modules.visIO import get_visualization
+from modules.visConvertor import convert_to_glb
+from modules.reportManage import get_export, get_report_version
+from modules.reportManage.repository import update_export
 
 
 HERE = Path(__file__).resolve().parent

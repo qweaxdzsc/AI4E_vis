@@ -1,10 +1,13 @@
-"""SQLite report drafts, immutable versions and export jobs."""
+"""报告实体、草稿、不可变版本和导出任务的迁移期Repository实现。
+
+本文件由旧Store完整迁入模块以先消除根目录散乱实现；草稿与文档校验随后抽取到
+``reportDesigner``，公开调用始终经过两个一级模块门面。
+"""
 
 from __future__ import annotations
 
 import hashlib
 import json
-import os
 import sqlite3
 import uuid
 from copy import deepcopy
@@ -12,8 +15,8 @@ from datetime import datetime, timezone
 from typing import Any
 
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_DB_PATH = os.path.join(HERE, "state", "ai4e_vis.sqlite3")
+from infrastructure.config import configured_database_path
+from infrastructure.persistence.sqlite import connect
 BLOCK_TYPES = {
     "markdown", "visualization", "metric", "table", "image", "video",
     "callout", "divider", "toc", "source", "page_break", "diagnostic",
@@ -21,17 +24,11 @@ BLOCK_TYPES = {
 
 
 def _db_path() -> str:
-    return os.environ.get("QODER_REPORT_DB", os.environ.get("QODER_ASSET_DB", os.environ.get("QODER_SPEC_DB", DEFAULT_DB_PATH)))
+    return str(configured_database_path("QODER_REPORT_DB", "QODER_ASSET_DB", "QODER_SPEC_DB"))
 
 
 def _connect() -> sqlite3.Connection:
-    path = _db_path()
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    conn = sqlite3.connect(path, timeout=30)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
-    conn.execute("PRAGMA foreign_keys=ON")
-    return conn
+    return connect(_db_path())
 
 
 def _now() -> str:
@@ -44,6 +41,8 @@ def _hash(value: dict[str, Any]) -> str:
 
 
 def initialize() -> None:
+    """初始化报告、不可变版本和导出任务表。"""
+
     with _connect() as conn:
         conn.executescript(
             """
@@ -136,6 +135,8 @@ def _section(title: str, placeholder: str) -> dict[str, Any]:
 
 
 def scaffold_document(brief: dict[str, Any]) -> dict[str, Any]:
+    """根据报告简报建立可编辑文档骨架，不自动生成业务结论。"""
+
     template = brief.get("template", "analysis")
     templates = {
         "analysis": ["执行摘要", "数据与方法", "结果证据", "讨论", "结论", "来源"],
@@ -182,6 +183,8 @@ def scaffold_document(brief: dict[str, Any]) -> dict[str, Any]:
 
 
 def validate_document(document: Any) -> list[dict[str, Any]]:
+    """校验报告章节、行、内容块、引用和十二列布局约束。"""
+
     errors: list[dict[str, Any]] = []
     if not isinstance(document, dict):
         return [{"path": "/", "message": "报告文档必须是对象"}]
@@ -232,6 +235,8 @@ def validate_document(document: Any) -> list[dict[str, Any]]:
 
 
 def create_report(brief: dict[str, Any], *, origin: str = "user", editable: bool = True) -> dict[str, Any]:
+    """创建报告实体及首个可编辑草稿。"""
+
     initialize()
     report_id = str(brief.get("report_id") or f"rep-{uuid.uuid4().hex[:12]}")
     document = scaffold_document(brief)
@@ -269,6 +274,8 @@ def _report_row(row: sqlite3.Row) -> dict[str, Any]:
 
 
 def list_reports() -> list[dict[str, Any]]:
+    """按更新时间倒序列出报告中心可见报告。"""
+
     initialize()
     with _connect() as conn:
         rows = conn.execute(
@@ -278,6 +285,8 @@ def list_reports() -> list[dict[str, Any]]:
 
 
 def get_draft(report_id: str) -> dict[str, Any]:
+    """读取报告当前草稿与修订号。"""
+
     initialize()
     with _connect() as conn:
         row = conn.execute("SELECT * FROM reports WHERE report_id=?", (report_id,)).fetchone()
@@ -287,6 +296,8 @@ def get_draft(report_id: str) -> dict[str, Any]:
 
 
 def replace_draft(report_id: str, base_revision: int, document: dict[str, Any]) -> dict[str, Any]:
+    """通过乐观锁替换报告草稿，修订冲突时拒绝覆盖。"""
+
     errors = validate_document(document)
     if errors:
         raise ValueError(errors)
@@ -316,6 +327,8 @@ def replace_draft(report_id: str, base_revision: int, document: dict[str, Any]) 
 
 
 def freeze_report(report_id: str, created_by: str = "原力") -> dict[str, Any]:
+    """把当前草稿冻结为新的不可变报告版本。"""
+
     initialize()
     with _connect() as conn:
         row = conn.execute("SELECT draft_json, current_version FROM reports WHERE report_id=?", (report_id,)).fetchone()
@@ -340,7 +353,7 @@ def freeze_report(report_id: str, created_by: str = "原力") -> dict[str, Any]:
 
 
 def freeze_reader_snapshot(source_report_id: str, document: dict[str, Any], created_by: str = "原力") -> dict[str, Any]:
-    """Persist an immutable snapshot for a built-in report without exposing it as a draft."""
+    """冻结内置阅读报告快照，但不把内部快照暴露为草稿。"""
 
     initialize()
     internal_id = f"reader-{hashlib.sha256(source_report_id.encode('utf-8')).hexdigest()[:16]}"
@@ -379,6 +392,8 @@ def freeze_reader_snapshot(source_report_id: str, document: dict[str, Any], crea
 
 
 def get_report_version(report_id: str, version: int | None = None) -> dict[str, Any]:
+    """读取指定或当前不可变报告版本。"""
+
     initialize()
     with _connect() as conn:
         if version is None:
@@ -397,6 +412,8 @@ def get_report_version(report_id: str, version: int | None = None) -> dict[str, 
 
 
 def duplicate_report(report_id: str, created_by: str = "原力") -> dict[str, Any]:
+    """复制报告并重新生成章节、行和内容块标识。"""
+
     source = get_draft(report_id)
     brief = deepcopy(source["brief"])
     brief.update({"title": f"{source['title']} 副本", "author": created_by})
@@ -415,6 +432,8 @@ def duplicate_report(report_id: str, created_by: str = "原力") -> dict[str, An
 
 
 def create_export(report_id: str, report_version: int, export_format: str, mode: str) -> dict[str, Any]:
+    """为冻结版本创建排队中的导出任务。"""
+
     initialize()
     export_id = f"export-{uuid.uuid4().hex[:12]}"
     now = _now()
@@ -432,6 +451,8 @@ def create_export(report_id: str, report_version: int, export_format: str, mode:
 
 
 def update_export(export_id: str, **changes: Any) -> dict[str, Any]:
+    """仅更新允许的导出状态、产物、清单和错误字段。"""
+
     allowed = {"status", "stage", "output_path", "manifest", "error", "log_path"}
     values = {key: value for key, value in changes.items() if key in allowed}
     if not values:
@@ -452,6 +473,8 @@ def update_export(export_id: str, **changes: Any) -> dict[str, Any]:
 
 
 def get_export(export_id: str) -> dict[str, Any]:
+    """读取并解码一个报告导出任务。"""
+
     initialize()
     with _connect() as conn:
         row = conn.execute("SELECT * FROM report_exports WHERE export_id=?", (export_id,)).fetchone()

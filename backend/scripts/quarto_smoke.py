@@ -79,8 +79,10 @@ def main() -> None:
         os.environ["QODER_KEEP_EXPORT_PROJECT"] = "1"
         import quarto_service
         from api_app import _example_for_stored, recommend_artifact
-        from artifact_store import create_visualization, upsert_artifact
-        from report_store import create_export, create_report, freeze_report, get_export, replace_draft
+        from modules.reportDesigner import replace_draft
+        from modules.reportManage import create_export, create_report, freeze_report, get_export
+        from modules.visDatasets import upsert_artifact
+        from modules.visIO import create_visualization
 
         quarto_service.EXPORT_ROOT = root / "exports"
         health = quarto_service.quarto_health()

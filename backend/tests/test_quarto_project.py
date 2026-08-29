@@ -1,7 +1,8 @@
 from pathlib import Path
 
 import quarto_service
-from report_store import create_export, create_report, freeze_report, replace_draft
+from modules.reportDesigner import replace_draft
+from modules.reportManage import create_export, create_report, freeze_report
 
 
 def _export_fixture(tmp_path: Path, monkeypatch, *, mode: str = "portable", orientation: str = "portrait") -> dict:

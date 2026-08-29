@@ -43,7 +43,7 @@
       "sha256": "133738d48014969ae1130c4a21336fe9ba3c901fc01033eafd83dec86e08b3fc"
     },
     {
-      "path": "backend/geo_conversion.py",
+      "path": "backend/modules/visConvertor/converter.py",
       "bytes": 3326,
       "sha256": "988d40cf8371b0b4735ce242b65bff01957849f964d5d938926b1179dc3b6640"
     },
@@ -91,16 +91,6 @@
       "path": "backend/import_gs_fixture.py",
       "bytes": 7488,
       "sha256": "8c5b8f2589804e38b3a507c6d2d187c3e562cff7cf9d700e12e96d42f77bbff7"
-    },
-    {
-      "path": "backend/spec_store.py",
-      "bytes": 6716,
-      "sha256": "814532f7606668589aebbfa093776b7c827f82f6094069f439bf6e38c49556b1"
-    },
-    {
-      "path": "backend/artifact_store.py",
-      "bytes": 14101,
-      "sha256": "83e8119545b40c1bdd27dedbc4fba6a1c48915679f84c4bb63a41be343379727"
     },
     {
       "path": "backend/catalog_data.py",

@@ -1,4 +1,4 @@
-"""Convert VTK geometry formats into browser-friendly GLB representations."""
+"""把VTK可读几何格式转换为浏览器O3DV可加载的GLB表现。"""
 
 from __future__ import annotations
 
@@ -77,7 +77,7 @@ def _surface_mesh(dataset):
 
 
 def convert_to_glb(source_path: str, output_path: str) -> str:
-    """Write a deterministic GLB surface representation and return its path."""
+    """写出确定性的GLB表面表现并返回输出路径。"""
     import trimesh
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
