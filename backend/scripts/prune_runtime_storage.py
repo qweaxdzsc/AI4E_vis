@@ -148,8 +148,8 @@ def validate_candidate(candidate: Candidate) -> None:
         (FRONTEND / "node_modules").resolve(),
         (FRONTEND / "dist").resolve(),
         (BACKEND / "uploads").resolve(),
-        (BACKEND / "data").resolve(),
-        (BACKEND / "fixtures").resolve(),
+        (PROJECT / "resources").resolve(),
+        (PROJECT / "fixtures").resolve(),
         DB_PATH.resolve(),
     }
     if path in protected:

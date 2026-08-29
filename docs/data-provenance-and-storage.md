@@ -7,8 +7,8 @@
 | 范围 | 性质 | 来源与用途 | 是否可删除 |
 | --- | --- | --- | --- |
 | `frontend/src`、`backend/*.py`、`backend/scripts`、测试与 `.circleci` | 项目实现 | 前后端源码、接口、渲染适配、测试和 CI 配置 | 否 |
-| `backend/data` | 内置文件型案例 | 风洞 CSV、叶片 VTU、燃烧室 VTI、羽流 Parquet、应力 NPZ、日志 CSV、STL/PLY/OBJ、聚变站 GLB 及同源静态快照 | 否；案例功能依赖 |
-| `backend/fixtures/gs` | G-S 精选案例 | 来自 `multi_geometry_baseline` 的八模型指标、八种几何的 PINO/传统解/比较结果和归档来源 HTML；manifest 记录 57 个文件的大小与 SHA-256 | 否；G-S 资产与报告依赖 |
+| `resources/examples` | 内置文件型案例 | 风洞 CSV、叶片 VTU、燃烧室 VTI、羽流 Parquet、应力 NPZ、日志 CSV、STL/PLY/OBJ、聚变站 GLB 及同源静态快照 | 否；案例功能依赖 |
+| `fixtures/gs` | G-S 精选案例 | 来自 `multi_geometry_baseline` 的八模型指标、八种几何的 PINO/传统解/比较结果和归档来源 HTML；manifest 记录 57 个文件的大小与 SHA-256 | 否；G-S 资产与报告依赖 |
 | `backend/modules/visTaskManage/examples.py` | 确定性生成案例 | 不落大型源文件；运行时为 23 个可视化方法分别生成轻量案例 payload | 可重建，但源码不可删 |
 | `backend/uploads` | 用户上传 | 通过上传—解析—推荐流程保存的原始文件，按 SHA-256 去重 | 否；用户数据 |
 | `backend/state/ai4e_vis.sqlite3*` | 运行状态 | 资产、画像、推荐、冻结 Spec、Visualization、报告及导出任务 | 否；运行真源 |
@@ -20,7 +20,7 @@
 
 ## 内置案例文件明细
 
-`backend/data` 约 110 MB，全部属于演示/验收案例而不是平台源码：
+`resources/examples` 约 110 MB，全部属于演示/验收案例而不是平台源码：
 
 - PLT：`cfd_wing_pressure_surface.csv`、`wind_tunnel_ts_pitot.csv`、`wind_tunnel_cp_survey.csv`、`stress_tensor_cycle118.npz`、`simulation_log_raw.csv`。
 - FLD/ENT：`combustor_temp_volume.vti`、`turbine_blade_mesh.vtu`、`particle_traj_plume.parquet`。
@@ -40,7 +40,7 @@
 | `frontend/node_modules` | 443 MB | 389 MB | 仅删除 54 MB `.vite` 缓存，依赖主体保留 |
 | `backend/test-results` 与字节码缓存 | 约 7 MB | 按需重建 | 删除测试输出与 `__pycache__` |
 | `backend/.venv` | 1.0 GB | 1.0 GB | 保留，避免影响当前后端运行 |
-| `backend/data` / `fixtures` / `uploads` | 约 142 MB | 约 142 MB | 全部保留 |
+| `resources/examples` / `fixtures` / `uploads` | 约 142 MB | 约 142 MB | 全部保留 |
 | `frontend/dist` | 9.2 MB | 9.2 MB | 保留当前生产构建 |
 
 ## 持续治理

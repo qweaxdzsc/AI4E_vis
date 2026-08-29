@@ -11,10 +11,10 @@ from datetime import datetime, timezone
 
 from .catalog import FUNCTIONS, canonical_function
 from .parameterRegistry import parameter_contract
+from infrastructure.config import REPOSITORY_ROOT
 
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(HERE, "data")
+DATA_DIR = str(REPOSITORY_ROOT / "resources" / "examples")
 API_BASE = "http://127.0.0.1:8091"
 TRAME_BASE = "http://127.0.0.1:8090"
 TRAME_SECRET = os.environ.get("QODER_TRAME_SECRET", "wslink-secret")

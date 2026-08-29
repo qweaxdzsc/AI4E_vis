@@ -30,7 +30,7 @@ def test_maintenance_defaults_to_a_non_destructive_plan():
     )
     payload = json.loads(result.stdout)
     assert payload["applied"] is False
-    assert "backend/data" in payload["preserved"]
+    assert "resources/examples" in payload["preserved"]
 
 
 def test_frontend_lock_is_complete_for_clean_cross_platform_npm_install():

@@ -8,11 +8,12 @@ from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
+from infrastructure.config import REPOSITORY_ROOT
 
 
 router = APIRouter(tags=["visFigure"])
 
-ASSET_DIRECTORY = Path(__file__).resolve().parents[2] / "data" / "assets"
+ASSET_DIRECTORY = REPOSITORY_ROOT / "resources" / "examples" / "assets"
 EXAMPLE_ASSETS = {
     "A-1112": ("temperature_fixed_camera.png", "image/png"),
     "A-1113": ("plume_evolution_silent.mp4", "video/mp4"),

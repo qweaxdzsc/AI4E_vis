@@ -33,9 +33,9 @@ from trame_vtk.widgets.vtk import VtkLocalView
 from trame_server.utils import asynchronous
 
 from .modules.fieldVisualization.timelineAnimation import MillerFieldAnimation
+from infrastructure.config import REPOSITORY_ROOT
 
-BACKEND_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DATA_DIR = os.path.join(BACKEND_ROOT, "data")
+DATA_DIR = str(REPOSITORY_ROOT / "resources" / "examples")
 
 VIEW_META = {
     "raster": {
@@ -109,7 +109,7 @@ BG = (0.055, 0.075, 0.105)
 def _ensure_data():
     need = [VIEW_META[k]["file"] for k in ("volume", "field", "trajectory")]
     if not all(os.path.exists(os.path.join(DATA_DIR, f)) for f in need):
-        from generate_data import generate_all
+        from scripts.generate_example_data import generate_all
 
         generate_all()
 

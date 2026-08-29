@@ -14,7 +14,7 @@ def test_convert_ply_to_glb(tmp_path) -> None:
     """验证现有PLY几何可通过模块公开门面转换为非空GLB。"""
 
     output = tmp_path / "wing.glb"
-    result = convert_to_glb(str(BACKEND_ROOT / "data" / "wing_surface_geometry.ply"), str(output))
+    result = convert_to_glb(str(BACKEND_ROOT.parent / "resources" / "examples" / "wing_surface_geometry.ply"), str(output))
     assert Path(result) == output
     assert output.read_bytes()[:4] == b"glTF"
 

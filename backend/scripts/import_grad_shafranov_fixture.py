@@ -85,7 +85,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=Path("/Users/cqy_uniforce/Downloads/multi_geometry_baseline"))
     parser.add_argument("--report", type=Path, default=Path("/Users/cqy_uniforce/Downloads/PROJECT_DOCUMENTATION(2).html"))
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "fixtures" / "gs")
+    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[2] / "fixtures" / "gs")
     args = parser.parse_args()
 
     source = args.source.resolve()

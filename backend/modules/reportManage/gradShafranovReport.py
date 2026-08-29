@@ -5,10 +5,10 @@ from __future__ import annotations
 import csv
 import json
 from pathlib import Path
+from infrastructure.config import REPOSITORY_ROOT
 
 
-BACKEND_ROOT = Path(__file__).resolve().parents[2]
-ROOT = BACKEND_ROOT / "fixtures" / "gs"
+ROOT = REPOSITORY_ROOT / "fixtures" / "gs"
 MANIFEST_PATH = ROOT / "manifest.json"
 REPORT_ID = "rep-gs-pino-2026-0823"
 

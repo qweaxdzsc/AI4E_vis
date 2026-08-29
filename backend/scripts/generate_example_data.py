@@ -12,7 +12,7 @@
   A-1032  PLT · table       -> simulation_log_raw.csv          仿真运行日志（列型混杂，未命中规则样例）
   A-1033  GEO · mesh        -> nozzle_geometry.obj             拉瓦尔喷管几何（OBJ，Online3DViewer）
 
-所有文件写入 backend/data/，由解析服务、Trame/vtk.js 与浏览器端渲染器加载。
+所有文件写入 resources/examples/，由解析服务、Trame/vtk.js 与浏览器端渲染器加载。
 """
 
 from __future__ import annotations
@@ -21,8 +21,8 @@ import os
 
 import numpy as np
 
-BACKEND_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BACKEND_ROOT, "data")
+REPOSITORY_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_DIR = os.path.join(REPOSITORY_ROOT, "resources", "examples")
 
 
 def ensure_dir() -> None:

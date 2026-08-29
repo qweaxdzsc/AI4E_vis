@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const gsMetrics = path.resolve(here, '../../backend/fixtures/gs/models/cnn_mlp/metrics.csv');
+const gsMetrics = path.resolve(here, '../../fixtures/gs/models/cnn_mlp/metrics.csv');
 const browserLogs = new Map();
 
 test.beforeEach(async ({ page }, testInfo) => {

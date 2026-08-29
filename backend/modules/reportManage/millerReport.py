@@ -12,10 +12,11 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from infrastructure.config import REPOSITORY_ROOT
 
 
 REPORT_ID = "rep-miller-tokamak-timeseries"
-ROOT = Path(__file__).resolve().parents[2] / "data"
+ROOT = REPOSITORY_ROOT / "resources" / "examples"
 NPZ_PATH = ROOT / "miller_tokamak_timeseries_240frames.npz"
 SCRIPT_PATH = ROOT / "sources" / "export_miller_tokamak_timeseries.py"
 

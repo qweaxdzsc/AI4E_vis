@@ -7,7 +7,7 @@ from modules.visPhysField.modules.fieldVisualization.timelineAnimation import Mi
 
 
 def test_miller_temporal_field_updates_scalars_without_rebuilding_topology():
-    source = Path(__file__).resolve().parents[1] / "data" / "miller_tokamak_timeseries_240frames.npz"
+    source = Path(__file__).resolve().parents[2] / "resources" / "examples" / "miller_tokamak_timeseries_240frames.npz"
     animation = MillerFieldAnimation(source)
     points = animation.surface.GetPoints()
     scalars = animation.scalars

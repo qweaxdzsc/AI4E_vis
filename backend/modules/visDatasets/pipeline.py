@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 from fastapi import HTTPException
 
-from infrastructure.config import runtime_paths
+from infrastructure.config import REPOSITORY_ROOT, runtime_paths
 from modules.reportManage.gradShafranovReport import ROOT as GS_ROOT
 from modules.visConvertor import convert_to_glb
 from modules.visIO import latest_visualization
@@ -32,8 +32,7 @@ from .repository import (
 )
 
 
-BACKEND_ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = str(BACKEND_ROOT / "data")
+DATA_DIR = str(REPOSITORY_ROOT / "resources" / "examples")
 UPLOAD_DIR = str(runtime_paths().objects / "datasets")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 

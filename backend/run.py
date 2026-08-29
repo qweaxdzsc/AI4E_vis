@@ -37,7 +37,7 @@ def main():
     args = parser.parse_args()
 
     sys.path.insert(0, HERE)
-    from generate_data import DATA_DIR, generate_all
+    from scripts.generate_example_data import DATA_DIR, generate_all
     from modules.reportManage.quarto import quarto_health
 
     need = [
