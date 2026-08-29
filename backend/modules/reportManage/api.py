@@ -1,0 +1,5 @@
+"""报告中心HTTP接口预留入口。"""
+
+from fastapi import APIRouter
+
+router = APIRouter(tags=["reportManage"])

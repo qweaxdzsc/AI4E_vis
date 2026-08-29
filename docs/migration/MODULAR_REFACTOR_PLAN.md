@@ -1,0 +1,86 @@
+# AI4E_Vis 模块化重构执行计划
+
+## 目标与完成定义
+
+前后端以十二个一级业务模块为限界上下文。完成不是“建立空目录”，而是同时满足：
+
+1. 真实实现、Router、Application、Domain、Repository、SQL、Page、API和业务Component进入所属模块。
+2. Server与App只通过模块公开门面注册，不直接引用模块内部实现。
+3. 每迁完一个模块，立即运行该模块的导入、Repository、API契约或前端构建测试。
+4. 全部模块接管后运行完整后端、前端和E2E回归。
+5. 只有新入口和全量回归都通过，才删除旧文件；删除后再次运行全量回归。
+6. SQLite表、现有记录、公开URL、HashRouter路径和渲染行为保持兼容。
+
+## Git与删除策略
+
+- 在删除任何旧文件前建立本地Git仓库和基线提交。
+- `var/`、旧运行库、上传文件、虚拟环境、`node_modules`和构建产物不进入Git。
+- 每组模块迁移完成并通过测试后形成阶段提交。
+- 删除前用 `rg` 证明旧文件已无生产引用；测试和脚本也必须切换到新入口。
+- 删除采用精确文件清单，不递归删除仓库根或业务数据目录。
+
+## 后端迁移批次与模块测试
+
+### 批次一：持久化模块
+
+1. `visDatasets`
+   - 将 `artifact_store.py` 中 `artifacts`、`artifact_classification_history` 的表、SQL和映射迁入模块Repository。
+   - 解析、上传、SHA-256去重、画像、检测与分类修正进入模块Application/Domain。
+   - 测试：临时SQLite迁移、上传去重、详情、画像、分类历史和API契约。
+2. `visIO`
+   - 将 `artifact_visualizations` 的SQL、表现清单、保存和查询迁入模块Repository。
+   - 测试：创建、查询、冲突、表现更新、VisualizationSpec引用和API契约。
+3. `visTaskManage`
+   - 完成VisualizationSpec Repository接管；推荐、参数Schema、默认值和乐观锁进入模块。
+   - 测试：23方法、动态参数、创建版本、过期基线冲突和工作台路由。
+4. `reportManage`
+   - 迁移报告实体、冻结版本、复制和导出任务SQL。
+   - 测试：CRUD、冻结、复制、导出状态、版本读取和报告API。
+5. `reportDesigner`
+   - 迁移草稿、文档校验、布局与历史操作相关持久化。
+   - 测试：草稿修订冲突、文档校验、冻结前编排和编辑路由。
+
+### 批次二：可视化与转换模块
+
+6. `visGeometry`：几何解析、O3DV表现、结构树与视角适配；测试PLY/OBJ/GLB/VTU表现和降级。
+7. `visFigure`：PNG/JPG解析与预览；测试格式、尺寸、静态表现和错误输入。
+8. `visConvertor`：迁移 `geo_conversion.py`；测试现有VTK兼容几何到GLB及失败诊断。
+9. `visPhysField`：迁移Trame场景与Miller时序到三个二级业务模块，共享一级Trame会话。
+   - 测试九类场景注册、Miller时序、拓扑复用、二级模块禁止项和旧深链接。
+10. `visEngine`：仅接收从物理场中提取的纯VTK/数值内核、缓存和性能代码。
+    - 测试纯函数、缓存淘汰、抽样边界以及禁止FastAPI/Trame Server/SQLite依赖。
+
+### 批次三：集成模块
+
+11. `automation`：脚本模型、保存和公开用例；未实现能力保持明确状态，不伪造完成。
+12. `MCP`：只封装其他一级模块公开接口；测试工具Schema与禁止访问内部Repository。
+
+## 前端迁移与模块测试
+
+- 页面源码进入所属模块 `pages/`，旧全局页面只在迁移期作为兼容入口。
+- 业务请求进入模块 `api.js`；共享HTTP、无业务Component和运行时进入Infrastructure。
+- 跨模块只从目标模块 `index.js` 导入。
+- `visPhysField/modules` 二级业务共享一级API、Provider、Store语义和Trame连接。
+- 每个前端模块迁移后运行架构检查和生产构建；补齐可独立执行的模块契约测试。
+- 修复当前Node/jsdom/undici测试运行时兼容后，Vitest必须真实执行全部用例。
+
+## 旧文件删除候选
+
+以下文件只有在实现迁入、生产引用归零和对应模块测试通过后才能删除：
+
+- 后端：`api_app.py`、`artifact_store.py`、`spec_store.py`、`report_store.py`、`geo_conversion.py`、
+  `catalog_data.py`、`example_data.py`、`parameter_registry.py`、`report_data.py`、`quarto_service.py`、
+  `trame_app.py`、`miller_animation.py`、`miller_report.py`、`gs_report.py`。
+- 前端：`src/config/backend.js`、`src/pages/` 下兼容门面、`src/App 2.jsx`，以及迁移后不再引用的
+  全局业务Component、Hook、Data和Lib文件。
+
+`backend/state`、`backend/uploads` 属于旧运行数据，不按源码删除。完成新运行路径校核和备份后，
+单独制定数据归档清单，避免把用户数据当作散乱源码删除。
+
+## 最终验收
+
+- 十二个后端模块全部由Server模块注册；前端只保留有UI的模块。
+- 旧生产源码引用为零，旧兼容文件删除。
+- 后端模块测试、完整契约测试、前端架构测试、Vitest、生产构建和关键Playwright E2E通过。
+- 5个数据家族、19种语义类型、23种方法、O3DV、Trame九类场景、VisualizationSpec、报告编排与导出可用。
+- 数据库完整性为 `ok`，记录数和索引与迁移前基线一致；新写入只保存 `storage_key`。
