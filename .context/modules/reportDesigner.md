@@ -23,4 +23,4 @@
 | [`domain/reportDocument.js`](../../frontend/src/modules/reportDesigner/domain/reportDocument.js) | 前端 ReportDocument 纯规则和操作 |
 | [`pages/ReportComposerPage.jsx`](../../frontend/src/modules/reportDesigner/pages/ReportComposerPage.jsx) | 报告编排页面 |
 
-测试：[`test_report_designer.py`](../../backend/tests/modules/test_report_designer.py)、前端契约与报告编排 E2E。
+测试：[`test_report_designer.py`](../../backend/tests/modules/test_report_designer.py)、前端契约与Excel第88-90项桌面/移动报告编排E2E。

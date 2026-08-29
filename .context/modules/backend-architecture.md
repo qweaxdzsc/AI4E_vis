@@ -43,3 +43,5 @@
 | [`observability/health.py`](../../backend/infrastructure/observability/health.py) | SQLite、磁盘与 Renderer 技术健康 |
 
 架构门禁：[`backend/tests/test_architecture.py`](../../backend/tests/test_architecture.py)。Server/Infrastructure 文件新增、删除或改职责时，同步本索引、相关 PRD/变更记录和测试；错误写根 [`error.log`](../../error.log)。
+
+跨模块功能回归：[`test_excel_implemented_features.py`](../../backend/tests/test_excel_implemented_features.py) 按Excel序号验证重构前已有的数据画像、Renderer、转换器、时序和引擎能力；状态边界见 [`EXCEL_FEATURE_TEST_MATRIX.md`](../../docs/testing/EXCEL_FEATURE_TEST_MATRIX.md)。

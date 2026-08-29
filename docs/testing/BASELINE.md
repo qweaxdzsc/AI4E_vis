@@ -22,3 +22,15 @@ Node、jsdom 与 undici 组合不兼容而终止：`webidl.util.markAsUncloneabl
 `85 passed, 1 skipped`；前端架构门禁通过，Vitest 为 `11 passed`，生产构建通过。仓库根
 直接执行 `pytest backend/tests` 不属于受支持入口，因为 Python 模块根目录是 `backend/`；
 CI 与本地验收均应先进入 `backend/`。
+
+## 2026-08-29 · Excel功能点专项基线
+
+- 逐项矩阵：[`EXCEL_FEATURE_TEST_MATRIX.md`](EXCEL_FEATURE_TEST_MATRIX.md)，覆盖80个非空功能项。
+- 既有模块与跨模块契约抽样：`67 passed`。
+- 新增后端Excel专项：`18 passed`。
+- 新增桌面端Excel E2E：`6 passed`。
+- 新增移动端Excel E2E：`6 passed`；第32项通过滑块键盘替代操作，按钮可达性仍记为`partial`。
+- 加入专项后的后端最终全量：`107 passed, 1 skipped`。
+- 前端架构门禁通过，Vitest为`13 passed`，生产构建通过。
+- 完整三服务Playwright（既有主链路+Excel专项、桌面+移动）：`31 passed, 1 skipped`；跳过项是按设计只在桌面执行一次的G-S完整HTML冻结。
+- 本基线只把22项记为`implemented`；其余15项`partial`、16项`demo_only`、27项`not_implemented`均不得在验收报告中写成完整通过。

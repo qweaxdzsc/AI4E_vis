@@ -9,4 +9,4 @@
 | [`cache.py`](../../backend/modules/visEngine/cache.py) | 有界内核缓存和淘汰策略 |
 | [`performance.py`](../../backend/modules/visEngine/performance.py) | 抽样与性能辅助纯函数 |
 
-测试：[`test_vis_engine.py`](../../backend/tests/modules/test_vis_engine.py) 与 [`test_architecture.py`](../../backend/tests/test_architecture.py)。业务云图、时序、任务参数和 Trame 状态必须留在 `visPhysField`。
+测试：[`test_vis_engine.py`](../../backend/tests/modules/test_vis_engine.py)、[`test_architecture.py`](../../backend/tests/test_architecture.py)与跨模块 [`test_excel_implemented_features.py`](../../backend/tests/test_excel_implemented_features.py)。业务云图、时序、任务参数和 Trame 状态必须留在 `visPhysField`。

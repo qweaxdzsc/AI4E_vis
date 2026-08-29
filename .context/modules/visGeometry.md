@@ -22,4 +22,4 @@
 | [`api.js`](../../frontend/src/modules/visGeometry/api.js) | O3DV/表现 Endpoint 和 DTO 转换 |
 | [`components/GeometryViewer.jsx`](../../frontend/src/modules/visGeometry/components/GeometryViewer.jsx) | 自托管 O3DV 几何查看组件 |
 
-测试：[`test_vis_geometry.py`](../../backend/tests/modules/test_vis_geometry.py)、[`test_contract.py`](../../backend/tests/test_contract.py) 和前端契约/E2E。
+测试：[`test_vis_geometry.py`](../../backend/tests/modules/test_vis_geometry.py)、[`test_contract.py`](../../backend/tests/test_contract.py)、[`test_excel_implemented_features.py`](../../backend/tests/test_excel_implemented_features.py) 和Excel功能E2E。

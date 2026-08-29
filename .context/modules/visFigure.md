@@ -9,4 +9,4 @@
 | [`application.py`](../../backend/modules/visFigure/application.py) | 资产定位与预览用例 |
 | [`domain.py`](../../backend/modules/visFigure/domain.py) | 格式、尺寸和白名单规则 |
 
-测试：[`test_vis_figure.py`](../../backend/tests/modules/test_vis_figure.py) 与 [`test_contract.py`](../../backend/tests/test_contract.py)。前端调用位置见 [`visTaskManage/components/ExamplePreview.jsx`](../../frontend/src/modules/visTaskManage/components/ExamplePreview.jsx)。
+测试：[`test_vis_figure.py`](../../backend/tests/modules/test_vis_figure.py)、[`test_contract.py`](../../backend/tests/test_contract.py)、[`test_excel_implemented_features.py`](../../backend/tests/test_excel_implemented_features.py)及图片真实解码E2E。前端调用位置见 [`visTaskManage/components/ExamplePreview.jsx`](../../frontend/src/modules/visTaskManage/components/ExamplePreview.jsx)。

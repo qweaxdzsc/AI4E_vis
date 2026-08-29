@@ -21,4 +21,4 @@
 | [`model.js`](../../frontend/src/modules/visIO/model.js) | 可视化资产与导出状态模型 |
 | [`api.js`](../../frontend/src/modules/visIO/api.js) | 预览、冻结和查询 API 防腐层 |
 
-测试：[`test_vis_io.py`](../../backend/tests/modules/test_vis_io.py)、[`test_contract.py`](../../backend/tests/test_contract.py) 与工作台 E2E。
+测试：[`test_vis_io.py`](../../backend/tests/modules/test_vis_io.py)、[`test_contract.py`](../../backend/tests/test_contract.py)、[`test_excel_implemented_features.py`](../../backend/tests/test_excel_implemented_features.py)与可视化保存/报告引用E2E。

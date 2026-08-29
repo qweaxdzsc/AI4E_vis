@@ -28,4 +28,4 @@
 | [`pages/ReportsPage.jsx`](../../frontend/src/modules/reportManage/pages/ReportsPage.jsx) | 报告中心页面 |
 | [`pages/ReportPage.jsx`](../../frontend/src/modules/reportManage/pages/ReportPage.jsx) | 报告阅读与下载页面 |
 
-测试：[`test_report_manage.py`](../../backend/tests/modules/test_report_manage.py) 覆盖生命周期和幂等恢复；另有 [`test_quarto_export.py`](../../backend/tests/test_quarto_export.py)、[`test_quarto_project.py`](../../backend/tests/test_quarto_project.py) 与报告 E2E。
+测试：[`test_report_manage.py`](../../backend/tests/modules/test_report_manage.py) 覆盖生命周期和幂等恢复；另有 [`test_quarto_export.py`](../../backend/tests/test_quarto_export.py)、[`test_quarto_project.py`](../../backend/tests/test_quarto_project.py)与Excel报告管理桌面/移动E2E。

@@ -10,4 +10,4 @@
 | [`domain.py`](../../backend/modules/automation/domain.py) | 脚本模型、安全约束和校验规则 |
 | [`repository.py`](../../backend/modules/automation/repository.py) | 模块未来脚本持久化所有权；未实现能力不假成功 |
 
-测试：[`test_automation.py`](../../backend/tests/modules/test_automation.py)。新增执行能力必须从所属业务模块公开用例编排，不能绕过校验。
+测试：[`test_automation.py`](../../backend/tests/modules/test_automation.py)。Excel逐功能矩阵将当前能力标记为`demo_only`，因为只校验脚本文本，不执行、保存或生成提取结果。新增执行能力必须从所属业务模块公开用例编排，不能绕过校验。

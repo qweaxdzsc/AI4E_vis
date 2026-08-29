@@ -32,4 +32,4 @@
 | [`pages/SpecsPage.jsx`](../../frontend/src/modules/visTaskManage/pages/SpecsPage.jsx) | Spec 列表/版本页 |
 | [`pages/VisualizationConfiguratorPage.jsx`](../../frontend/src/modules/visTaskManage/pages/VisualizationConfiguratorPage.jsx) | 参数配置与可视化工作台 |
 
-测试：[`test_vis_task_manage.py`](../../backend/tests/modules/test_vis_task_manage.py)、[`test_contract.py`](../../backend/tests/test_contract.py)、[`contracts.test.jsx`](../../frontend/src/test/contracts.test.jsx) 与 Playwright 主链路。
+测试：[`test_vis_task_manage.py`](../../backend/tests/modules/test_vis_task_manage.py)、[`test_contract.py`](../../backend/tests/test_contract.py)、[`test_excel_implemented_features.py`](../../backend/tests/test_excel_implemented_features.py)、[`contracts.test.jsx`](../../frontend/src/test/contracts.test.jsx)与Playwright主链路/Excel专项。

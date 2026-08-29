@@ -31,4 +31,4 @@
 | [`components/PhysFieldViewport.module.css`](../../frontend/src/modules/visPhysField/components/PhysFieldViewport.module.css) | 视口局部样式 |
 | [`pages/PhysFieldWorkspacePage.jsx`](../../frontend/src/modules/visPhysField/pages/PhysFieldWorkspacePage.jsx) | 组合三个二级业务的工作区页面 |
 
-测试：[`test_vis_phys_field.py`](../../backend/tests/modules/test_vis_phys_field.py)、[`test_miller_animation.py`](../../backend/tests/test_miller_animation.py)、前端架构门禁/契约与 Trame E2E。
+测试：[`test_vis_phys_field.py`](../../backend/tests/modules/test_vis_phys_field.py)、[`test_miller_animation.py`](../../backend/tests/test_miller_animation.py)、[`test_excel_implemented_features.py`](../../backend/tests/test_excel_implemented_features.py)及桌面/移动Trame E2E。

@@ -10,6 +10,7 @@
 | React App、前端 Infrastructure | [`frontend/src/app/`](../frontend/src/app/)、[`frontend/src/infrastructure/`](../frontend/src/infrastructure/)；逐文件见 [`frontend-architecture.md`](modules/frontend-architecture.md) |
 | HTTP Router | [`backend/server/api.py`](../backend/server/api.py) 与各模块 `api.py`；路径见 [`api-registry.md`](api-registry.md) |
 | PRD | [`docs/PRD/README.md`](../docs/PRD/README.md) 与 [`docs/PRD/CHANGELOG.md`](../docs/PRD/CHANGELOG.md) |
+| Excel逐功能测试 | [`EXCEL_FEATURE_TEST_MATRIX.md`](../docs/testing/EXCEL_FEATURE_TEST_MATRIX.md)；后端专项与桌面/移动E2E逐项证据见该矩阵 |
 | 数据、日志与埋点 | 运行目录 `var/`；规则见 [`storage-observability.md`](modules/storage-observability.md) |
 
 ## 十三级一级模块文件入口

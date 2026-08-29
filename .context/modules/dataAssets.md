@@ -24,4 +24,4 @@
 | [`pages/ArtifactDetail.jsx`](../../frontend/src/modules/dataAssets/pages/ArtifactDetail.jsx) | 资产详情聚合页，组合visDatasets分析与visTaskManage推荐 |
 | [`pages/ArtifactDetailPage.jsx`](../../frontend/src/modules/dataAssets/pages/ArtifactDetailPage.jsx) | 详情路由页面壳 |
 
-测试：[`test_data_assets.py`](../../backend/tests/modules/test_data_assets.py)、[`test_contract.py`](../../backend/tests/test_contract.py)、[`contracts.test.jsx`](../../frontend/src/test/contracts.test.jsx)与上传推荐E2E。
+测试：[`test_data_assets.py`](../../backend/tests/modules/test_data_assets.py)、[`test_contract.py`](../../backend/tests/test_contract.py)、[`contracts.test.jsx`](../../frontend/src/test/contracts.test.jsx)与上传推荐/Excel功能E2E；Excel专项通过真实资产进入预览、保存和报告引用链路。

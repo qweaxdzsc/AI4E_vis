@@ -9,4 +9,4 @@
 | [`application.py`](../../backend/modules/MCP/application.py) | 工具 Schema 与一级模块公开用例编排 |
 | [`domain.py`](../../backend/modules/MCP/domain.py) | 工具描述和值对象规则 |
 
-测试：[`test_mcp.py`](../../backend/tests/modules/test_mcp.py)。禁止直接访问其他模块 Repository 或把 `visEngine` 内核绕过业务校验暴露出去。
+测试：[`test_mcp.py`](../../backend/tests/modules/test_mcp.py)。Excel逐功能矩阵将当前能力标记为`demo_only`，因为只有描述符而没有可连接的MCP Server和真实调用。禁止直接访问其他模块 Repository 或把 `visEngine` 内核绕过业务校验暴露出去。

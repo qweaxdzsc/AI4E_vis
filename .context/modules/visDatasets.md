@@ -21,4 +21,4 @@
 | [`module.js`](../../frontend/src/modules/visDatasets/module.js) | 无独立页面的模块注册元数据 |
 | [`api.js`](../../frontend/src/modules/visDatasets/api.js) | 显式解析和重新分析API |
 
-测试：[`test_vis_datasets.py`](../../backend/tests/modules/test_vis_datasets.py)、[`test_contract.py`](../../backend/tests/test_contract.py)及数据资产详情页前端契约。
+测试：[`test_vis_datasets.py`](../../backend/tests/modules/test_vis_datasets.py)、[`test_contract.py`](../../backend/tests/test_contract.py)、[`test_excel_implemented_features.py`](../../backend/tests/test_excel_implemented_features.py)及数据资产详情页/Excel功能E2E。

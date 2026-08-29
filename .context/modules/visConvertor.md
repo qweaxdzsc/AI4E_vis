@@ -10,4 +10,4 @@
 | [`domain.py`](../../backend/modules/visConvertor/domain.py) | 格式能力与转换结果规则 |
 | [`converter.py`](../../backend/modules/visConvertor/converter.py) | VTK/trimesh GLB 转换实现 |
 
-测试：[`test_vis_convertor.py`](../../backend/tests/modules/test_vis_convertor.py) 与几何契约测试。调用方为 [`visGeometry/application.py`](../../backend/modules/visGeometry/application.py)。
+测试：[`test_vis_convertor.py`](../../backend/tests/modules/test_vis_convertor.py)、[`test_excel_implemented_features.py`](../../backend/tests/test_excel_implemented_features.py)与几何契约测试；Excel专项构造真实STL并反读GLB。调用方为 [`visGeometry/application.py`](../../backend/modules/visGeometry/application.py)。

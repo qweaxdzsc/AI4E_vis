@@ -39,5 +39,6 @@
 | [`src/test/contracts.test.jsx`](../../frontend/src/test/contracts.test.jsx) | 模块页面、公开门面和交互契约 |
 | [`scripts/check-architecture.mjs`](../../frontend/scripts/check-architecture.mjs) | 模块边界、二级禁止项和中文注释门禁 |
 | [`e2e/upload-recommend-draw.spec.js`](../../frontend/e2e/upload-recommend-draw.spec.js) | 三服务桌面/移动业务链路 |
+| [`e2e/excel-implemented-features.spec.js`](../../frontend/e2e/excel-implemented-features.spec.js) | 按Excel序号验证O3DV、数据预览、图片、物理场和报告的桌面/移动用户链路 |
 
 路由、页面、共享组件或 Renderer 变化时同步目标模块索引、本文件、相关 PRD/变更记录和测试；错误写根 [`error.log`](../../error.log)。
