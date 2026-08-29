@@ -1,6 +1,6 @@
-"""reportManage模块的实体、版本和导出接入测试。"""
+"""reportManage模块的实体、版本、导出和灾难恢复接入测试。"""
 
-from modules.reportManage import create_export, create_report, duplicate_report, freeze_report, get_export, get_report_version, list_reports
+from modules.reportManage import create_export, create_report, duplicate_report, freeze_report, get_export, get_report_version, list_reports, restore_reports_from_snapshot
 
 
 def test_report_manage_lifecycle(tmp_path, monkeypatch) -> None:
@@ -21,3 +21,27 @@ def test_report_manage_lifecycle(tmp_path, monkeypatch) -> None:
 
     export = create_export(report["report_id"], 1, "html", "portable")
     assert get_export(export["export_id"])["status"] == "queued"
+
+
+def test_restore_reports_from_snapshot_preserves_both_databases(tmp_path, monkeypatch) -> None:
+    """验证恢复只补入缺失报告、可重复执行且不覆盖当前报告。"""
+
+    source = tmp_path / "legacy.sqlite3"
+    target = tmp_path / "current.sqlite3"
+    monkeypatch.setenv("QODER_REPORT_DB", str(source))
+    legacy = create_report({"title": "旧进程新增报告", "author": "测试", "template": "blank"})
+
+    monkeypatch.setenv("QODER_REPORT_DB", str(target))
+    current = create_report({"title": "当前运行库报告", "author": "测试", "template": "blank"})
+    first = restore_reports_from_snapshot(source)
+    assert first == {
+        "reports_inserted": 1, "versions_inserted": 0,
+        "exports_inserted": 0, "records_unchanged": 0,
+    }
+    assert {item["report_id"] for item in list_reports()} == {
+        legacy["report_id"], current["report_id"],
+    }
+
+    second = restore_reports_from_snapshot(source)
+    assert second["reports_inserted"] == 0
+    assert second["records_unchanged"] == 1

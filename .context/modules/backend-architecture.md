@@ -10,6 +10,7 @@
 | [`server/api.py`](../../backend/server/api.py) | FastAPI 唯一装配入口、Router 注册与技术健康 |
 | [`server/moduleRegistry.py`](../../backend/server/moduleRegistry.py) | 十二模块能力元数据和注册顺序 |
 | [`server/trame.py`](../../backend/server/trame.py) | Trame 进程级技术装配入口，不含物理场业务 |
+| [`run_project.py`](../../run_project.py) | 三服务统一启动、健康探测和旧 API 入口拒绝策略 |
 
 ## Infrastructure 根与持久化
 

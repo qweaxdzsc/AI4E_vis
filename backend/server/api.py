@@ -46,6 +46,7 @@ def health() -> dict:
     ensure_builtin_artifacts()
     return {
         "ok": True, "service": "ai4e-vizreport-api",
+        "entrypoint": "server.api", "runtime_layout": "var-v1",
         "artifacts": len(list_artifacts()), "revision": catalog_response()["revision"],
     }
 

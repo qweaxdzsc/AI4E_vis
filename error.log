@@ -4,3 +4,5 @@
 
 2026-08-29 | 后端测试入口 | 从仓库根执行 `pytest backend/tests` 时 16 个模块在收集阶段无法导入 | Python 模块根是 `backend/`，命令未按 CI 工作目录执行 | 文档统一要求先进入 `backend/` 再运行 pytest | 正确入口复验 `82 passed, 1 skipped`
 2026-08-29 | 文档索引审计命令 | `rg` 模式中的反引号被 zsh 当作命令替换，产生 `INDEX.md: command not found` | shell 参数转义不安全 | 改用单引号包裹纯正则并重新执行 | 成功定位仅剩的旧 `INDEX.md` 引用
+2026-08-29 | 数据资产页 → API → SQLite | 页面实时服务状态正常但资产总数为 0 | 8091 被重构前 `api_app.py` 占用，该进程打开 `backend/state/ai4e_vis.sqlite3`；真正 `var/db` 完整保存 56 个资产 | 在线备份旧库、通过报告 Repository 合并两条报告、停止旧进程并切换 `server.api`；启动器新增入口/运行布局校验 | API 返回 `server.api/var-v1` 与 56 个资产；浏览器显示 56/56；相关组合测试 58 passed
+2026-08-29 | 报告编排素材库 → Visualization | 报告内容无法引用以前保存的可视化结果 | 活跃旧库有 0 个 `artifact_visualizations`，而统一 `var/db` 有 38 个 | 与数据资产一起切换统一运行库；用报告 Repository 保留旧进程新增报告 | API 与浏览器均显示 38 个可视化结果，既有报告冻结引用重新可见

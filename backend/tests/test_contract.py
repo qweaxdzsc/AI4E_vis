@@ -20,6 +20,17 @@ from modules.visTaskManage.parameterRegistry import normalize_and_validate, para
 client = TestClient(app)
 
 
+def test_health_identifies_current_runtime_layout() -> None:
+    """健康端点必须让启动器区分模块化入口与仍连接旧库的遗留API。"""
+
+    health = client.get("/api/health")
+    assert health.status_code == 200
+    payload = health.json()
+    assert payload["entrypoint"] == "server.api"
+    assert payload["runtime_layout"] == "var-v1"
+    assert payload["artifacts"] > 0
+
+
 def test_catalog_exact_counts_and_every_method_has_openable_case():
     catalog = client.get("/api/catalog").json()
     assert catalog["counts"] == {"families": 5, "kinds": 19, "functions": 23}

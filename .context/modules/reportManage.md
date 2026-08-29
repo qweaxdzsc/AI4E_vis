@@ -10,7 +10,7 @@
 | [`api.py`](../../backend/modules/reportManage/api.py) | 报告 CRUD、版本、导出和下载 Router |
 | [`application.py`](../../backend/modules/reportManage/application.py) | 报告、草稿冻结和导出用例编排 |
 | [`repository.py`](../../backend/modules/reportManage/repository.py) | 报告实体、版本和导出任务 SQL |
-| [`reportRepository.py`](../../backend/modules/reportManage/reportRepository.py) | 报告文件/冻结内容存取适配 |
+| [`reportRepository.py`](../../backend/modules/reportManage/reportRepository.py) | 报告/版本/导出持久化，以及从一致性SQLite快照恢复缺失报告 |
 | [`quarto.py`](../../backend/modules/reportManage/quarto.py) | 锁定 Quarto 导出、诊断和路径适配 |
 | [`builtinReports.py`](../../backend/modules/reportManage/builtinReports.py) | 内置审计报告注册与冻结数据 |
 | [`gradShafranovReport.py`](../../backend/modules/reportManage/gradShafranovReport.py) | G-S 报告内容适配 |
@@ -28,4 +28,4 @@
 | [`pages/ReportsPage.jsx`](../../frontend/src/modules/reportManage/pages/ReportsPage.jsx) | 报告中心页面 |
 | [`pages/ReportPage.jsx`](../../frontend/src/modules/reportManage/pages/ReportPage.jsx) | 报告阅读与下载页面 |
 
-测试：[`test_report_manage.py`](../../backend/tests/modules/test_report_manage.py)、[`test_quarto_export.py`](../../backend/tests/test_quarto_export.py)、[`test_quarto_project.py`](../../backend/tests/test_quarto_project.py) 与报告 E2E。
+测试：[`test_report_manage.py`](../../backend/tests/modules/test_report_manage.py) 覆盖生命周期和幂等恢复；另有 [`test_quarto_export.py`](../../backend/tests/test_quarto_export.py)、[`test_quarto_project.py`](../../backend/tests/test_quarto_project.py) 与报告 E2E。

@@ -100,6 +100,26 @@ def _http_status(url: str) -> int | None:
         return None
 
 
+def _http_json(url: str) -> dict:
+    """读取本机健康端点JSON；不可达或非对象响应统一返回空字典。"""
+
+    try:
+        with urllib.request.urlopen(url, timeout=1.2) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        return payload if isinstance(payload, dict) else {}
+    except (OSError, urllib.error.URLError, json.JSONDecodeError):
+        return {}
+
+
+def _compatible_running_service(service: Service) -> bool:
+    """确认占用端口的API确实是当前模块化入口，而不是遗留 ``api_app.py``。"""
+
+    if service.name != "api":
+        return True
+    health = _http_json(service.health_url)
+    return health.get("entrypoint") == "server.api" and health.get("runtime_layout") == "var-v1"
+
+
 def _tail(path: Path, lines: int = 18) -> str:
     try:
         return "\n".join(path.read_text(encoding="utf-8", errors="replace").splitlines()[-lines:])
@@ -148,6 +168,14 @@ def start(timeout: float = 30.0) -> int:
     for service in SERVICES:
         previous = state.get(service.name, {})
         if _port_open(service.port):
+            if not _compatible_running_service(service):
+                print(
+                    f"[error] {service.label} 端口 {service.port} 被旧版或不兼容进程占用；"
+                    "请先停止该进程，避免连接 backend/state 等废弃运行库。",
+                    file=sys.stderr,
+                )
+                _rollback_started(started, state)
+                return 1
             ownership = "本启动器管理" if _pid_alive(previous.get("pid")) else "已有外部进程"
             print(f"[ready] {service.label:<18} 127.0.0.1:{service.port}（{ownership}）")
             continue

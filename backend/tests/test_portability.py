@@ -1,4 +1,5 @@
 import json
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
@@ -54,3 +55,23 @@ def test_frontend_lock_is_complete_for_clean_cross_platform_npm_install():
         assert platform["version"] == version
         assert platform["optional"] is True
         assert platform["integrity"].startswith("sha512-")
+
+
+def test_launcher_rejects_legacy_api_health(monkeypatch):
+    """启动器不得把仍连接旧 ``backend/state`` 的 api_app 误判为当前API。"""
+
+    root = Path(__file__).resolve().parents[2]
+    spec = importlib.util.spec_from_file_location("ai4e_run_project", root / "run_project.py")
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    api = next(service for service in module.SERVICES if service.name == "api")
+
+    monkeypatch.setattr(module, "_http_json", lambda _url: {"ok": True, "artifacts": 0})
+    assert module._compatible_running_service(api) is False
+    monkeypatch.setattr(
+        module, "_http_json",
+        lambda _url: {"entrypoint": "server.api", "runtime_layout": "var-v1"},
+    )
+    assert module._compatible_running_service(api) is True

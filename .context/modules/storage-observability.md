@@ -36,3 +36,8 @@ var/
 - [`docs/data-provenance-and-storage.md`](../../docs/data-provenance-and-storage.md)：数据来源和可删除性说明。
 
 迁移必须先备份，再核对 `PRAGMA integrity_check`、表/索引/记录数和对象 SHA-256；不得把用户数据库或上传资产当缓存删除。
+
+统一启动器只接受健康端点声明 `entrypoint=server.api`、`runtime_layout=var-v1` 的当前 API；
+旧 `api_app.py` 即使端口健康也必须拒绝，避免页面再次连接已废弃的 `backend/state` 数据库。
+旧进程期间产生的报告先用 SQLite Backup API 形成一致性快照，再通过 `reportManage`
+Repository 的恢复入口合并，禁止直接复制 WAL 文件或覆盖当前库。

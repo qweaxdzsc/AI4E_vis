@@ -12,6 +12,7 @@ import sqlite3
 import uuid
 from copy import deepcopy
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from infrastructure.config import configured_database_path
@@ -144,6 +145,96 @@ def list_reports() -> list[dict[str, Any]]:
             "SELECT * FROM reports WHERE origin != 'reader-snapshot' ORDER BY updated_at DESC, report_id"
         ).fetchall()
     return [_report_row(row) for row in rows]
+
+
+def restore_reports_from_snapshot(snapshot_database: str | Path) -> dict[str, int]:
+    """从一致性SQLite快照恢复缺失报告，并拒绝覆盖同ID的不同内容。
+
+    恢复属于 ``reportManage`` 的持久化职责，因此由Repository执行。源库只读打开并先做
+    完整性检查；目标库在单个事务中写入报告、不可变版本和导出任务。任何主键内容冲突
+    都会在写入前失败，防止为了“恢复”而静默覆盖当前用户数据。
+    """
+
+    initialize()
+    source_path = Path(snapshot_database).expanduser().resolve()
+    if not source_path.is_file():
+        raise FileNotFoundError(source_path)
+    source_uri = f"file:{source_path}?mode=ro"
+    table_columns = {
+        "reports": (
+            "report_id", "title", "author", "status", "origin", "editable", "brief_json",
+            "draft_json", "draft_revision", "current_version", "created_at", "updated_at",
+        ),
+        "report_versions": (
+            "report_id", "version", "document_json", "content_hash", "created_at", "created_by",
+        ),
+        "report_exports": (
+            "export_id", "report_id", "report_version", "format", "mode", "status", "stage",
+            "output_path", "manifest_json", "error_json", "log_path", "created_at", "updated_at",
+        ),
+    }
+
+    with sqlite3.connect(source_uri, uri=True) as source:
+        source.row_factory = sqlite3.Row
+        integrity = source.execute("PRAGMA integrity_check").fetchone()[0]
+        if integrity != "ok":
+            raise RuntimeError(f"报告恢复源库完整性检查失败: {integrity}")
+        available = {
+            row[0] for row in source.execute("SELECT name FROM sqlite_master WHERE type='table'")
+        }
+        source_rows = {
+            table: source.execute(f"SELECT {', '.join(columns)} FROM {table}").fetchall()
+            if table in available else []
+            for table, columns in table_columns.items()
+        }
+
+    inserted = {"reports": 0, "report_versions": 0, "report_exports": 0}
+    unchanged = {"reports": 0, "report_versions": 0, "report_exports": 0}
+    primary_keys = {
+        "reports": ("report_id",),
+        "report_versions": ("report_id", "version"),
+        "report_exports": ("export_id",),
+    }
+    with _connect() as target:
+        # 先检查所有冲突，再进行任何写入，保证恢复事务不会留下半合并状态。
+        for table, rows in source_rows.items():
+            columns = table_columns[table]
+            keys = primary_keys[table]
+            where = " AND ".join(f"{key}=?" for key in keys)
+            for row in rows:
+                existing = target.execute(
+                    f"SELECT {', '.join(columns)} FROM {table} WHERE {where}",
+                    tuple(row[key] for key in keys),
+                ).fetchone()
+                if existing is None:
+                    continue
+                if tuple(existing[column] for column in columns) != tuple(row[column] for column in columns):
+                    identity = ", ".join(f"{key}={row[key]}" for key in keys)
+                    raise RuntimeError(f"报告恢复冲突: {table} {identity}")
+                unchanged[table] += 1
+
+        for table, rows in source_rows.items():
+            columns = table_columns[table]
+            keys = primary_keys[table]
+            where = " AND ".join(f"{key}=?" for key in keys)
+            placeholders = ", ".join("?" for _ in columns)
+            for row in rows:
+                existing = target.execute(
+                    f"SELECT 1 FROM {table} WHERE {where}", tuple(row[key] for key in keys)
+                ).fetchone()
+                if existing is not None:
+                    continue
+                target.execute(
+                    f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({placeholders})",
+                    tuple(row[column] for column in columns),
+                )
+                inserted[table] += 1
+    return {
+        "reports_inserted": inserted["reports"],
+        "versions_inserted": inserted["report_versions"],
+        "exports_inserted": inserted["report_exports"],
+        "records_unchanged": sum(unchanged.values()),
+    }
 
 
 def freeze_report(report_id: str, created_by: str = "原力") -> dict[str, Any]:

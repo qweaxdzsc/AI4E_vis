@@ -113,8 +113,11 @@
 - 旧上传文件已按 SHA-256 迁入 `var/objects/datasets`，11 个文件逐条哈希一致；SQLite
   已迁入 `var/db/ai4e_vis.sqlite3`，三类资产路径全部为相对 storage key。旧库在删除前
   备份到 `var/backups`，新旧关键记录数一致且 `integrity_check=ok`。
-- 删除旧入口、旧运行目录、旧全局前端目录与生成缓存后，2026-08-29 最终复验的后端全量回归为
-  `82 passed, 1 skipped`；前端架构检查通过、Vitest `11 passed`、生产构建通过；
+- 删除旧入口、旧运行目录、旧全局前端目录与生成缓存后，2026-08-29 数据恢复修订后的后端全量回归为
+  `85 passed, 1 skipped`；前端架构检查通过、Vitest `11 passed`、生产构建通过；
   Playwright 桌面/移动三服务 E2E 为 `19 passed, 1 skipped`。移动端大体积 G-S HTML
   下载用例按测试设计跳过，桌面端同链路已通过。
 - 便携清单已按新目录重建，共 352 个源文件与业务数据条目，机器依赖检查为零。
+- 运行时排查发现重构前 `api_app.py` 仍可占用 8091 并连接废弃 `backend/state`；现已在线
+  备份旧库、通过 `reportManage` Repository 合并两条新增报告、切换到 `server.api`。启动器
+  现在拒绝缺少 `server.api/var-v1` 健康标识的旧进程，防止资产和报告引用再次“假消失”。
