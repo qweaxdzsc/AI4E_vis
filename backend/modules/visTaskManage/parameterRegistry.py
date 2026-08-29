@@ -134,6 +134,8 @@ def _groups_for(kind: str, renderer: str, properties: dict[str, Any]) -> list[di
 
 
 def parameter_contract(function: dict[str, Any], profile: dict[str, Any] | None = None, encoding: dict[str, Any] | None = None) -> dict[str, Any]:
+    """根据方法、数据画像和字段映射生成JSON Schema与默认参数。"""
+
     profile = profile or {}
     encoding = encoding or {}
     kind = function["compatible_kinds"][0]
@@ -311,6 +313,8 @@ def parameter_contract(function: dict[str, Any], profile: dict[str, Any] | None 
 
 
 def enrich_recommendations(payload: dict[str, Any], profile: dict[str, Any], functions: list[dict[str, Any]]) -> dict[str, Any]:
+    """为推荐候选附加当前画像对应的参数契约。"""
+
     function_by_id = {item["id"]: item for item in functions}
     enriched = deepcopy(payload)
     for key in ("candidates", "detected_candidates", "recovery_candidates"):
@@ -325,6 +329,8 @@ def enrich_recommendations(payload: dict[str, Any], profile: dict[str, Any], fun
 
 
 def normalize_and_validate(function: dict[str, Any], profile: dict[str, Any], encoding: dict[str, Any], parameters: Any) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """合并默认参数并返回符合统一格式的Schema校验错误。"""
+
     contract = parameter_contract(function, profile, encoding)
     normalized = deepcopy(contract["default_parameters"])
     if isinstance(parameters, dict):
@@ -343,4 +349,6 @@ def normalize_and_validate(function: dict[str, Any], profile: dict[str, Any], en
 
 
 def enrich_function(function: dict[str, Any]) -> dict[str, Any]:
+    """为目录方法附加无数据画像时的基础参数契约。"""
+
     return {**function, **parameter_contract(function)}

@@ -9,7 +9,7 @@
 | `react-vite/src`、`backend/*.py`、`backend/scripts`、测试与 `.circleci` | 项目实现 | 前后端源码、接口、渲染适配、测试和 CI 配置 | 否 |
 | `backend/data` | 内置文件型案例 | 风洞 CSV、叶片 VTU、燃烧室 VTI、羽流 Parquet、应力 NPZ、日志 CSV、STL/PLY/OBJ、聚变站 GLB 及同源静态快照 | 否；案例功能依赖 |
 | `backend/fixtures/gs` | G-S 精选案例 | 来自 `multi_geometry_baseline` 的八模型指标、八种几何的 PINO/传统解/比较结果和归档来源 HTML；manifest 记录 57 个文件的大小与 SHA-256 | 否；G-S 资产与报告依赖 |
-| `backend/example_data.py` | 确定性生成案例 | 不落大型源文件；运行时为 23 个可视化方法分别生成轻量案例 payload | 可重建，但源码不可删 |
+| `backend/modules/visTaskManage/examples.py` | 确定性生成案例 | 不落大型源文件；运行时为 23 个可视化方法分别生成轻量案例 payload | 可重建，但源码不可删 |
 | `backend/uploads` | 用户上传 | 通过上传—解析—推荐流程保存的原始文件，按 SHA-256 去重 | 否；用户数据 |
 | `backend/state/ai4e_vis.sqlite3*` | 运行状态 | 资产、画像、推荐、冻结 Spec、Visualization、报告及导出任务 | 否；运行真源 |
 | `backend/state/report_exports` | 报告导出 | 成功的 PDF、HTML、离线 ZIP 和日志；Quarto 项目源及重复 assets 属于可重建中间物 | 只清理中间物 |

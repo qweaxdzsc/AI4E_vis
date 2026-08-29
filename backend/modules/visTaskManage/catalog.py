@@ -109,6 +109,8 @@ FUNCTION_ALIASES = {
 
 
 def canonical_function(function_id: str) -> str:
+    """把历史方法标识规范为当前目录中的稳定标识。"""
+
     return FUNCTION_ALIASES.get(function_id, function_id)
 
 
@@ -145,6 +147,8 @@ COUNTS = {"families": len(FAMILIES), "kinds": len(KINDS), "functions": len(FUNCT
 
 
 def validate_catalog() -> None:
+    """启动时校验5家族、19类型、23方法及案例绑定不变量。"""
+
     assert COUNTS == {"families": 5, "kinds": 19, "functions": 23}
     assert len({item["id"] for item in KINDS}) == 19
     assert len({item["id"] for item in FUNCTIONS}) == 23
@@ -160,10 +164,14 @@ validate_catalog()
 
 
 def catalog_response() -> dict:
+    """返回数据家族和语义类型目录响应。"""
+
     return {"revision": REVISION, "counts": COUNTS, "families": FAMILIES, "kinds": KINDS, "updated_at": "2026-08-25T00:00:00+08:00"}
 
 
 def function_response() -> dict:
+    """返回可视化方法与渲染器绑定响应。"""
+
     return {
         "revision": REVISION, "counts": COUNTS, "families": FAMILIES, "kinds": KINDS,
         "functions": FUNCTIONS, "renderer_bindings": RENDERER_BINDINGS,

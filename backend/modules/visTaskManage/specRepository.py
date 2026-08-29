@@ -13,7 +13,7 @@ from contextlib import closing
 from datetime import datetime, timezone
 from typing import Any
 
-from catalog_data import canonical_function
+from .catalog import canonical_function
 from infrastructure.config import configured_database_path
 from infrastructure.persistence.sqlite import connect, transaction
 

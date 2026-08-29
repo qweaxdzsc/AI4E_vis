@@ -68,7 +68,7 @@
       "sha256": "b87875dbe79c59a27dfc9700bab7db0885e53f050014026d78b1204c57b44db3"
     },
     {
-      "path": "backend/example_data.py",
+      "path": "backend/modules/visTaskManage/examples.py",
       "bytes": 25903,
       "sha256": "74005883dabff1f6ead6c4c67a2da6a7d5b73a0c89145e0cadc4bd30c01814e2"
     },
@@ -78,12 +78,12 @@
       "sha256": "1d913a710e44ecf8678479bd65b5d98946a38ca3a6e4ac6ea7e35c36f3b1a125"
     },
     {
-      "path": "backend/report_store.py",
+      "path": "backend/modules/reportManage/reportRepository.py",
       "bytes": 19636,
       "sha256": "1d8f97eda91e3cade97eb3870cc7eb31f46bdceb3be3c6db4ccf3b5ae1c12ee5"
     },
     {
-      "path": "backend/parameter_registry.py",
+      "path": "backend/modules/visTaskManage/parameterRegistry.py",
       "bytes": 21625,
       "sha256": "9bd442680aa7b15bafebc7308b21be2b2cf11c067dfc2d598508542596e22df3"
     },
@@ -93,7 +93,7 @@
       "sha256": "8c5b8f2589804e38b3a507c6d2d187c3e562cff7cf9d700e12e96d42f77bbff7"
     },
     {
-      "path": "backend/catalog_data.py",
+      "path": "backend/modules/visTaskManage/catalog.py",
       "bytes": 13411,
       "sha256": "7c1e38c9279fe7743205142a2306b2a981ee97a31e58a53d89c9b29aa120b9eb"
     },

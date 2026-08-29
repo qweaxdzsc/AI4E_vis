@@ -9,8 +9,8 @@ from fastapi.testclient import TestClient
 
 import api_app as api_module
 from api_app import app
-from catalog_data import FUNCTIONS
-from parameter_registry import normalize_and_validate, parameter_contract
+from modules.visTaskManage.catalog import FUNCTIONS
+from modules.visTaskManage.parameterRegistry import normalize_and_validate, parameter_contract
 
 
 client = TestClient(app)

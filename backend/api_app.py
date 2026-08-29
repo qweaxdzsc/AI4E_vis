@@ -39,8 +39,8 @@ from fastapi import Body, FastAPI, File, Form, HTTPException, Request, UploadFil
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
-from catalog_data import FUNCTIONS, KINDS, canonical_function, catalog_response, function_response
-from example_data import CASES, example_payload
+from modules.visTaskManage.catalog import FUNCTIONS, KINDS, canonical_function, catalog_response, function_response
+from modules.visTaskManage.examples import CASES, example_payload
 from gs_report import REPORT_ID as GS_REPORT_ID, ROOT as GS_ROOT, build_report as build_gs_report, report_list_item as gs_report_list_item
 from miller_report import REPORT_ID as MILLER_REPORT_ID, build_report as build_miller_report, report_list_item as miller_report_list_item
 from modules.reportDesigner import get_draft, replace_draft
@@ -59,15 +59,16 @@ from modules.visIO import (
 )
 from modules.visTaskManage import append_version, create_spec, get_version, list_specs, list_versions
 from report_data import REPORT_DOCUMENTS, REPORTS
-from parameter_registry import enrich_function, enrich_recommendations, normalize_and_validate
+from modules.visTaskManage.parameterRegistry import enrich_function, enrich_recommendations, normalize_and_validate
 from quarto_service import EXPORT_ROOT, quarto_health, start_export
+from infrastructure.config import runtime_paths
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(HERE, "data")
 UPLOAD_DIR = os.environ.get("QODER_UPLOAD_DIR", os.path.join(HERE, "uploads"))
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-# 可解析文件型 Artifact；其余十九类案例由 example_data.py 提供确定性 payload。
+# 可解析文件型Artifact；其余十九类案例由visTaskManage.examples提供确定性payload。
 REGISTRY = {
     "A-1024": {"file": "cfd_wing_pressure_surface.csv", "format": "CSV", "declared_kind": "table", "name": "机翼表面压力分布（CFD）"},
     "A-1025": {"file": "wind_tunnel_ts_pitot.csv", "format": "CSV", "declared_kind": "timeseries", "name": "风洞皮托管压力时序"},
@@ -896,6 +897,8 @@ def recommend_artifact(artifact_id: str, function_id: str | None = None) -> dict
     recommendations = stored.get("recommendations")
     if stored["parse_status"] != "ready" or not recommendations:
         recommendations = analyze_artifact(artifact_id)["recommendations"]
+        # 首次分析会写入画像；必须重新读取，不能用分析前的空profile生成动态字段Schema。
+        stored = get_artifact(artifact_id)
     # Normalize records persisted by older application revisions before
     # returning the current public contract.
     recommendations.pop("variant", None)
@@ -1485,7 +1488,10 @@ def api_o3dv_representation(artifact_id: str):
         raise HTTPException(404, f"源模型不存在: {artifact_id}")
     if Path(source_path).suffix.lower() == ".glb":
         return FileResponse(source_path, media_type="model/gltf-binary", filename=f"{artifact_id}.glb")
-    output_path = os.path.join(HERE, "cache", "o3dv", f"{artifact_id}.glb")
+    # 转换结果是可重建派生文件，必须写入统一运行目录而不是后端源码树。
+    conversion_dir = runtime_paths().derived / "conversions"
+    conversion_dir.mkdir(parents=True, exist_ok=True)
+    output_path = str(conversion_dir / f"{artifact_id}.glb")
     try:
         convert_to_glb(source_path, output_path)
     except Exception as exc:  # noqa: BLE001

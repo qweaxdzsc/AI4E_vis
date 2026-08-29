@@ -9,8 +9,8 @@ import random
 import urllib.parse
 from datetime import datetime, timezone
 
-from catalog_data import FUNCTIONS, canonical_function
-from parameter_registry import parameter_contract
+from .catalog import FUNCTIONS, canonical_function
+from .parameterRegistry import parameter_contract
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -234,6 +234,8 @@ def _graph_payload() -> dict:
 
 
 def example_payload(artifact_id: str, api_base: str = API_BASE) -> dict:
+    """生成指定确定性案例的前端可视化载荷。"""
+
     case = CASES[artifact_id]
     kind, method_id = case["kind"], case["function_id"]
     api_base = api_base.rstrip("/")
