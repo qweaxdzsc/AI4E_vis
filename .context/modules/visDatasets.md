@@ -2,6 +2,10 @@
 
 职责：格式解析、数据画像、质量体检、统计和数据内容查看；不拥有资产表、上传或资产页面。PRD：[`visDatasets.md`](../../docs/PRD/visDatasets.md)。
 
+## 模块设计
+
+`visDatasets`是数据内容理解限界上下文，不是资产目录。解析器、画像、质量问题和值统计属于本模块Domain/Application；需要保存分析结果时经`dataAssets.__init__`公开用例回写，不建立本模块资产Repository。前端只暴露分析API供资产详情等聚合Page使用，不拥有数据资产路由。
+
 ## 后端文件
 
 | 文件 | 作用 |

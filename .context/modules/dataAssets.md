@@ -2,6 +2,10 @@
 
 职责：资产登记、上传、SHA-256去重、列表/详情、分类版本、原始文件定位，以及`artifacts`和`artifact_classification_history`表。PRD：[`dataAssets.md`](../../docs/PRD/dataAssets.md)。
 
+## 模块设计
+
+`dataAssets`是资产生命周期聚合根和文件所有权边界。上传、去重、资产状态、分类历史与文件落盘在同一应用事务中编排；SQLite表和写入只由本模块Repository处理。`visDatasets`可以通过公开门面返回解析/画像结果，但不得反向拥有资产表。前端详情Page通过各模块`index.js`组合本模块资产对象、`visDatasets`分析和`visTaskManage`推荐。
+
 ## 后端文件
 
 | 文件 | 作用 |

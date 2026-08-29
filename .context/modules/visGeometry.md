@@ -2,6 +2,10 @@
 
 职责：几何表现、视角归一化和 O3DV 适配。PRD：[`visGeometry.md`](../../docs/PRD/visGeometry.md)。
 
+## 模块设计
+
+`visGeometry`拥有几何表现与交互语义，O3DV只是模块专属出站适配器。Application通过`dataAssets`取得受控文件、按需调用`visConvertor`公开用例，再产出O3DV表现；转换器实现和原始资产持久化不进入本模块。前端以可复用GeometryViewer为主，当前无需为凑结构建立独立Page。
+
 ## 后端文件
 
 | 文件 | 作用 |

@@ -17,3 +17,5 @@
 2026-08-29 | 后端全量回归/维护计划测试 | 沙箱内全量测试为106通过、1失败、1跳过，maintenance子进程无法只读打开backend/state旧SQLite | SQLite只读查询仍需要在数据库目录创建锁/临时状态，当前仓库对普通沙箱调用不可写 | 保持维护脚本非破坏语义不变，在获批仓库写权限环境复跑全量测试 | 107 passed，1 skipped
 2026-08-29 | 前端Vitest启动 | 普通沙箱无法写node_modules/.vite-temp，Vitest在收集前EPERM退出 | Vite必须生成临时配置模块，仓库对普通沙箱调用不可写 | 在获批仓库写权限环境复跑，不修改业务代码规避正常缓存机制 | 13 passed
 2026-08-29 | Excel报告管理完整E2E | 桌面和移动项目共用隔离服务后，同名测试报告及副本累计，移动端精确单元素断言发生3项匹配 | 专项单独运行时数据库为空掩盖了跨项目数据累计，业务查询本身正确 | 报告标题加入项目名，并用本次创建的report_id定位唯一行 | 完整E2E 31 passed，1 skipped
+2026-08-29 | 便携清单只读校验 | 从仓库根调用`.venv/bin/python`时命令不存在 | Python虚拟环境实际位于`backend/.venv`，校验命令遗漏`backend/`前缀 | 改用`backend/.venv/bin/python backend/scripts/create_portable_bundle.py --check-only` | 校验结果`ok=true`，未发现机器依赖目录
+2026-08-29 | 总体架构文档导航 | 提交前链接审计发现多个入口仍指向不存在的`docs/migration/PLAN.md` | 总体计划已移动为`docs/architecture/architecture.md`，引用和门禁未同步 | 统一修正AGENTS、Context、PRD变更记录、迁移README及架构测试中的目标路径 | 架构测试和Markdown相对链接门禁复验通过

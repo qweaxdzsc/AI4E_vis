@@ -8,10 +8,12 @@ alwaysApply: false
 
 - 先读 `AGENTS.md`、`.context/index.md`、目标模块索引和相关 `docs/PRD/`；从 Router 沿 Application、Domain、Repository、数据库、调用方和测试读完整链路后再改。
 - 使用 Python 3.11+（推荐 3.13）、FastAPI、SQLite、Trame、VTK；依赖只写 `backend/requirements.txt`，不得私建第二套依赖清单。
-- 业务只放 `backend/modules/<一级模块>`；进程装配归 `server`，无业务技术基座归 `infrastructure`。
+- 总体采用 DDD（领域驱动设计）和端口适配思想：十三级 `backend/modules/<一级模块>` 是限界上下文，目录先按业务模块切分，再在模块内按实际复杂度进行技术分层；一级模块应高内聚、低耦合并可整体拆分。
+- `api.py` 是入站适配层，只转换协议、请求响应和错误；`application.py` 是应用层，编排用例、事务、补偿和跨对象协作；`domain.py` 是领域层，保存实体、值对象、不变量和不依赖IO的纯规则；`repository.py` 是持久化端口及适配，独占本模块表、SQL和映射。小模块可以合并简单规则，但不得制造空壳层或越过职责边界。
+- 进程装配归 `server`，无业务技术基座归 `infrastructure`；依赖方向固定为 `server → module.api → application → domain/repository/adapters → infrastructure`，Domain 不反向依赖 FastAPI、SQLite 或 Server。
 - 跨模块只能导入目标模块 `__init__.py`；禁止访问其他模块 Repository、SQL、内部 Domain。小模块按需分层，不制造空壳。
 - `dataAssets`独占资产登记、上传、原始文件、`artifacts`与分类历史；`visDatasets`只做解析、画像、体检、统计和内容查看，不得重建资产Repository。
-- Router 只做 HTTP 适配；Application 编排用例和事务；Domain 保存纯规则；Repository 独占模块表、SQL 和映射，并复用 `infrastructure.persistence`。
+- 聚合边界与事务边界由 Application 明确；所有持久化写操作经过所属模块 Repository，并复用 `infrastructure.persistence` 的连接、WAL、外键和事务原语。Router 不执行 SQL，Domain 不提交事务，Server 不迁移业务表。
 - `visPhysField/modules/*` 共享一级 Router、Application、Repository、SQLite 与 Trame 会话；禁止二级 Router、Repository、Server、端口。
 - `visEngine` 只允许 VTK/数值内核、缓存和性能原语，禁止 FastAPI、Trame Server、URL、SQLite、任务、资产和报告语义。
 - 运行文件只写 `var/`；数据库只存相对 `storage_key`；测试必须使用临时 SQLite 或副本。

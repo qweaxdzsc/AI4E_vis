@@ -191,7 +191,7 @@ def test_context_index_and_project_rules_are_complete() -> None:
     for required_pointer in (
         ".context/index.md", ".cursor/rules/ai4e-vis-backend.mdc",
         ".cursor/rules/ai4e-vis-frontend.mdc", "backend/requirements.txt",
-        "run_project.py", "docs/PRD/", "error.log",
+        "run_project.py", "docs/PRD/", "docs/architecture/architecture.md", "error.log",
     ):
         assert required_pointer in agents
     assert (REPOSITORY_ROOT / "docs" / "PRD" / "README.md").exists()
@@ -203,4 +203,22 @@ def test_context_index_and_project_rules_are_complete() -> None:
     frontend_rule = _source(rules_root / "ai4e-vis-frontend.mdc")
     assert "globs: backend/**/*.py" in backend_rule
     assert "globs: frontend/src/**/*.{js,jsx,css}" in frontend_rule
+    assert "DDD" in backend_rule and "限界上下文" in backend_rule
+    assert "模块优先" in frontend_rule and "微领域驱动" in frontend_rule
+    assert "Page" in frontend_rule and "聚合业务对象" in frontend_rule
+    assert all(token in agents for token in (".context", "PRD", "测试用例", "error.log", "中文注释", "上下游链路"))
+
+    architecture_plan = REPOSITORY_ROOT / "docs" / "architecture" / "architecture.md"
+    assert architecture_plan.exists()
+    plan_source = _source(architecture_plan)
+    assert "十三级一级模块" in plan_source
+    assert "dataAssets" in plan_source and "visEngine" in plan_source
+    assert "后端 DDD 设计" in plan_source and "前端微领域驱动设计" in plan_source
+
+    global_index = _source(context_root / "index.md")
+    assert "后端：DDD" in global_index
+    assert "前端：模块优先的微领域驱动" in global_index
+    for module_name in MODULE_NAMES:
+        module_context = _source(context_root / "modules" / f"{module_name}.md")
+        assert "模块设计" in module_context
     assert "SPDM" not in backend_rule + frontend_rule

@@ -2,6 +2,10 @@
 
 职责：可视化预览、冻结资产、保存、查询与导出边界。PRD：[`visIO.md`](../../docs/PRD/visIO.md)。
 
+## 模块设计
+
+`visIO`以可视化资产为聚合边界，负责表现清单、Spec冻结引用、保存冲突和导出状态；`artifact_visualizations`表与SQL只归本模块Repository。它通过公开门面引用`dataAssets`和`visTaskManage`标识，不读取对方表。前端提供保存/选择能力供任务工作台和报告编排组合，当前无独立Page也不建立全局导出API。
+
 ## 后端文件
 
 | 文件 | 作用 |

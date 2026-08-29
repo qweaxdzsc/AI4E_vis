@@ -2,6 +2,10 @@
 
 职责：几何兼容格式到 GLB 的转换和失败诊断；当前无前端模块。PRD：[`visConvertor.md`](../../docs/PRD/visConvertor.md)。
 
+## 模块设计
+
+`visConvertor`以一次格式转换命令/结果为业务边界，负责输入能力判断、输出约束和失败诊断；转换实现是本模块适配器，不属于`visEngine`。调用方只能使用`__init__.py`公开用例，输入/输出文件落盘复用Infrastructure存储原语。没有独立UI需求时不建立前端模块。
+
 | 后端文件 | 作用 |
 | --- | --- |
 | [`__init__.py`](../../backend/modules/visConvertor/__init__.py) | 转换公开门面 |

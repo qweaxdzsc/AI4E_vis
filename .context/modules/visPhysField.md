@@ -2,6 +2,10 @@
 
 职责：三维物理场显示、数据提取、数据概览及统一 Trame 会话。PRD：[`visPhysField.md`](../../docs/PRD/visPhysField.md)。二级模块完整索引见 [`visPhysField/index.md`](visPhysField/index.md)。
 
+## 模块设计
+
+`visPhysField`是一个大型一级限界上下文，以物理场会话/显示配置为聚合边界。一级API、Application、Repository和Trame适配统一承载事务、连接和公开协议，三个二级业务只实现领域能力；纯VTK/数值计算可调用`visEngine`公开内核，但云图、时序、Probe和多结果等业务语义必须留在本模块。调用方向为`api → application → modules/<business> → visEngine(可选)/repository`。
+
 ## 后端一级基座
 
 | 文件 | 作用 |

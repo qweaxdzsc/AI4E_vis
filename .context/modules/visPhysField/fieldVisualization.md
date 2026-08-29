@@ -2,6 +2,10 @@
 
 职责：视角、云图、矢量、切面/流线/等值分析、Probe、色带、显示样式、时序、动画与多结果。
 
+## 二级模块设计
+
+本模块只实现物理场“如何显示和交互”的业务规则，不拥有独立Router、Application、Repository、URL或Trame Server。后端命令由一级Application调度，纯计算按需调用`visEngine`；前端Hook和Component全部消费一级API/Provider/Store，不建立独立公开门面。
+
 ## 后端文件
 
 | 文件 | 作用 |

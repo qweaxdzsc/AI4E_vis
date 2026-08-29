@@ -1,5 +1,12 @@
 # PRD 变更记录
 
+## 2026-08-29 · 架构计划与开发规则归一
+
+- 本次不改变用户可见产品功能，将外部`PLAN.md`校对后纳入`docs/architecture/architecture.md`；按当前代码修正为十三级一级模块，并明确`dataAssets`与`visDatasets`边界。
+- 根`AGENTS.md`收敛为信息入口和强制工作流，明确每次修改同步`.context`、PRD与测试，错误记录`error.log`，代码必须有中文注释，修改前阅读完整上下游链路，修改后执行对应测试。
+- `.context/index.md`增加后端DDD和前端模块优先/微领域驱动总体设计；十三级模块与`visPhysField`二级模块索引补充限界上下文、调用方向和持久化所有权。
+- 前后端rules分别固化DDD分层、Repository事务边界，以及Page组合聚合业务对象、模块内/共享Components边界；架构测试增加文档和规则防漂移门禁。
+
 ## 2026-08-29 · Excel既有功能逐项回归
 
 - 本次不新增产品功能，按`可视化功能模块.xlsx`“功能模块”Sheet逐项核对重构前既有能力。

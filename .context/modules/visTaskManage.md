@@ -2,6 +2,10 @@
 
 职责：目录、推荐、参数 Schema、示例和 VisualizationSpec 版本。PRD：[`visTaskManage.md`](../../docs/PRD/visTaskManage.md)；变更记录：[`CHANGELOG.md`](../../docs/PRD/CHANGELOG.md)。
 
+## 模块设计
+
+`visTaskManage`以可视化任务/VisualizationSpec为聚合边界，Application组合目录、推荐、参数校验与版本用例，Spec Repository独占不可变版本和乐观锁SQL。它只通过`dataAssets`公开门面读取资产，通过目标渲染模块公开门面组合预览；前端Page负责工作台布局，不直接访问其他模块内部API或状态。
+
 ## 后端
 
 | 文件 | 作用 |

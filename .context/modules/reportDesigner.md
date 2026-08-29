@@ -2,6 +2,10 @@
 
 职责：ReportDocument、草稿、布局、历史操作和乐观锁；不拥有报告导出任务。PRD：[`reportDesigner.md`](../../docs/PRD/reportDesigner.md)。
 
+## 模块设计
+
+`reportDesigner`以ReportDocument草稿为聚合边界，Domain维护文档结构与布局不变量，Repository只拥有草稿修订和乐观锁SQL。它不创建报告实体或导出任务；冻结/导出由`reportManage`公开用例编排。前端编辑Page只组合本模块文档操作、`visIO`素材选择和其他公开业务组件。
+
 ## 后端文件
 
 | 文件 | 作用 |

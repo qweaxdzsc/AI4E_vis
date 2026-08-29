@@ -2,6 +2,10 @@
 
 职责：脚本校验、脚本化用例与未来持久化边界；当前无前端模块。PRD：[`automation.md`](../../docs/PRD/automation.md)。
 
+## 模块设计
+
+`automation`以脚本定义和执行请求为聚合边界，只通过其他一级模块公开用例编排能力，不绕过领域校验访问Repository或`visEngine`。脚本持久化一旦启用由本模块Repository拥有；尚未实现的保存/执行必须明确返回未就绪，不用目录或占位接口伪装完成。
+
 | 后端文件 | 作用 |
 | --- | --- |
 | [`__init__.py`](../../backend/modules/automation/__init__.py) | 脚本化公开门面 |

@@ -2,6 +2,10 @@
 
 职责：把一级模块公开操作描述为 MCP 工具；当前无前端模块和独立 HTTP Router。PRD：[`MCP.md`](../../docs/PRD/MCP.md)。
 
+## 模块设计
+
+`MCP`是协议防腐和工具编排限界上下文，不复制被封装模块的业务规则。工具Schema映射到一级模块`__init__.py`公开用例，鉴权、校验、错误语义仍由所属业务模块负责；禁止直接暴露Repository、SQL或`visEngine`内核。MCP Server是否落地属于本模块协议适配，不在FastAPI Router中伪装。
+
 | 后端文件 | 作用 |
 | --- | --- |
 | [`__init__.py`](../../backend/modules/MCP/__init__.py) | MCP 工具描述公开门面 |

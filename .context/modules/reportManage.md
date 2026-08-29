@@ -2,6 +2,10 @@
 
 职责：报告中心、版本、复制、冻结、导出任务、Quarto 和内置报告。PRD：[`reportManage.md`](../../docs/PRD/reportManage.md)。
 
+## 模块设计
+
+`reportManage`以报告实体、不可变版本和导出任务为聚合边界，Repository独占对应SQL，Quarto是模块专属导出适配器。冻结时通过`reportDesigner`公开用例取得已校验文档，并通过`visIO`公开用例引用可视化资产；不得跨表读取对方内部状态。前端报告中心/阅读Page与编辑Page分属不同模块。
+
 ## 后端文件
 
 | 文件 | 作用 |
