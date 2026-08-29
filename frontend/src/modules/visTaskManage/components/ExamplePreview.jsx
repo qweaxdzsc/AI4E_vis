@@ -1,17 +1,19 @@
+/** 可视化任务案例预览：按 renderer owner 选择共享渲染器或几何模块。 */
+
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Button, Empty, Skeleton, Table, Tag } from 'antd';
 import ReactMarkdown from 'react-markdown';
 import { Link } from 'react-router-dom';
-import GEOViewer from '../GEOViewer.jsx';
-import ConnectionStatus from './ConnectionStatus.jsx';
-import useRemoteSnapshot from '../../hooks/useRemoteSnapshot.js';
-import { apiExample, apiRendererHealth } from '../../modules/visTaskManage/api.js';
-import { apiVisualization } from '../../modules/visIO/index.js';
+import { GeometryViewer as GEOViewer } from '../../visGeometry/index.js';
+import ConnectionStatus from '../../../infrastructure/components/ConnectionStatus.jsx';
+import useRemoteSnapshot from '../../../infrastructure/hooks/useRemoteSnapshot.js';
+import { apiExample, apiRendererHealth } from '../api.js';
+import { apiVisualization } from '../../visIO/index.js';
 
-const EChartsRenderer = lazy(() => import('../renderers/EChartsRenderer.jsx'));
-const PlotlyRenderer = lazy(() => import('../renderers/PlotlyRenderer.jsx'));
-const VegaRenderer = lazy(() => import('../renderers/VegaRenderer.jsx'));
-const ReactFlowRenderer = lazy(() => import('../renderers/ReactFlowRenderer.jsx'));
+const EChartsRenderer = lazy(() => import('../../../infrastructure/rendering/renderers/EChartsRenderer.jsx'));
+const PlotlyRenderer = lazy(() => import('../../../infrastructure/rendering/renderers/PlotlyRenderer.jsx'));
+const VegaRenderer = lazy(() => import('../../../infrastructure/rendering/renderers/VegaRenderer.jsx'));
+const ReactFlowRenderer = lazy(() => import('../../../infrastructure/rendering/renderers/ReactFlowRenderer.jsx'));
 const stableRowKey = (row) => row.id ?? row.point_id ?? row.key ?? JSON.stringify(row);
 const sourceColors = { 'file-fixture': 'blue', 'generated-demo': 'cyan', 'open-source-reconstruction': 'geekblue', 'negative-validation': 'red', 'user-upload': 'green' };
 

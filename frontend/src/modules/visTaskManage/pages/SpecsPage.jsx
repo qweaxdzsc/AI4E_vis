@@ -8,11 +8,11 @@ import {
   apiAppendVisualizationSpec, apiCreateVisualizationSpec, apiSpecs,
   apiVisualizationSpecVersion, apiVisualizationSpecVersions
 } from '../api.js';
-import { terminologyLabel } from '../../../config/terminology.js';
-import useRemoteSnapshot from '../../../hooks/useRemoteSnapshot.js';
-import { fallbackSpecs } from '../../../data/fallbackV2.js';
-import ConnectionStatus from '../../../components/v2/ConnectionStatus.jsx';
-import PageTitle from '../../../components/v2/PageTitle.jsx';
+import { terminologyLabel } from '../terminology.js';
+import useRemoteSnapshot from '../../../infrastructure/hooks/useRemoteSnapshot.js';
+import { fallbackSpecs } from '../fallback.js';
+import ConnectionStatus from '../../../infrastructure/components/ConnectionStatus.jsx';
+import PageTitle from '../../../infrastructure/components/PageTitle.jsx';
 
 const blank = { spec_id: '', version: null, artifact_id: 'CASE-SCALAR-NUMBER', function_id: 'core.scalar-number@2.0.0', kind: 'scalar', params: {} };
 

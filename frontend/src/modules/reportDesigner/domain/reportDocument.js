@@ -1,3 +1,5 @@
+/** 报告编排前端领域模型：内容块、十二列布局以及撤销重做的纯状态变换。 */
+
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const uid = (prefix) => `${prefix}-${globalThis.crypto?.randomUUID?.().slice(0, 10) ?? Math.random().toString(36).slice(2, 12)}`;
 

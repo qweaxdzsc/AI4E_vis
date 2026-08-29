@@ -1,4 +1,4 @@
-/* ============================================================
+/** ============================================================
    AI4E VizReport — GEOViewer：Online3DViewer 三维查看容器
    GEO 纯几何（STL/PLY/OBJ）走全新 Online3DViewer 引擎：
    查看器资产自托管（public/3dviewer/embed.html + o3dv.min.js），
@@ -8,7 +8,7 @@
 import { useEffect, useState } from 'react';
 import { Button, Space, Spin, Tag } from 'antd';
 import { ReloadOutlined, WarningOutlined, AimOutlined } from '@ant-design/icons';
-import { o3dvEmbedUrl } from '../config/backend.js';
+import { o3dvEmbedUrl } from '../api.js';
 
 const PROBE_TIMEOUT = 6000;
 

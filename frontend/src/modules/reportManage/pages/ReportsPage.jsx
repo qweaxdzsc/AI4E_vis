@@ -5,10 +5,10 @@ import { Alert, App as AntApp, Button, Form, Input, Modal, Select, Space, Table,
 import { EditOutlined, EyeOutlined, PlusOutlined } from '@ant-design/icons';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiCreateReport, apiDuplicateReport, apiReports } from '../api.js';
-import useRemoteSnapshot from '../../../hooks/useRemoteSnapshot.js';
-import { fallbackReports } from '../../../data/fallbackV2.js';
-import ConnectionStatus from '../../../components/v2/ConnectionStatus.jsx';
-import PageTitle from '../../../components/v2/PageTitle.jsx';
+import useRemoteSnapshot from '../../../infrastructure/hooks/useRemoteSnapshot.js';
+import { fallbackReports } from '../fallback.js';
+import ConnectionStatus from '../../../infrastructure/components/ConnectionStatus.jsx';
+import PageTitle from '../../../infrastructure/components/PageTitle.jsx';
 
 const statusMeta = {
   succeeded: ['success', '完整'], partial: ['warning', '部分完成'], failed: ['error', '失败诊断'], draft: ['processing', '草稿']

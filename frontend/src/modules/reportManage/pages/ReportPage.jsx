@@ -11,10 +11,10 @@ import { AriaComponent, GridComponent, LegendComponent, TitleComponent, TooltipC
 import { SVGRenderer } from 'echarts/renderers';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { apiCreateReportExport, apiReport, apiReportExport, apiReportSnapshot, reportExportDownloadUrl } from '../api.js';
-import useRemoteSnapshot from '../../../hooks/useRemoteSnapshot.js';
-import ConnectionStatus from '../../../components/v2/ConnectionStatus.jsx';
-import ExamplePreview from '../../../components/v2/ExamplePreview.jsx';
-import PageTitle from '../../../components/v2/PageTitle.jsx';
+import useRemoteSnapshot from '../../../infrastructure/hooks/useRemoteSnapshot.js';
+import ConnectionStatus from '../../../infrastructure/components/ConnectionStatus.jsx';
+import { ExamplePreview } from '../../visTaskManage/index.js';
+import PageTitle from '../../../infrastructure/components/PageTitle.jsx';
 
 const stableRowKey = (row) => row.id ?? row.key ?? JSON.stringify(row);
 const reportPalette = ['#1677ff', '#0e9f9f', '#8250df', '#d97706', '#dc2626', '#18934e', '#5b6b7f', '#c2418c'];

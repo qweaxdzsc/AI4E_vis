@@ -1,3 +1,5 @@
+/** 可视化任务模块统一对外展示的中文业务术语。 */
+
 export const UI_TERMS = Object.freeze({
   artifact: '数据资产',
   family: '数据家族',

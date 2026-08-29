@@ -3,8 +3,8 @@
 import { Button } from 'antd';
 import { ArrowLeftOutlined } from '@ant-design/icons';
 import { Link, useParams } from 'react-router-dom';
-import ExamplePreview from '../../../components/v2/ExamplePreview.jsx';
-import PageTitle from '../../../components/v2/PageTitle.jsx';
+import ExamplePreview from '../components/ExamplePreview.jsx';
+import PageTitle from '../../../infrastructure/components/PageTitle.jsx';
 
 export default function ExamplePage() {
   const { artifactId } = useParams();

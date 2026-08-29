@@ -20,12 +20,12 @@ import { Link, useParams } from 'react-router-dom';
 import { apiFreezeReport, apiQuartoHealth, apiReportDraft, apiSaveReportDraft } from '../api.js';
 import { apiCreateReportExport, apiReportExport, reportExportDownloadUrl } from '../../reportManage/index.js';
 import { apiVisualizations } from '../../visIO/index.js';
-import PageTitle from '../../../components/v2/PageTitle.jsx';
+import PageTitle from '../../../infrastructure/components/PageTitle.jsx';
 import {
   addRow, addSection, createBlock, duplicateBlock, historyReducer, initialHistory,
   insertBlock, locateBlock, locateRow, moveBlock, moveBlockByStep, removeBlock,
   resizeBlock, updateBlock, updateSection
-} from '../../../lib/reportDocument.js';
+} from '../domain/reportDocument.js';
 
 const BLOCK_LABELS = {
   markdown: '文字', visualization: '可视化结果', metric: '指标', table: '表格', image: '图片',

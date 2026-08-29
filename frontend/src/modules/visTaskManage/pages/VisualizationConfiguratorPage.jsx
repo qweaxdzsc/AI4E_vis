@@ -12,8 +12,8 @@ import {
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { apiArtifact, apiArtifactRecommendations } from '../../visDatasets/index.js';
 import { apiCreateArtifactVisualization, apiPreviewArtifactVisualization, apiVisualization } from '../../visIO/index.js';
-import ExamplePreview from '../../../components/v2/ExamplePreview.jsx';
-import PageTitle from '../../../components/v2/PageTitle.jsx';
+import ExamplePreview from '../components/ExamplePreview.jsx';
+import PageTitle from '../../../infrastructure/components/PageTitle.jsx';
 
 const clone = (value) => JSON.parse(JSON.stringify(value ?? {}));
 

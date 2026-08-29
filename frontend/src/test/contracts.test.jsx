@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import App from '../App.jsx';
-import { API_BASE } from '../config/backend.js';
-import { fallbackCatalog, fallbackFunctions, fallbackSpecs } from '../data/fallbackV2.js';
-import { UI_TERMS } from '../config/terminology.js';
+import { API_BASE } from '../infrastructure/http/client.js';
+import { fallbackCatalog, fallbackFunctions, fallbackSpecs } from '../modules/visTaskManage/fallback.js';
+import { UI_TERMS } from '../modules/visTaskManage/terminology.js';
 import {
   createBlock, createRow, createSection, historyReducer, initialHistory, insertBlock,
   locateBlock, moveBlock, resizeBlock
-} from '../lib/reportDocument.js';
+} from '../modules/reportDesigner/domain/reportDocument.js';
 
 afterEach(() => {
   cleanup();

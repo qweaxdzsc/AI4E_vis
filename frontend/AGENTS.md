@@ -1,54 +1,30 @@
-# AGENTS.md
+# AI4E_Vis 前端开发规范
 
-<!-- QODERWORK_CANVAS_HANDOFF_START -->
-## QoderWork Canvas Handoff
+本文件补充仓库根 `AGENTS.md`，适用于 `frontend/**`。发生冲突时以根规范和用户当前要求为准。
 
-This project was handed off from QoderWork Canvas to Qoder.
+## 模块优先
 
-### Context
+- 业务代码必须位于 `src/modules/<moduleName>/`，不得重新建立全局业务 `pages`、`api`、`store` 或 `data`。
+- 一级模块可以按实际规模选择 `model.js`、`api.js`、`hooks/`、`components/` 和 `pages/`，禁止为了目录对称创建空文件。
+- `module.js` 只声明路由、导航和权限元数据；`index.js` 是其他模块唯一允许导入的公开门面。
+- 跨模块不得导入目标模块的内部 Page、Component、Hook、Model 或 API 文件。
 
-- Source: QoderWork Canvas
-- Generated at: 2026-08-22T09:17:37.926Z
-- Project root: frontend
-- Canvas frame id: react-preview
-- Canvas frame title: React Preview
-- Canvas frame kind: localhost
-- Route: /
+## 页面与业务对象
 
-### Development
+- Page 只组织页面布局、路由参数和多个业务对象，不直接请求后端。
+- Hook 编排 Query、Command、状态和副作用；业务 Component 通过 Props 与事件协作，不直接调用 API。
+- 模块内复用组件放本模块 `components/`；无业务含义的布局、反馈、表单、HTTP 和渲染适配器放 `src/infrastructure/`。
+- App 只能从模块 `index.js` 加载业务页面，不能访问模块内部路径。
 
-- Install dependencies if needed, then run the local dev server used by this project.
-- Last known dev URL: http://127.0.0.1:5273
+## 大型模块
 
-### Source Files
+- `visPhysField/modules/<secondLevelModule>/` 只允许业务 Model、Hook、Component、CSS 和测试。
+- 二级模块禁止建立 `api.js`、`module.js`、`index.js`、独立路由、全局 Store、HTTP 基址或 Trame 连接。
+- 所有二级业务共享一级 `api.js`、Provider、Store 语义和 Trame 会话。
 
-- frontend/frontend/dist/assets/index-DO1etFml.js (other)
-- frontend/frontend/dist/assets/index-DzrcCbzU.css (style)
-- frontend/frontend/package-lock.json (other)
-- frontend/frontend/package.json (config)
-- frontend/frontend/src/App.jsx#App (route)
-- frontend/frontend/src/components/ChartPrimitives.jsx (component)
-- frontend/frontend/src/components/EmbedFrame.jsx (component)
-- frontend/frontend/src/components/ExportManifest.jsx (component)
-- frontend/frontend/src/config/backend.js (other)
-- frontend/frontend/src/data/mockData.js (other)
-- frontend/frontend/src/main.jsx (entry)
-- frontend/frontend/src/pages/ArtifactDetail.jsx (other)
-- frontend/frontend/src/pages/DataAssets.jsx (other)
-- frontend/frontend/src/pages/Recommendations.jsx (other)
-- frontend/frontend/src/pages/ReportViewer.jsx (other)
-- frontend/frontend/src/pages/Reports.jsx (other)
-- frontend/frontend/src/pages/SpecEditor.jsx (other)
-- frontend/frontend/src/qoder-design-runtime.jsx (other)
-- frontend/frontend/src/styles.css (style)
-- frontend/frontend/vite.config.js (config)
+## 注释与验证
 
-### Editing Rules
-
-- Prefer editing source files over generated preview output.
-- Preserve existing layout intent, copy, data, interaction flow, and responsive behavior unless the user asks for a redesign.
-- Keep Canvas selection/source attributes when present, including `data-qoder-id` and `data-qoder-source`.
-- Apply visual changes through tokens, CSS variables, Tailwind classes, or component styles.
-- Do not replace the whole page with a new template unless explicitly requested.
-- After meaningful edits, run the available typecheck/build/test command for this project and report any remaining risk.
-<!-- QODERWORK_CANVAS_HANDOFF_END -->
+- 每个 JS/JSX 文件必须以中文 JSDoc 文件头开始；每个导出 Component、Hook 和函数必须有中文 JSDoc。
+- 复杂 Effect、Memo、Callback 和 JSX 分区必须解释原因、依赖和副作用，禁止只复述代码。
+- 每次模块迁移后运行 `npm run check:architecture`、`npm test -- --run` 和 `npm run build`。
+- 页面路由、O3DV、Trame、ECharts、Perspective 和报告编排行为必须保持兼容。

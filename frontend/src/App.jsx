@@ -7,7 +7,7 @@ import {
 } from '@ant-design/icons';
 import { HashRouter, Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArtifactDetailPage as ArtifactDetail, DataAssetsPage as DataAssets } from './modules/visDatasets/index.js';
-import { runningTasks, workspace } from './data/mockData.js';
+import { runningTasks, workspace } from './app/workspace.js';
 
 // 应用壳只从模块index.js加载业务页面，避免跨模块访问内部文件。
 const RecommendationsPage = lazy(() => import('./modules/visTaskManage/index.js').then((module) => ({ default: module.RecommendationsPage })));

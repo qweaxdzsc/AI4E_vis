@@ -5,12 +5,12 @@ import { Button, Select, Tag } from 'antd';
 import { ArrowRightOutlined, CloudDownloadOutlined, SettingOutlined } from '@ant-design/icons';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { apiCatalog, apiSpecs } from '../api.js';
-import { UI_TERMS } from '../../../config/terminology.js';
-import useRemoteSnapshot from '../../../hooks/useRemoteSnapshot.js';
-import { fallbackCatalog, fallbackSpecs } from '../../../data/fallbackV2.js';
-import ConnectionStatus from '../../../components/v2/ConnectionStatus.jsx';
-import ExamplePreview from '../../../components/v2/ExamplePreview.jsx';
-import PageTitle from '../../../components/v2/PageTitle.jsx';
+import { UI_TERMS } from '../terminology.js';
+import useRemoteSnapshot from '../../../infrastructure/hooks/useRemoteSnapshot.js';
+import { fallbackCatalog, fallbackSpecs } from '../fallback.js';
+import ConnectionStatus from '../../../infrastructure/components/ConnectionStatus.jsx';
+import ExamplePreview from '../components/ExamplePreview.jsx';
+import PageTitle from '../../../infrastructure/components/PageTitle.jsx';
 
 const rendererNames = {
   'echarts-svg': 'ECharts SVG', perspective: 'Perspective', 'trame-vtkjs': 'Trame + vtk.js',

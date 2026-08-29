@@ -7,8 +7,8 @@ import {
   InboxOutlined, MinusOutlined, ReloadOutlined
 } from '@ant-design/icons';
 import { apiArtifacts, apiUpload } from '../api.js';
-import useRemoteSnapshot from '../../../hooks/useRemoteSnapshot.js';
-import ConnectionStatus from '../../../components/v2/ConnectionStatus.jsx';
+import useRemoteSnapshot from '../../../infrastructure/hooks/useRemoteSnapshot.js';
+import ConnectionStatus from '../../../infrastructure/components/ConnectionStatus.jsx';
 
 const { Dragger } = Upload;
 
