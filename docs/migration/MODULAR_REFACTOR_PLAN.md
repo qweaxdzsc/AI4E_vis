@@ -89,7 +89,7 @@
 
 > 本节记录已经由代码和测试证实的状态；未完成项不能仅因目录存在而标记完成。
 
-- 已建立重构前 Git 恢复点和三次模块迁移提交；旧源码删除均可从 Git 恢复。
+- 已建立重构前 Git 恢复点和逐批模块迁移提交；旧源码删除均可从 Git 恢复。
 - `visDatasets`、`visIO`、`visTaskManage`、`visConvertor`、`visPhysField` 已迁移并通过各自模块测试。
 - `reportManage` 与 `reportDesigner` 已分离：文档骨架、校验、草稿读取及乐观锁更新归
   `reportDesigner`，报告实体、不可变版本和导出任务归 `reportManage`；报告与 Quarto 组合测试
@@ -108,5 +108,13 @@
 - 数据集解析/画像管线与各业务 Router 已迁入所属一级模块；旧 FastAPI 上帝入口已删除，
   `backend/server/api.py` 只负责注册模块 Router 和技术健康检查。新入口组合测试为
   `53 passed`，覆盖 `visIO`、`visTaskManage`、`visDatasets`、API 契约与架构门禁。
-- 当前待完成：审计并删除剩余旧源码与缓存、更新便携清单、运行全量后端/前端、真实服务、
-  Playwright 和 SQLite 验收，并在删除后再次执行完整回归。
+- `resources/examples` 与 `fixtures/gs` 已接管内置案例；旧 `backend/data`、
+  `backend/fixtures` 和 O3DV 源码树缓存已删除。受影响模块组合回归为 `62 passed`。
+- 旧上传文件已按 SHA-256 迁入 `var/objects/datasets`，11 个文件逐条哈希一致；SQLite
+  已迁入 `var/db/ai4e_vis.sqlite3`，三类资产路径全部为相对 storage key。旧库在删除前
+  备份到 `var/backups`，新旧关键记录数一致且 `integrity_check=ok`。
+- 删除旧入口、旧运行目录、旧全局前端目录与生成缓存后，最终后端全量回归为
+  `81 passed, 1 skipped`；前端架构检查通过、Vitest `11 passed`、生产构建通过；
+  Playwright 桌面/移动三服务 E2E 为 `19 passed, 1 skipped`。移动端大体积 G-S HTML
+  下载用例按测试设计跳过，桌面端同链路已通过。
+- 便携清单已按新目录重建，共 352 个源文件与业务数据条目，机器依赖检查为零。

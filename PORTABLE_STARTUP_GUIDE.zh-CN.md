@@ -251,15 +251,15 @@ backend/.venv/bin/python run_project.py stop
 日志目录：
 
 ```text
-backend/state/runtime/
+var/runtime/
 ```
 
 查看最新日志：
 
 ```bash
-tail -n 80 backend/state/runtime/api.log
-tail -n 80 backend/state/runtime/trame.log
-tail -n 80 backend/state/runtime/frontend.log
+tail -n 80 var/runtime/api.log
+tail -n 80 var/runtime/trame.log
+tail -n 80 var/runtime/frontend.log
 ```
 
 ### 10.1 提示 `.venv` 或 `node_modules` 不存在
@@ -333,7 +333,7 @@ lsof -nP -iTCP:8091 -sTCP:LISTEN
 
 ```bash
 curl http://127.0.0.1:8090/
-tail -n 120 backend/state/runtime/trame.log
+tail -n 120 var/runtime/trame.log
 ```
 
 常见原因是 VTK/Trame 依赖未安装完整，或 8090 端口被占用。可重新执行：
@@ -355,7 +355,7 @@ npm_config_cache="$QODER_NPM_CACHE" npx playwright install chromium
 cd ..
 ```
 
-再查看 `backend/state/runtime/api.log` 以及导出任务返回的 Quarto/浏览器日志。Linux 中文缺字时，安装 `fonts-noto-cjk` 后重新导出。
+再查看 `var/runtime/api.log` 以及导出任务返回的 Quarto/浏览器日志。Linux 中文缺字时，安装 `fonts-noto-cjk` 后重新导出。
 
 如果 Quarto 安装停在下载阶段，先按 `Control+C`，然后重试：
 

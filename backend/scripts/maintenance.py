@@ -99,7 +99,7 @@ def run(*, apply: bool, keep_exports: int = 1) -> dict:
         "reclaimed_mib": round(reclaimed / 1048576, 2),
         "cache_targets": cache_plan,
         "old_exports": export_plan,
-        "preserved": ["resources/examples", "fixtures", "backend/uploads", "SQLite drafts/specs/artifacts", "latest successful export per format", "all renderer dependencies"],
+        "preserved": ["resources/examples", "fixtures", "var/objects/datasets", "SQLite drafts/specs/artifacts", "latest successful export per format", "all renderer dependencies"],
     }
 
 

@@ -14,15 +14,18 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DB = ROOT / "backend" / "state" / "ai4e_vis.sqlite3"
+DB = ROOT / "var" / "db" / "ai4e_vis.sqlite3"
 EXCLUDED_PARTS = {
     ".DS_Store", ".git", ".pytest_cache", "__pycache__", ".venv", ".tools", "node_modules",
     "dist", "test-results", "playwright-report", "report_exports", "runtime",
+    "backups", "derived", "exports", "logs", "telemetry", "tmp", "quarantine",
 }
 EXCLUDED_SUFFIXES = {".pyc", ".pyo"}
 
 
 def should_exclude(path: Path) -> bool:
+    if path == ROOT / "portable-manifest.json":
+        return True
     relative = path.relative_to(ROOT)
     return bool(set(relative.parts) & EXCLUDED_PARTS) or path.suffix in EXCLUDED_SUFFIXES or path.name.endswith(("-wal", "-shm"))
 
@@ -77,7 +80,7 @@ def create(output: Path) -> dict:
                 manifest["files"].append({"path": str(relative), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
             if db_snapshot.is_file():
                 data = db_snapshot.read_bytes()
-                relative = Path("backend/state/ai4e_vis.sqlite3")
+                relative = Path("var/db/ai4e_vis.sqlite3")
                 bundle.writestr(str(Path("AI4E_Vis") / relative), data)
                 manifest["files"].append({"path": str(relative), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
             manifest_bytes = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")

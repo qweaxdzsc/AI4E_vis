@@ -22,7 +22,7 @@ backend/.venv/bin/python run_project.py status
 backend/.venv/bin/python run_project.py stop
 ```
 
-服务日志保存在 `backend/state/runtime/`。如果端口上已有健康服务，启动器会复用它，不会终止不属于本项目启动器的进程。
+服务日志保存在 `var/runtime/`。如果端口上已有健康服务，启动器会复用它，不会终止不属于本项目启动器的进程。
 
 ## 报告下载
 

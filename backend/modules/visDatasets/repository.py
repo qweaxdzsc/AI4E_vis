@@ -10,9 +10,10 @@ import json
 import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
-from infrastructure.config import configured_database_path
+from infrastructure.config import REPOSITORY_ROOT, configured_database_path, runtime_paths
 from infrastructure.persistence.sqlite import connect, transaction
 
 
@@ -54,10 +55,38 @@ def initialize() -> None:
 
 def _decode(row: sqlite3.Row) -> dict[str, Any]:
     item = dict(row)
+    stored_path = item["file_path"]
+    item["storage_key"] = stored_path
+    path = Path(stored_path)
+    if not path.is_absolute():
+        if path.parts and path.parts[0] in {"resources", "fixtures"}:
+            path = REPOSITORY_ROOT / path
+        else:
+            path = runtime_paths().root / path
+    item["file_path"] = str(path.resolve())
     for key in ("profile_json", "recommendations_json"):
         value = item.pop(key, None)
         item[key.removesuffix("_json")] = json.loads(value) if value else None
     return item
+
+
+def _storage_key(value: str | Path) -> str:
+    """把仓库资源或运行文件转换为可迁移的相对键。
+
+    单元测试可能使用系统临时目录；这类外部路径保留绝对值以维持测试隔离。生产内置资源
+    与 ``var`` 文件一律写相对路径，数据库不再绑定当前机器用户名或仓库位置。
+    """
+
+    path = Path(value).expanduser()
+    if not path.is_absolute():
+        return path.as_posix()
+    resolved = path.resolve()
+    for root in (runtime_paths().root, REPOSITORY_ROOT):
+        try:
+            return resolved.relative_to(root).as_posix()
+        except ValueError:
+            continue
+    return str(resolved)
 
 
 def upsert_artifact(item: dict[str, Any]) -> dict[str, Any]:
@@ -85,7 +114,7 @@ def upsert_artifact(item: dict[str, Any]) -> dict[str, Any]:
               source=excluded.source, updated_at=excluded.updated_at
             """,
             (
-                item["artifact_id"], item["name"], item["file_name"], item["file_path"],
+                item["artifact_id"], item["name"], item["file_name"], _storage_key(item["file_path"]),
                 item["format"], item["sha256"], int(item["size_bytes"]), item["declared_kind"],
                 item.get("detected_kind"), item.get("family"), item.get("dataset_id"),
                 item.get("source", "uploaded"), item.get("parse_status", "queued"),

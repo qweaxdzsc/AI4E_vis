@@ -10,11 +10,11 @@
 | `resources/examples` | 内置文件型案例 | 风洞 CSV、叶片 VTU、燃烧室 VTI、羽流 Parquet、应力 NPZ、日志 CSV、STL/PLY/OBJ、聚变站 GLB 及同源静态快照 | 否；案例功能依赖 |
 | `fixtures/gs` | G-S 精选案例 | 来自 `multi_geometry_baseline` 的八模型指标、八种几何的 PINO/传统解/比较结果和归档来源 HTML；manifest 记录 57 个文件的大小与 SHA-256 | 否；G-S 资产与报告依赖 |
 | `backend/modules/visTaskManage/examples.py` | 确定性生成案例 | 不落大型源文件；运行时为 23 个可视化方法分别生成轻量案例 payload | 可重建，但源码不可删 |
-| `backend/uploads` | 用户上传 | 通过上传—解析—推荐流程保存的原始文件，按 SHA-256 去重 | 否；用户数据 |
-| `backend/state/ai4e_vis.sqlite3*` | 运行状态 | 资产、画像、推荐、冻结 Spec、Visualization、报告及导出任务 | 否；运行真源 |
-| `backend/state/report_exports` | 报告导出 | 成功的 PDF、HTML、离线 ZIP 和日志；Quarto 项目源及重复 assets 属于可重建中间物 | 只清理中间物 |
+| `var/objects/datasets` | 用户上传 | 通过上传—解析—推荐流程保存的原始文件，按 SHA-256 去重 | 否；用户数据 |
+| `var/db/ai4e_vis.sqlite3` | 运行状态 | 资产、画像、推荐、冻结 Spec、Visualization、报告及导出任务 | 否；运行真源 |
+| `var/exports/reports` | 报告导出 | 成功的 PDF、HTML、离线 ZIP 和日志；Quarto 项目源及重复 assets 属于可重建中间物 | 只清理中间物 |
 | `backend/cache`、`__pycache__`、`test-results`、`node_modules/.vite` | 派生缓存 | 转换、测试、Python 字节码与 Vite 预构建缓存 | 是 |
-| `frontend/dist` | 构建产物 | 当前生产构建 | 可重建；本轮保留 |
+| `frontend/dist` | 构建产物 | 生产构建输出 | 可重建；验收后清理 |
 | `backend/.venv`、`frontend/node_modules` | 运行依赖 | Python 与前端依赖 | 可重装；为保证当前版本立即可运行，本轮保留 |
 | `backend/.tools/quarto/1.10.18` | 固定工具 | Quarto CLI 1.10.18 与 Typst；macOS 官方包含双架构工具 | 保留当前架构，删除未使用架构 |
 
@@ -40,8 +40,8 @@
 | `frontend/node_modules` | 443 MB | 389 MB | 仅删除 54 MB `.vite` 缓存，依赖主体保留 |
 | `backend/test-results` 与字节码缓存 | 约 7 MB | 按需重建 | 删除测试输出与 `__pycache__` |
 | `backend/.venv` | 1.0 GB | 1.0 GB | 保留，避免影响当前后端运行 |
-| `resources/examples` / `fixtures` / `uploads` | 约 142 MB | 约 142 MB | 全部保留 |
-| `frontend/dist` | 9.2 MB | 9.2 MB | 保留当前生产构建 |
+| `resources/examples` / `fixtures` / `var/objects/datasets` | 约 142 MB | 约 142 MB | 全部保留 |
+| `frontend/dist` | 9.2 MB | 0 | 验收通过后删除，可随时重建 |
 
 ## 持续治理
 
