@@ -1,0 +1,5 @@
+# visDatasets 产品需求入口
+
+业务范围：上传、SHA-256 去重、抽查、格式识别、体检、统计、分类修正和结构化入库。详细功能以用户确认的功能模块清单为准。
+
+需求变化同步 [模块文件索引](../../.context/modules/visDatasets.md)、模块/契约/E2E 测试和 [`CHANGELOG.md`](CHANGELOG.md)。

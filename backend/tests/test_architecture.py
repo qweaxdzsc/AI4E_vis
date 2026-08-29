@@ -121,16 +121,23 @@ def test_server_is_composition_only() -> None:
 
 
 def test_context_index_and_project_rules_are_complete() -> None:
-    """上下文索引与前后端专项规则必须存在，且内部相对链接可解析。"""
+    """上下文索引、模块逐文件清单与前后端规则必须完整且可解析。"""
 
     context_root = REPOSITORY_ROOT / ".context"
     required_context = {
-        "INDEX.md", "api-registry.md", "modules/backend-architecture.md",
+        "index.md", "api-registry.md", "modules/backend-architecture.md",
         "modules/frontend-architecture.md", "modules/task-data-io.md",
         "modules/geometry-figure-convertor.md", "modules/physical-field-engine.md",
         "modules/reporting.md", "modules/automation-mcp.md",
         "modules/storage-observability.md",
     }
+    required_context.update(f"modules/{module_name}.md" for module_name in MODULE_NAMES)
+    required_context.update({
+        "modules/visPhysField/index.md",
+        "modules/visPhysField/fieldVisualization.md",
+        "modules/visPhysField/dataExtraction.md",
+        "modules/visPhysField/dataOverview.md",
+    })
     assert required_context <= {
         str(path.relative_to(context_root)) for path in context_root.rglob("*.md")
     }
@@ -144,6 +151,42 @@ def test_context_index_and_project_rules_are_complete() -> None:
             if not (document.parent / target_text).resolve().exists():
                 broken_links.append(f"{document.relative_to(context_root)} -> {target_text}")
     assert broken_links == []
+
+    # 每个业务源码都必须出现在所属模块索引，避免新增文件成为不可发现的“散乱文件”。
+    missing_inventory: list[str] = []
+    frontend_modules = REPOSITORY_ROOT / "frontend" / "src" / "modules"
+    global_index = _source(context_root / "index.md")
+    for module_name in MODULE_NAMES:
+        documents = [context_root / "modules" / f"{module_name}.md"]
+        if module_name == "visPhysField":
+            documents.extend((context_root / "modules" / "visPhysField").glob("*.md"))
+        inventory = "\n".join(_source(document) for document in documents)
+        prd_relative = f"docs/PRD/{module_name}.md"
+        assert (REPOSITORY_ROOT / prd_relative).exists()
+        assert prd_relative in global_index
+        assert prd_relative in inventory
+        roots = [MODULES_ROOT / module_name, frontend_modules / module_name]
+        for root in roots:
+            if not root.exists():
+                continue
+            for path in sorted(candidate for candidate in root.rglob("*") if candidate.is_file()):
+                if "__pycache__" in path.parts or path.suffix not in {".py", ".js", ".jsx", ".css"}:
+                    continue
+                relative = path.relative_to(REPOSITORY_ROOT).as_posix()
+                if relative not in inventory:
+                    missing_inventory.append(relative)
+    assert missing_inventory == []
+
+    agents = _source(REPOSITORY_ROOT / "AGENTS.md")
+    for required_pointer in (
+        ".context/index.md", ".cursor/rules/ai4e-vis-backend.mdc",
+        ".cursor/rules/ai4e-vis-frontend.mdc", "backend/requirements.txt",
+        "run_project.py", "docs/PRD/", "error.log",
+    ):
+        assert required_pointer in agents
+    assert (REPOSITORY_ROOT / "docs" / "PRD" / "README.md").exists()
+    assert (REPOSITORY_ROOT / "docs" / "PRD" / "CHANGELOG.md").exists()
+    assert (REPOSITORY_ROOT / "error.log").exists()
 
     rules_root = REPOSITORY_ROOT / ".cursor" / "rules"
     backend_rule = _source(rules_root / "ai4e-vis-backend.mdc")

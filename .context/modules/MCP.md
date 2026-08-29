@@ -1,0 +1,12 @@
+# MCP 文件索引
+
+职责：把一级模块公开操作描述为 MCP 工具；当前无前端模块和独立 HTTP Router。PRD：[`MCP.md`](../../docs/PRD/MCP.md)。
+
+| 后端文件 | 作用 |
+| --- | --- |
+| [`__init__.py`](../../backend/modules/MCP/__init__.py) | MCP 工具描述公开门面 |
+| [`api.py`](../../backend/modules/MCP/api.py) | MCP 协议适配边界，不承载业务 Router |
+| [`application.py`](../../backend/modules/MCP/application.py) | 工具 Schema 与一级模块公开用例编排 |
+| [`domain.py`](../../backend/modules/MCP/domain.py) | 工具描述和值对象规则 |
+
+测试：[`test_mcp.py`](../../backend/tests/modules/test_mcp.py)。禁止直接访问其他模块 Repository 或把 `visEngine` 内核绕过业务校验暴露出去。

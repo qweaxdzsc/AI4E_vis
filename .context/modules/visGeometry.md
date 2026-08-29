@@ -1,0 +1,25 @@
+# visGeometry 文件索引
+
+职责：几何表现、视角归一化和 O3DV 适配。PRD：[`visGeometry.md`](../../docs/PRD/visGeometry.md)。
+
+## 后端文件
+
+| 文件 | 作用 |
+| --- | --- |
+| [`__init__.py`](../../backend/modules/visGeometry/__init__.py) | 几何公开应用门面 |
+| [`api.py`](../../backend/modules/visGeometry/api.py) | GLB 与表现 Router |
+| [`application.py`](../../backend/modules/visGeometry/application.py) | 数据集文件、转换器和表现用例编排 |
+| [`domain.py`](../../backend/modules/visGeometry/domain.py) | 几何视角、格式和表现规则 |
+| [`o3dv.py`](../../backend/modules/visGeometry/o3dv.py) | O3DV GLB 派生与静态降级适配 |
+
+## 前端文件
+
+| 文件 | 作用 |
+| --- | --- |
+| [`index.js`](../../frontend/src/modules/visGeometry/index.js) | GeometryViewer 与 URL 公开门面 |
+| [`module.js`](../../frontend/src/modules/visGeometry/module.js) | 无主导航的模块元数据 |
+| [`model.js`](../../frontend/src/modules/visGeometry/model.js) | 几何表现与查看状态模型 |
+| [`api.js`](../../frontend/src/modules/visGeometry/api.js) | O3DV/表现 Endpoint 和 DTO 转换 |
+| [`components/GeometryViewer.jsx`](../../frontend/src/modules/visGeometry/components/GeometryViewer.jsx) | 自托管 O3DV 几何查看组件 |
+
+测试：[`test_vis_geometry.py`](../../backend/tests/modules/test_vis_geometry.py)、[`test_contract.py`](../../backend/tests/test_contract.py) 和前端契约/E2E。

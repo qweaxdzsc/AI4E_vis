@@ -1,19 +1,21 @@
 ---
-description: AI4E_Vis 前端模块优先、页面编排、组件与中文注释规范
+description: AI4E_Vis 当前 JavaScript/React/Vite 模块优先前端规范
 globs: frontend/src/**/*.{js,jsx,css}
 alwaysApply: false
 ---
 
-# AI4E_Vis 前端规范
+# 前端规范
 
-- 第一层必须是 `frontend/src/modules/<一级模块>`；禁止恢复全局业务 `pages`、`api`、Store、Components 或 Hooks。
-- 一级模块按需拥有 `index.js`、`module.js`、`model.js`、`api.js`、`hooks/`、`components/`、`pages/`，小模块不为凑目录创建空文件。
-- `index.js` 是跨模块唯一公开门面；`module.js` 只定义路由、导航和权限元数据；`api.js` 集中 Endpoint、请求与 DTO 转换，不另建 `url.js`。
-- Page 是微领域页面编排层，只组织业务区、Hooks 与模块组件；不得直接请求后端或堆积大段业务计算。
-- Hook 编排一条清晰业务用例和副作用；领域 Component 只接收业务对象、渲染并抛出事件，不直接调用 API。
-- 无业务含义的 HTTP、运行时、渲染器、通用 Hook 和共享组件放 `frontend/src/infrastructure`；Infrastructure 禁止反向导入业务模块。
-- `visPhysField/modules/*` 可有 Model、Hook、Component 与 CSS Module，但共享一级 API、Provider、Store 语义、路由和 Trame 连接；禁止二级 `api.js/module.js/index.js`。
-- 每个 JS/JSX 文件须有中文文件头；导出组件、Hook、函数须有中文 JSDoc；复杂 Effect/Memo/Callback 与 JSX 区块说明业务原因；CSS Module 按组件业务区写中文分区注释。
-- 模块变更先扩展对应 Vitest，再跑 `npm run check:architecture`；跨页面行为跑 Playwright，构建通过不能替代测试通过。
+- 先读 `AGENTS.md`、`frontend/AGENTS.md`、`.context/index.md`、目标模块索引和相关 PRD；从 Page 沿 Component、Hook、Model、API、后端接口和测试读完整链路后再改。
+- 使用 JavaScript/JSX、React 18、Vite 5、Ant Design；依赖由 `frontend/package.json` 和 `package-lock.json` 管理，不擅自改 TypeScript 或替换框架。
+- 业务第一层固定为 `frontend/src/modules/<一级模块>`；禁止恢复全局业务 pages、api、Store、Components 或 Hooks。
+- `index.js` 是跨模块唯一门面；`module.js` 只定义路由/导航；`api.js` 集中 Endpoint、请求和 DTO 转换，不另建 `url.js`。
+- Page 只编排业务区；Hook 编排 Query、Command 和副作用；业务 Component 通过 Props/事件协作，不直接请求 API。
+- 无业务含义的 HTTP、运行时、Renderer、通用 Hook 与组件放 `infrastructure`；Infrastructure 不得导入业务模块。
+- O3DV 继续负责几何，Trame + VTK 继续负责物理场；`visPhysField/modules/*` 共享一级 API、Provider、Store、路由和 Trame 连接，禁止二级 `api.js/module.js/index.js`。
+- 每个 JS/JSX 有中文文件头，导出 Component/Hook/函数有中文 JSDoc；复杂 Effect/Memo/Callback、JSX 与 CSS 分区解释业务原因。
+- 每次修改同步目标 `.context` 文件、相关 PRD 或 `docs/PRD/CHANGELOG.md`、对应 Vitest/Playwright；新增/删除/移动文件必须同步文件索引。
+- 错误必须记入根 `error.log`，记录现象、上下游链路、根因、修复和验证，不写敏感信息。
+- 先跑受影响用例，再执行 `cd frontend && npm run check:architecture && npm test && npm run build`；跨页面、O3DV 或 Trame 行为还要跑 Playwright。
 
-详细导航见 `.context/modules/frontend-architecture.md`。
+详细文件位置见 `.context/index.md` 和 `.context/modules/<module>.md`。

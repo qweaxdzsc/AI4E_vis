@@ -1,0 +1,12 @@
+# visFigure 文件索引
+
+职责：PNG/JPG/视频等同源静态预览；当前没有独立前端模块，由任务预览组合。PRD：[`visFigure.md`](../../docs/PRD/visFigure.md)。
+
+| 后端文件 | 作用 |
+| --- | --- |
+| [`__init__.py`](../../backend/modules/visFigure/__init__.py) | 图片预览公开门面 |
+| [`api.py`](../../backend/modules/visFigure/api.py) | 示例静态资产 Router |
+| [`application.py`](../../backend/modules/visFigure/application.py) | 资产定位与预览用例 |
+| [`domain.py`](../../backend/modules/visFigure/domain.py) | 格式、尺寸和白名单规则 |
+
+测试：[`test_vis_figure.py`](../../backend/tests/modules/test_vis_figure.py) 与 [`test_contract.py`](../../backend/tests/test_contract.py)。前端调用位置见 [`visTaskManage/components/ExamplePreview.jsx`](../../frontend/src/modules/visTaskManage/components/ExamplePreview.jsx)。

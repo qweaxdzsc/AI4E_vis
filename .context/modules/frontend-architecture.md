@@ -1,29 +1,43 @@
-# 模块：前端模块优先与微领域页面
+# 前端 App 与 Infrastructure 文件索引
 
-## 入口与目录
+业务文件逐模块见 [总索引](../index.md)。App 只组合模块公开门面；Infrastructure 只提供无业务含义的基座，不反向导入业务模块。
 
-- [`frontend/src/app/moduleRegistry.js`](../../frontend/src/app/moduleRegistry.js)：只消费一级模块公开元数据。
-- [`frontend/src/modules/`](../../frontend/src/modules/)：业务第一层；不存在全局业务 pages/api/store。
-- [`frontend/src/infrastructure/`](../../frontend/src/infrastructure/)：HTTP、渲染器、通用 Hook 与无业务组件。
+## 应用入口
 
-一级模块按实际复杂度使用 `index.js`、`module.js`、`model.js`、`api.js`、`hooks/`、`components/`、`pages/`。`index.js` 是跨模块唯一门面；Page 组合多个业务对象与 Hook，只负责页面业务区和布局。
+| 文件 | 作用 |
+| --- | --- |
+| [`src/main.jsx`](../../frontend/src/main.jsx) | React DOM 启动入口 |
+| [`src/App.jsx`](../../frontend/src/App.jsx) | 应用壳、HashRouter 与模块页面装配 |
+| [`src/qoder-design-runtime.jsx`](../../frontend/src/qoder-design-runtime.jsx) | 设计画布运行时桥接 |
+| [`src/styles.css`](../../frontend/src/styles.css) | 应用级基础样式与主题覆盖 |
+| [`app/moduleRegistry.js`](../../frontend/src/app/moduleRegistry.js) | 只消费一级模块 `index.js` 的注册表 |
+| [`app/workspace.js`](../../frontend/src/app/workspace.js) | 工作区级无业务状态组合 |
 
-## 当前页面所有权
+## 公共 Components、Hooks 与 HTTP
 
-- `visDatasets`：数据资产列表与详情。
-- `visTaskManage`：推荐、案例、Spec、配置器和可视化工作台路由。
-- `reportManage`：报告中心与阅读页。
-- `reportDesigner`：报告编辑页。
-- `visGeometry`、`visIO`、`visPhysField`：当前主要以公开组件/API 被工作台组合，不一定有主导航。
+| 文件 | 作用 |
+| --- | --- |
+| [`components/ConnectionStatus.jsx`](../../frontend/src/infrastructure/components/ConnectionStatus.jsx) | 无业务连接状态反馈 |
+| [`components/PageTitle.jsx`](../../frontend/src/infrastructure/components/PageTitle.jsx) | 通用页面标题布局 |
+| [`hooks/useRemoteSnapshot.js`](../../frontend/src/infrastructure/hooks/useRemoteSnapshot.js) | 通用远端快照/轮询 Hook |
+| [`http/client.js`](../../frontend/src/infrastructure/http/client.js) | 统一 HTTP 请求、错误和响应处理 |
 
-## 物理场二级模块
+## Rendering
 
-[`frontend/src/modules/visPhysField/modules/`](../../frontend/src/modules/visPhysField/modules/) 下的 `fieldVisualization`、`dataExtraction`、`dataOverview` 可拥有业务 Model、Hook、Component 和 CSS，但共享一级 API、Provider、路由与 Trame 连接，不建立二级公开门面。
+| 文件 | 作用 |
+| --- | --- |
+| [`renderers/EChartsRenderer.jsx`](../../frontend/src/infrastructure/rendering/renderers/EChartsRenderer.jsx) | 通用 ECharts 技术适配 |
+| [`renderers/PlotlyRenderer.jsx`](../../frontend/src/infrastructure/rendering/renderers/PlotlyRenderer.jsx) | 通用 Plotly 技术适配 |
+| [`renderers/ReactFlowRenderer.jsx`](../../frontend/src/infrastructure/rendering/renderers/ReactFlowRenderer.jsx) | 通用 React Flow 技术适配 |
+| [`renderers/VegaRenderer.jsx`](../../frontend/src/infrastructure/rendering/renderers/VegaRenderer.jsx) | 通用 Vega/Vega-Lite 技术适配 |
 
-## 验证入口
+## 测试文件
 
-- [`frontend/scripts/check-architecture.mjs`](../../frontend/scripts/check-architecture.mjs)：二级禁止项、Engine 前端禁止项和中文文件头。
-- [`frontend/src/test/contracts.test.jsx`](../../frontend/src/test/contracts.test.jsx)：页面与模块契约。
-- [`frontend/e2e/upload-recommend-draw.spec.js`](../../frontend/e2e/upload-recommend-draw.spec.js)：桌面/移动三服务业务链路。
+| 文件 | 作用 |
+| --- | --- |
+| [`src/test/setup.js`](../../frontend/src/test/setup.js) | Vitest/jsdom 公共初始化 |
+| [`src/test/contracts.test.jsx`](../../frontend/src/test/contracts.test.jsx) | 模块页面、公开门面和交互契约 |
+| [`scripts/check-architecture.mjs`](../../frontend/scripts/check-architecture.mjs) | 模块边界、二级禁止项和中文注释门禁 |
+| [`e2e/upload-recommend-draw.spec.js`](../../frontend/e2e/upload-recommend-draw.spec.js) | 三服务桌面/移动业务链路 |
 
-修改路由、页面归属或公开导出时，同步模块 `module.js`、`index.js`、`app/moduleRegistry.js`、测试和本文件。
+路由、页面、共享组件或 Renderer 变化时同步目标模块索引、本文件、相关 PRD/变更记录和测试；错误写根 [`error.log`](../../error.log)。

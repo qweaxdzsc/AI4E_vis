@@ -1,50 +1,44 @@
 # AI4E_Vis 开发规范
 
-本文件是仓库内前后端开发、重构和测试的唯一权威入口。所有模块必须遵守“一级业务模块高内聚、二级业务共享基座、公共技术能力下沉 Infrastructure”的原则。
+本文件是仓库开发入口。开始任务必须先读本文件，再读 [`.context/index.md`](.context/index.md)，并按文件范围加载 [后端 rule](.cursor/rules/ai4e-vis-backend.mdc) 或 [前端 rule](.cursor/rules/ai4e-vis-frontend.mdc)；规划任务同时读取 [计划 rule](.cursor/rules/plan-business-alignment.mdc)。用户当前要求优先于仓库文档。
 
-## 阅读入口
+## 技术栈与语言
 
-新任务先读本文件，再读 [`.context/INDEX.md`](.context/INDEX.md)。接口归属查
-[`.context/api-registry.md`](.context/api-registry.md)，前后端写法与业务代码指针按索引进入
-`.context/modules/`，不要先全库盲搜。`.context` 记录导航和已验证事实，产品行为仍以用户当前
-指令与 `docs/PRD/` 为准。
+- 后端使用 Python 3.11+（推荐 3.13）、FastAPI、SQLite、Trame、VTK；依赖唯一入口是 [`backend/requirements.txt`](backend/requirements.txt)。
+- 前端使用 JavaScript/JSX（不擅自改 TypeScript）、React 18、Vite 5、Ant Design；依赖由 [`frontend/package.json`](frontend/package.json) 和锁文件管理。
+- 三维几何继续使用自托管 O3DV；三维物理场继续使用 Trame + VTK。不得未经需求和回归测试替换框架、数据库或公开协议。
 
-文件专项规范位于 `.cursor/rules/`：后端加载 `ai4e-vis-backend.mdc`，前端加载
-`ai4e-vis-frontend.mdc`，制定实施方案时加载 `plan-business-alignment.mdc`。模块边界、公开
-接口、路由、运行存储或测试入口发生变化时，必须同步对应 `.context` 索引。
+## 安装与启动
 
-## 一级业务模块
+```bash
+python3.13 -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements.txt
+cd frontend && npm ci && cd ..
+backend/.venv/bin/python run_project.py start
+```
 
-后端固定包含 `visTaskManage`、`visGeometry`、`visDatasets`、`visPhysField`、`visFigure`、`visIO`、`visConvertor`、`automation`、`MCP`、`reportManage`、`reportDesigner`、`visEngine` 十二个一级模块。前端只建立当前具有用户界面的同名模块。
+统一启动器提供 API `8091`、Trame `8090`、前端 `5275`。状态与停止分别执行 `backend/.venv/bin/python run_project.py status|stop`；完整安装与故障排查见 [`PORTABLE_STARTUP_GUIDE.zh-CN.md`](PORTABLE_STARTUP_GUIDE.zh-CN.md)。
 
-一级模块是未来可独立拆分的边界。跨模块只能通过模块根入口公开的接口协作，禁止导入其他模块的 Repository、SQL、内部 Domain 或私有前端文件。
+## 修改前后的强制链路
 
-## 后端约束
+1. 修改前从 [`.context/index.md`](.context/index.md) 找到所属一级模块，完整阅读相关 PRD、前端页面/调用方、API、Application、Domain、Repository、持久化和测试链路；不得只看报错文件或单个函数。
+2. 实现时保持十二个一级业务模块高内聚。跨后端模块只用目标 `__init__.py`，跨前端模块只用目标 `index.js`；二级物理场模块共享一级 Router、Repository、Store 与 Trame 基座。
+3. 每次修改必须同步对应 `.context` 文件、[`docs/PRD/`](docs/PRD/) 中的模块需求或变更记录，以及对应测试用例。新增、删除、移动文件时必须同步文件索引和职责。
+4. 发现、复现或修复错误时，立即在根 [`error.log`](error.log) 记录日期、链路、现象、根因、修复和验证；不得记录密钥、用户数据或大段堆栈。
+5. 每个 Python、JS、JSX 和 CSS 文件必须有中文文件头；公开 Python 项必须有中文 Docstring，导出前端项必须有中文 JSDoc，复杂分支、SQL、Effect 和性能取舍必须解释原因。
+6. 修改后先跑受影响模块测试，再跑契约/架构测试；跨页面或三服务链路变更还要跑 Playwright。测试失败不得用构建成功替代，也不得删除旧实现掩盖回归。
 
-- Router 只负责 HTTP 输入输出、依赖注入和错误转换，不直接执行 SQL。
-- Application 负责编排完整业务用例和事务边界；Domain 负责业务规则与纯计算。
-- 所有持久化操作必须经过所属一级模块的 Repository；SQLite 连接原语位于 `backend/infrastructure/persistence`。
-- `visPhysField/modules` 下的二级业务共享一级 Router、Application、Repository、数据库和 Trame 连接，不得建立独立服务入口。
-- `visEngine` 只允许 VTK 内核、缓存、内存和性能原语，禁止包含 Router、Server、URL、任务、报告、资产和 SQL。
+## 边界与持久化
 
-## 前端约束
+- Router 不执行 SQL；Application 编排事务；Domain 保存纯规则；Repository 独占模块表与 SQL，公共 SQLite 原语在 `backend/infrastructure/persistence`。
+- `visEngine` 只放 VTK/数值内核、缓存和性能原语，不放 Router、URL、Trame Server、SQLite、任务、资产或报告业务。
+- 运行数据只写 `var/`，数据库只保存相对 `storage_key`。测试必须使用临时 SQLite 或副本，禁止写真实运行库。
 
-- 前端以 `frontend/src/modules/<moduleName>` 为业务第一层；页面、API、Model、Hook 和业务 Components 跟随所属模块。
-- `module.js` 定义模块路由和导航；`api.js` 封装 Endpoint、请求和 DTO 转换；`index.js` 是跨模块唯一公开门面。
-- 页面通过 Hook 驱动业务状态；业务组件不直接调用 API；共享无业务组件放在 `frontend/src/infrastructure/components`。
-- `visPhysField/modules` 下的二级业务允许拥有 Model、Hook、Component 和样式，但不得拥有独立 `module.js`、`api.js`、路由、Store 或 Trame 连接。
+## 最低验证命令
 
-## 运行数据
+```bash
+cd backend && .venv/bin/python -m pytest tests/modules/test_<module>.py tests/test_architecture.py -q
+cd frontend && npm run check:architecture && npm test && npm run build
+```
 
-默认运行根目录为仓库根 `var/`，可由 `AI4E_VIS_RUNTIME_DIR` 覆盖。数据库位于 `var/db/ai4e_vis.sqlite3`；上传、派生文件、导出、日志、埋点和临时文件必须进入各自命名空间。数据库只保存相对 `storage_key`，禁止新增机器绝对路径。
-
-## 中文注释
-
-- 每个 Python、JavaScript 和 JSX 文件必须有中文文件头，解释职责、依赖和边界。
-- 后端公开类、函数和方法必须有中文 Docstring，说明输入、输出、异常与副作用。
-- 前端导出组件、Hook 和函数必须有中文 JSDoc；复杂 Effect、Memo、Callback 和 JSX 区块必须解释存在原因。
-- Repository 和复杂 SQL 必须说明表所有权、业务语义、事务和并发策略。
-
-## 验证
-
-后端测试必须使用临时 SQLite 或数据库副本，禁止写真实运行库。目录重构必须保持现有 API、HashRouter 路径、5 个数据家族、19 种语义类型、23 种方法、O3DV、Trame 场景、VisualizationSpec 和报告导出链路。
+涉及 API、路由、跨模块、数据库、O3DV、Trame 或报告导出时，在模块测试之外补跑对应契约、集成或 E2E。验证入口见 [`.context/index.md`](.context/index.md)。

@@ -1,8 +1,9 @@
 # AI4E_Vis 前端开发规范
 
 本文件补充仓库根 `AGENTS.md`，适用于 `frontend/**`。发生冲突时以根规范和用户当前要求为准。
-开始修改前同时读取 `.cursor/rules/ai4e-vis-frontend.mdc` 与
-`.context/modules/frontend-architecture.md`；路由或公开门面变化时同步相应 `.context` 索引。
+开始修改前同时读取 [前端 rule](../.cursor/rules/ai4e-vis-frontend.mdc)、
+[`../.context/index.md`](../.context/index.md) 与
+[`../.context/modules/frontend-architecture.md`](../.context/modules/frontend-architecture.md)；沿页面、Hook、API、后端 Router 和测试完整阅读上下游。任何修改都同步模块索引、相关 PRD/变更记录和测试用例。
 
 ## 模块优先
 
@@ -30,3 +31,4 @@
 - 复杂 Effect、Memo、Callback 和 JSX 分区必须解释原因、依赖和副作用，禁止只复述代码。
 - 每次模块迁移后运行 `npm run check:architecture`、`npm test -- --run` 和 `npm run build`。
 - 页面路由、O3DV、Trame、ECharts、Perspective 和报告编排行为必须保持兼容。
+- 发现或修复错误时同步根 `error.log`；修改后先跑受影响模块用例，再跑架构检查，不能只跑构建。

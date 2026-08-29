@@ -1,0 +1,31 @@
+# reportManage 文件索引
+
+职责：报告中心、版本、复制、冻结、导出任务、Quarto 和内置报告。PRD：[`reportManage.md`](../../docs/PRD/reportManage.md)。
+
+## 后端文件
+
+| 文件 | 作用 |
+| --- | --- |
+| [`__init__.py`](../../backend/modules/reportManage/__init__.py) | 报告公开应用门面 |
+| [`api.py`](../../backend/modules/reportManage/api.py) | 报告 CRUD、版本、导出和下载 Router |
+| [`application.py`](../../backend/modules/reportManage/application.py) | 报告、草稿冻结和导出用例编排 |
+| [`repository.py`](../../backend/modules/reportManage/repository.py) | 报告实体、版本和导出任务 SQL |
+| [`reportRepository.py`](../../backend/modules/reportManage/reportRepository.py) | 报告文件/冻结内容存取适配 |
+| [`quarto.py`](../../backend/modules/reportManage/quarto.py) | 锁定 Quarto 导出、诊断和路径适配 |
+| [`builtinReports.py`](../../backend/modules/reportManage/builtinReports.py) | 内置审计报告注册与冻结数据 |
+| [`gradShafranovReport.py`](../../backend/modules/reportManage/gradShafranovReport.py) | G-S 报告内容适配 |
+| [`millerReport.py`](../../backend/modules/reportManage/millerReport.py) | Miller 报告内容适配 |
+
+## 前端文件
+
+| 文件 | 作用 |
+| --- | --- |
+| [`index.js`](../../frontend/src/modules/reportManage/index.js) | 报告页面/能力公开门面 |
+| [`module.js`](../../frontend/src/modules/reportManage/module.js) | 报告中心与阅读页路由 |
+| [`model.js`](../../frontend/src/modules/reportManage/model.js) | 报告、版本和导出状态模型 |
+| [`api.js`](../../frontend/src/modules/reportManage/api.js) | 报告与导出 API 防腐层 |
+| [`fallback.js`](../../frontend/src/modules/reportManage/fallback.js) | 内置报告离线/启动降级数据 |
+| [`pages/ReportsPage.jsx`](../../frontend/src/modules/reportManage/pages/ReportsPage.jsx) | 报告中心页面 |
+| [`pages/ReportPage.jsx`](../../frontend/src/modules/reportManage/pages/ReportPage.jsx) | 报告阅读与下载页面 |
+
+测试：[`test_report_manage.py`](../../backend/tests/modules/test_report_manage.py)、[`test_quarto_export.py`](../../backend/tests/test_quarto_export.py)、[`test_quarto_project.py`](../../backend/tests/test_quarto_project.py) 与报告 E2E。

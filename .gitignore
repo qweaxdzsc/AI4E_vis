@@ -28,3 +28,4 @@ backend/uploads/
 !.cursor/rules/project-context-entry.mdc
 tmp/
 *.log
+!error.log

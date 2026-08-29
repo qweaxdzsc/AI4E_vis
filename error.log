@@ -1,0 +1,6 @@
+# AI4E_Vis 错误记录
+
+# 格式：日期 | 模块/链路 | 现象 | 根因 | 修复 | 验证。禁止记录密钥、用户数据和大段堆栈。
+
+2026-08-29 | 后端测试入口 | 从仓库根执行 `pytest backend/tests` 时 16 个模块在收集阶段无法导入 | Python 模块根是 `backend/`，命令未按 CI 工作目录执行 | 文档统一要求先进入 `backend/` 再运行 pytest | 正确入口复验 `82 passed, 1 skipped`
+2026-08-29 | 文档索引审计命令 | `rg` 模式中的反引号被 zsh 当作命令替换，产生 `INDEX.md: command not found` | shell 参数转义不安全 | 改用单引号包裹纯正则并重新执行 | 成功定位仅剩的旧 `INDEX.md` 引用
