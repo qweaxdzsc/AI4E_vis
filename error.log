@@ -19,3 +19,5 @@
 2026-08-29 | Excel报告管理完整E2E | 桌面和移动项目共用隔离服务后，同名测试报告及副本累计，移动端精确单元素断言发生3项匹配 | 专项单独运行时数据库为空掩盖了跨项目数据累计，业务查询本身正确 | 报告标题加入项目名，并用本次创建的report_id定位唯一行 | 完整E2E 31 passed，1 skipped
 2026-08-29 | 便携清单只读校验 | 从仓库根调用`.venv/bin/python`时命令不存在 | Python虚拟环境实际位于`backend/.venv`，校验命令遗漏`backend/`前缀 | 改用`backend/.venv/bin/python backend/scripts/create_portable_bundle.py --check-only` | 校验结果`ok=true`，未发现机器依赖目录
 2026-08-29 | 总体架构文档导航 | 提交前链接审计发现多个入口仍指向不存在的`docs/migration/PLAN.md` | 总体计划已移动为`docs/architecture/architecture.md`，引用和门禁未同步 | 统一修正AGENTS、Context、PRD变更记录、迁移README及架构测试中的目标路径 | 架构测试和Markdown相对链接门禁复验通过
+2026-08-29 | README与AGENTS入口审计命令 | 合并命令中的反引号破坏zsh双引号，命令在执行测试前报`unmatched quote` | 搜索模式混用了shell双引号与Markdown反引号 | 将文本搜索改为安全单引号并分别执行审计与测试 | AGENTS单入口、断链和架构门禁复验通过
+2026-08-29 | README架构门禁 | 新增README测试未找到连续文本`var/db/ai4e_vis.sqlite3` | README目录树将`var/`与`db/ai4e_vis.sqlite3`分行展示，语义正确但精确门禁不可识别 | 在持久化说明中补充完整数据库相对路径，保留目录树 | 后端架构测试复验通过

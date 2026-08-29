@@ -10,7 +10,6 @@
 
 | 文件 | 作用 |
 | --- | --- |
-| [`AGENTS.md`](../../backend/modules/visPhysField/AGENTS.md) | 二级业务共享一级基座的局部硬约束 |
 | [`__init__.py`](../../backend/modules/visPhysField/__init__.py) | 物理场公开应用门面 |
 | [`api.py`](../../backend/modules/visPhysField/api.py) | 一级物理场 Router |
 | [`application.py`](../../backend/modules/visPhysField/application.py) | 二级业务、Engine 与持久化用例编排 |
@@ -24,7 +23,6 @@
 
 | 文件 | 作用 |
 | --- | --- |
-| [`AGENTS.md`](../../frontend/src/modules/visPhysField/AGENTS.md) | 前端二级业务共享 Provider/API 的局部约束 |
 | [`index.js`](../../frontend/src/modules/visPhysField/index.js) | 物理场跨模块公开门面 |
 | [`module.js`](../../frontend/src/modules/visPhysField/module.js) | 一级工作区路由元数据 |
 | [`model.js`](../../frontend/src/modules/visPhysField/model.js) | 一级物理场状态与命令模型 |

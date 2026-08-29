@@ -1,5 +1,11 @@
 # PRD 变更记录
 
+## 2026-08-29 · README与开发规范入口收口
+
+- 本次不改变用户可见产品功能，根`README.md`补齐业务主链路、十三级模块、总体架构、持久化、安装启动、测试、移植和权威文档入口。
+- 删除`frontend/AGENTS.md`以及前后端`visPhysField`目录中的局部`AGENTS.md`；其有效约束统一由根`AGENTS.md`、`.context/modules/`和前后端rules承载。
+- 架构门禁新增“仓库只允许根AGENTS”“README关键入口完整且相对链接有效”的检查。
+
 ## 2026-08-29 · 架构计划与开发规则归一
 
 - 本次不改变用户可见产品功能，将外部`PLAN.md`校对后纳入`docs/architecture/architecture.md`；按当前代码修正为十三级一级模块，并明确`dataAssets`与`visDatasets`边界。

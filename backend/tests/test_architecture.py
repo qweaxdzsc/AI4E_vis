@@ -222,3 +222,27 @@ def test_context_index_and_project_rules_are_complete() -> None:
         module_context = _source(context_root / "modules" / f"{module_name}.md")
         assert "模块设计" in module_context
     assert "SPDM" not in backend_rule + frontend_rule
+
+
+def test_root_readme_and_single_agents_entry_are_complete() -> None:
+    """README必须覆盖当前架构，且代码子目录不得散落局部AGENTS。"""
+
+    agents_files = sorted(REPOSITORY_ROOT.rglob("AGENTS.md"))
+    assert agents_files == [REPOSITORY_ROOT / "AGENTS.md"]
+
+    readme_path = REPOSITORY_ROOT / "README.md"
+    readme = _source(readme_path)
+    for required in (
+        "业务主链路", "十三级业务模块", "dataAssets", "visDatasets", "visPhysField",
+        "visEngine", "DDD", "微领域驱动", "var/db/ai4e_vis.sqlite3",
+        ".context/index.md", "docs/PRD/README.md", "EXCEL_FEATURE_TEST_MATRIX.md",
+    ):
+        assert required in readme
+
+    broken_links: list[str] = []
+    for target_text in re.findall(r"\[[^]]*\]\(([^)#]+)(?:#[^)]+)?\)", readme):
+        if "://" in target_text:
+            continue
+        if not (readme_path.parent / target_text).resolve().exists():
+            broken_links.append(target_text)
+    assert broken_links == []

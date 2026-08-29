@@ -27,6 +27,7 @@ AI4E_Vis 以十三级一级业务模块作为前后端同名的**限界上下文
 
 | 范围 | 文件位置与索引 |
 | --- | --- |
+| 仓库说明与统一开发入口 | [`README.md`](../README.md)、[`AGENTS.md`](../AGENTS.md)；代码子目录不建立局部`AGENTS.md`，模块约束统一进入本索引及`modules/` |
 | FastAPI、模块注册、后端 Infrastructure | [`backend/server/`](../backend/server/)、[`backend/infrastructure/`](../backend/infrastructure/)；逐文件见 [`backend-architecture.md`](modules/backend-architecture.md) |
 | React App、前端 Infrastructure | [`frontend/src/app/`](../frontend/src/app/)、[`frontend/src/infrastructure/`](../frontend/src/infrastructure/)；逐文件见 [`frontend-architecture.md`](modules/frontend-architecture.md) |
 | HTTP Router | [`backend/server/api.py`](../backend/server/api.py) 与各模块 `api.py`；路径见 [`api-registry.md`](api-registry.md) |
@@ -63,6 +64,6 @@ AI4E_Vis 以十三级一级业务模块作为前后端同名的**限界上下文
 
 ## 修改联动与测试
 
-每次修改必须同步目标模块索引、相关 PRD/变更记录和测试；错误写入 [`error.log`](../error.log)。新增、删除或移动模块文件时，架构测试会检查其是否出现在对应模块索引。后端先跑 `backend/tests/modules/test_<module>.py`，再跑契约/架构；前端跑架构检查、Vitest、build，跨页面链路补 Playwright。
+每次修改必须同步目标模块索引、相关 PRD/变更记录和测试；错误写入 [`error.log`](../error.log)。新增、删除或移动模块文件时，架构测试会检查其是否出现在对应模块索引。仓库只允许根`AGENTS.md`，模块局部约束必须写入对应`.context/modules/*.md`和前后端rules。后端先跑 `backend/tests/modules/test_<module>.py`，再跑契约/架构；前端跑架构检查、Vitest、build，跨页面链路补 Playwright。
 
 规则入口：[后端](../.cursor/rules/ai4e-vis-backend.mdc) · [前端](../.cursor/rules/ai4e-vis-frontend.mdc) · [计划](../.cursor/rules/plan-business-alignment.mdc)。总体设计见 [`architecture.md`](../docs/architecture/architecture.md)，重构执行证据见 [`MODULAR_REFACTOR_PLAN.md`](../docs/migration/MODULAR_REFACTOR_PLAN.md)。

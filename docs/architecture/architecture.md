@@ -68,7 +68,7 @@ AI4E_Vis/
 └── run_project.py
 ```
 
-`AGENTS.md` 只维护阅读入口、技术约束和修改纪律；`.context/index.md` 维护总体架构和文件导航；`.context/modules/*.md` 维护模块设计与逐文件索引；`.cursor/rules/` 维护可执行的前后端设计原则；`docs/PRD/` 维护产品行为。
+根`AGENTS.md`是仓库唯一开发入口，只维护阅读入口、技术约束和修改纪律；代码子目录不建立局部`AGENTS.md`。`.context/index.md`维护总体架构和文件导航；`.context/modules/*.md`维护模块设计、局部约束与逐文件索引；`.cursor/rules/`维护可执行的前后端设计原则；`docs/PRD/`维护产品行为。
 
 ## 4. 后端 DDD 设计
 

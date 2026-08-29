@@ -13,4 +13,5 @@ AI4E_Vis前后端均按十三级一级业务模块建立限界上下文。后端
 `modules/dataExtraction`、`modules/dataOverview`，共享一级 Router、Repository、SQLite、
 Trame、Provider、Store 和 API。`visEngine` 仅允许纯内核、缓存和性能原语。
 
-详细开发约束以仓库根 `AGENTS.md` 和模块局部 `AGENTS.md` 为准。
+仓库只保留根 `AGENTS.md` 作为开发入口。模块局部边界与文件约束统一维护在
+`.context/modules/*.md` 和适用的 `.cursor/rules/*.mdc`，代码子目录不得散放 `AGENTS.md`。
