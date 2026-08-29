@@ -65,7 +65,7 @@ def main():
             "name": "trame",
             "required": False,
             "process": subprocess.Popen(
-                [py, os.path.join(HERE, "trame_app.py"), "--port", str(args.trame_port)]
+                [py, "-m", "modules.visPhysField.trameServer", "--port", str(args.trame_port)], cwd=HERE
             ),
         },
         {

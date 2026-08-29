@@ -11,7 +11,7 @@
 渲染方式：**客户端渲染（VtkLocalView / vtk.js）**。场景在服务端构建并序列化，
 由浏览器 WebGL 渲染 —— 规避 macOS 上 trame 服务端 OpenGL 会话的 SIGSEGV 崩溃。
 
-启动：python backend/trame_app.py --port 8090
+启动：在backend目录执行 ``python -m modules.visPhysField.trameServer --port 8090``
 前端以 iframe 嵌入时携带 sessionURL、secret 与 view，以直连 wslink，避免误走 launcher。
 """
 
@@ -32,10 +32,10 @@ from trame_client.widgets import trame
 from trame_vtk.widgets.vtk import VtkLocalView
 from trame_server.utils import asynchronous
 
-from miller_animation import MillerFieldAnimation
+from .modules.fieldVisualization.timelineAnimation import MillerFieldAnimation
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(HERE, "data")
+BACKEND_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_DIR = os.path.join(BACKEND_ROOT, "data")
 
 VIEW_META = {
     "raster": {
@@ -123,6 +123,8 @@ def _mk_rw(ren):
 
 # ---------------------------------------------------------------- FLD 二维栅格
 def build_raster_scene():
+    """构建二维标量栅格Trame场景。"""
+
     nx, ny = 30, 18
     plane = vtk.vtkPlaneSource()
     plane.SetOrigin(0.0, 0.0, 0.0)
@@ -208,6 +210,8 @@ def _vector_glyph_actor(points_array, vectors_array, scale_factor: float):
 
 
 def build_raster_vector_scene():
+    """构建二维矢量栅格与幅值着色场景。"""
+
     points, vectors = [], []
     for y in np.linspace(-0.55, 0.55, 11):
         for x in np.linspace(-1.0, 1.6, 18):
@@ -238,6 +242,8 @@ def build_raster_vector_scene():
 
 # ---------------------------------------------------------------- ENT 空间点集
 def build_points_scene():
+    """构建三维空间点集场景。"""
+
     rng = np.random.default_rng(1109)
     points = vtk.vtkPoints()
     vertices = vtk.vtkCellArray()
@@ -281,6 +287,8 @@ def build_points_scene():
 
 # ---------------------------------------------------------------- FLD 体数据
 def build_volume_scene():
+    """构建三维标量体渲染场景。"""
+
     reader = vtk.vtkXMLImageDataReader()
     reader.SetFileName(os.path.join(DATA_DIR, VIEW_META["volume"]["file"]))
     reader.Update()
@@ -334,6 +342,8 @@ def build_volume_scene():
 
 
 def build_volume_vector_scene():
+    """构建三维矢量体采样场景。"""
+
     points, vectors = [], []
     for z in np.linspace(-0.7, 0.7, 5):
         for y in np.linspace(-0.8, 0.8, 6):
@@ -351,6 +361,8 @@ def build_volume_vector_scene():
 
 # ---------------------------------------------------------------- ENT 轨迹
 def build_trajectory_scene():
+    """构建羽流粒子三维轨迹场景。"""
+
     df = pd.read_parquet(os.path.join(DATA_DIR, VIEW_META["trajectory"]["file"]))
     # 渲染取 500 条、步长 2，兼顾观感与客户端负载
     keep = np.sort(np.random.default_rng(3).choice(df["particle_id"].unique(), 500, replace=False))
@@ -430,6 +442,8 @@ def build_trajectory_scene():
 
 # ---------------------------------------------------------------- FLD 表面物理场
 def build_field_scene():
+    """构建非规则网格标量物理场场景。"""
+
     reader = vtk.vtkXMLUnstructuredGridReader()
     reader.SetFileName(os.path.join(DATA_DIR, VIEW_META["field"]["file"]))
     reader.Update()
@@ -468,6 +482,8 @@ def build_field_scene():
 
 
 def build_field_vector_scene():
+    """构建非规则网格矢量物理场场景。"""
+
     reader = vtk.vtkXMLUnstructuredGridReader()
     reader.SetFileName(os.path.join(DATA_DIR, VIEW_META["field"]["file"]))
     reader.Update()
@@ -500,6 +516,8 @@ def build_field_vector_scene():
 
 
 def build_miller_field_scene():
+    """构建Miller曲面时序标量场场景。"""
+
     """Build the temporal Miller field and retain all frames for animation."""
 
     return MillerFieldAnimation(os.path.join(DATA_DIR, VIEW_META["miller_field"]["file"]))
@@ -554,6 +572,8 @@ def _push_miller_frame(index):
 
 @state.change("miller_frame")
 def on_miller_frame(miller_frame, **_kwargs):
+    """响应前端帧定位并原位更新Miller标量。"""
+
     _push_miller_frame(miller_frame)
 
 
@@ -566,6 +586,8 @@ MILLER_PLAY_LOOP = True
 
 @state.change("miller_speed")
 def on_miller_speed(miller_speed, **_kwargs):
+    """响应Miller时序播放速度变化。"""
+
     global MILLER_PLAY_SPEED
 
     MILLER_PLAY_SPEED = max(0.25, min(4.0, float(miller_speed or 1.0)))
@@ -573,6 +595,8 @@ def on_miller_speed(miller_speed, **_kwargs):
 
 @state.change("miller_loop")
 def on_miller_loop(miller_loop, **_kwargs):
+    """响应Miller时序循环播放开关。"""
+
     global MILLER_PLAY_LOOP
 
     MILLER_PLAY_LOOP = bool(miller_loop)
@@ -617,6 +641,8 @@ async def _play_miller_field(token):
 
 
 def toggle_miller_animation():
+    """切换Miller时序播放与暂停状态。"""
+
     global MILLER_PLAY_ACTIVE, MILLER_PLAY_TASK, MILLER_PLAY_TOKEN
 
     MILLER_PLAY_TOKEN += 1
@@ -633,6 +659,8 @@ def toggle_miller_animation():
 
 
 def step_miller_frame(delta):
+    """按给定步长前进或后退Miller帧。"""
+
     global MILLER_PLAY_ACTIVE, MILLER_PLAY_TASK, MILLER_PLAY_TOKEN
 
     MILLER_PLAY_TOKEN += 1
@@ -645,10 +673,14 @@ def step_miller_frame(delta):
 
 
 def previous_miller_frame():
+    """切换到上一帧Miller物理场。"""
+
     step_miller_frame(-1)
 
 
 def next_miller_frame():
+    """切换到下一帧Miller物理场。"""
+
     step_miller_frame(1)
 
 

@@ -28,7 +28,7 @@
       "sha256": "b0609f379bc7892b1c0d80c6b098621fb362fc46edc923b556d6f5f5fbf4a044"
     },
     {
-      "path": "backend/trame_app.py",
+      "path": "backend/modules/visPhysField/trameServer.py",
       "bytes": 34061,
       "sha256": "1de58b2170672a13bd2725efcbf2563f89b4fb7efdddf109a609da3c4c9de0f7"
     },
@@ -73,7 +73,7 @@
       "sha256": "74005883dabff1f6ead6c4c67a2da6a7d5b73a0c89145e0cadc4bd30c01814e2"
     },
     {
-      "path": "backend/miller_animation.py",
+      "path": "backend/modules/visPhysField/modules/fieldVisualization/timelineAnimation.py",
       "bytes": 4808,
       "sha256": "1d913a710e44ecf8678479bd65b5d98946a38ca3a6e4ac6ea7e35c36f3b1a125"
     },

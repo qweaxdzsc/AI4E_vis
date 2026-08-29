@@ -1,4 +1,4 @@
-"""VTK scene and in-place frame updates for the Miller temporal field."""
+"""Miller时序物理场的VTK场景与标量缓冲区原位更新。"""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from vtk.util import numpy_support
 
 
 class MillerFieldAnimation:
-    """Keep topology/camera stable while replacing only the scalar buffer."""
+    """保持拓扑与相机稳定，只替换每帧标量缓冲区。"""
 
     def __init__(self, source: str | Path, *, initial_frame: int | None = None):
         source = Path(source)
@@ -95,7 +95,7 @@ class MillerFieldAnimation:
         self.render_window.AddRenderer(renderer)
 
     def set_frame(self, index: int) -> dict[str, float | int]:
-        """Replace point scalars in place and return UI-ready frame metadata."""
+        """原位替换点标量并返回可直接传给UI的帧元数据。"""
 
         index = max(0, min(self.frame_count - 1, int(index)))
         target = numpy_support.vtk_to_numpy(self.scalars)
@@ -112,4 +112,3 @@ class MillerFieldAnimation:
             "minimum": float(np.min(self.frames[index])),
             "maximum": float(np.max(self.frames[index])),
         }
-

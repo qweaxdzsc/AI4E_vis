@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 from vtk.util import numpy_support
 
-from miller_animation import MillerFieldAnimation
+from modules.visPhysField.modules.fieldVisualization.timelineAnimation import MillerFieldAnimation
 
 
 def test_miller_temporal_field_updates_scalars_without_rebuilding_topology():

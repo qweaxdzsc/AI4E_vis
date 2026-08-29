@@ -38,7 +38,7 @@ export default defineConfig({
       timeout: 120_000,
     },
     {
-      command: '../backend/.venv/bin/python ../backend/trame_app.py --port 18090',
+      command: 'cd ../backend && .venv/bin/python -m modules.visPhysField.trameServer --port 18090',
       url: 'http://127.0.0.1:18090',
       reuseExistingServer: false,
       timeout: 120_000,

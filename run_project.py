@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 BACKEND = ROOT / "backend"
-FRONTEND = ROOT / "react-vite"
+FRONTEND = ROOT / "frontend"
 PYTHON = BACKEND / ".venv" / "bin" / "python"
 RUNTIME = BACKEND / "state" / "runtime"
 STATE_FILE = RUNTIME / "services.json"
@@ -48,7 +48,7 @@ SERVICES = (
     ),
     Service(
         "trame", "Trame + vtk.js", 8090, BACKEND,
-        (str(PYTHON), "trame_app.py", "--port", "8090"),
+        (str(PYTHON), "-m", "modules.visPhysField.trameServer", "--port", "8090"),
         "http://127.0.0.1:8090/",
     ),
     Service(
