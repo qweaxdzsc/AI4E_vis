@@ -69,7 +69,7 @@ def test_engine_contains_only_kernel_dependencies() -> None:
                 imported_roots.update(alias.name for alias in node.names)
             elif isinstance(node, ast.ImportFrom) and node.module:
                 imported_roots.add(node.module)
-        forbidden_imports = ("fastapi", "trame", "sqlite", "api_app", "server", "modules.")
+        forbidden_imports = ("fastapi", "trame", "sqlite", "server", "modules.")
         has_forbidden_import = any(
             imported == token or imported.startswith(f"{token}.") or imported.startswith(token)
             for imported in imported_roots
@@ -108,13 +108,11 @@ def test_public_python_functions_have_chinese_docstrings() -> None:
     assert violations == []
 
 
-def test_api_app_uses_module_persistence_facades() -> None:
-    """兼容总入口不得再次直接导入旧Store或几何转换实现。"""
+def test_server_is_composition_only() -> None:
+    """Server只允许装配Router和健康检查，不得恢复业务实现或SQL。"""
 
-    tree = ast.parse(_source(BACKEND_ROOT / "api_app.py"))
-    imported_modules = {
-        node.module
-        for node in ast.walk(tree)
-        if isinstance(node, ast.ImportFrom) and node.module
-    }
-    assert {"artifact_store", "spec_store", "report_store", "geo_conversion"}.isdisjoint(imported_modules)
+    source = _source(BACKEND_ROOT / "server" / "api.py")
+    lowered = source.lower()
+    forbidden_tokens = ("sqlite3", ".execute(", "select ", "insert ", "update ", "delete ")
+    assert not any(token in lowered for token in forbidden_tokens)
+    assert "include_router" in source

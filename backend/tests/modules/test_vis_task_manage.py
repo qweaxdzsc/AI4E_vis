@@ -2,7 +2,7 @@
 
 from fastapi.testclient import TestClient
 
-from api_app import app
+from server.api import app
 from modules.visTaskManage.catalog import COUNTS, FUNCTIONS
 from modules.visTaskManage.parameterRegistry import normalize_and_validate, parameter_contract
 from modules.visTaskManage.repository import append_version, create_spec, list_versions

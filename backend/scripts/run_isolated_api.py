@@ -28,7 +28,7 @@ def main() -> None:
     os.environ["QODER_UPLOAD_DIR"] = str(uploads)
 
     try:
-        from api_app import app
+        from server.api import app
 
         uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
     finally:

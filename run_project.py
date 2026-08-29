@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent
 BACKEND = ROOT / "backend"
 FRONTEND = ROOT / "frontend"
 PYTHON = BACKEND / ".venv" / "bin" / "python"
-RUNTIME = BACKEND / "state" / "runtime"
+RUNTIME = ROOT / "var" / "runtime"
 STATE_FILE = RUNTIME / "services.json"
 
 
@@ -43,7 +43,7 @@ class Service:
 SERVICES = (
     Service(
         "api", "解析 / 推荐 API", 8091, BACKEND,
-        (str(PYTHON), "api_app.py", "--port", "8091"),
+        (str(PYTHON), "-m", "server.api", "--port", "8091"),
         "http://127.0.0.1:8091/api/health",
     ),
     Service(

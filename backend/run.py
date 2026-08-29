@@ -72,7 +72,7 @@ def main():
             "name": "api",
             "required": True,
             "process": subprocess.Popen(
-                [py, os.path.join(HERE, "api_app.py"), "--port", str(args.api_port)]
+                [py, "-m", "server.api", "--port", str(args.api_port)], cwd=HERE
             ),
         },
     ]

@@ -78,7 +78,7 @@ def main() -> None:
         # not set this flag and compacts the reproducible project immediately.
         os.environ["QODER_KEEP_EXPORT_PROJECT"] = "1"
         from modules.reportManage import quarto as quarto_service
-        from api_app import _example_for_stored, recommend_artifact
+        from modules.visDatasets import build_example, recommend_artifact
         from modules.reportDesigner import replace_draft
         from modules.reportManage import create_export, create_report, freeze_report, get_export
         from modules.visDatasets import upsert_artifact
@@ -117,7 +117,7 @@ def main() -> None:
             **candidate["default_parameters"], "title": "训练损失趋势",
             "line_width": 3, "show_symbols": True, "height": 420,
         }
-        payload = _example_for_stored(
+        payload = build_example(
             "A-SMOKE", f"http://127.0.0.1:{api_port}/",
             recommendation_id=candidate["recommendation_id"], parameters=parameters,
         )
@@ -138,7 +138,7 @@ def main() -> None:
         api_log = (output / "smoke-api.log").open("w", encoding="utf-8")
         frontend_log = (output / "smoke-frontend.log").open("w", encoding="utf-8")
         api_process = subprocess.Popen(
-            [sys.executable, "api_app.py", "--port", str(api_port)], cwd=backend,
+            [sys.executable, "-m", "server.api", "--port", str(api_port)], cwd=backend,
             env=service_env, stdout=api_log, stderr=subprocess.STDOUT, text=True,
         )
         frontend_process = subprocess.Popen(

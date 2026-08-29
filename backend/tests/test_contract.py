@@ -7,8 +7,10 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-import api_app as api_module
-from api_app import app
+from server.api import app
+from modules.visDatasets import api as dataset_api
+from modules.visDatasets.pipeline import DATA_DIR
+from modules.reportManage.gradShafranovReport import ROOT as GS_ROOT
 from modules.reportManage import api as report_api
 from modules.visGeometry.api import api_o3dv_representation
 from modules.visTaskManage.catalog import FUNCTIONS
@@ -157,7 +159,7 @@ def test_fusion_station_glb_is_profiled_and_streamed_without_conversion():
 
     response = api_o3dv_representation("A-1114")
     source = Path(response.path)
-    assert source.resolve() == (Path(api_module.DATA_DIR) / "fusion_station_geometry.glb").resolve()
+    assert source.resolve() == (Path(DATA_DIR) / "fusion_station_geometry.glb").resolve()
     with source.open("rb") as handle:
         assert handle.read(4) == b"glTF"
 
@@ -270,7 +272,7 @@ def test_upload_is_persistent_deduplicated_and_creates_multiple_visual_tasks(tmp
     upload_dir = tmp_path / "uploads"
     monkeypatch.setenv("QODER_ASSET_DB", str(database))
     monkeypatch.setenv("QODER_SPEC_DB", str(database))
-    monkeypatch.setattr(api_module, "UPLOAD_DIR", str(upload_dir))
+    monkeypatch.setattr(dataset_api, "UPLOAD_DIR", str(upload_dir))
     content = b"epoch,train_loss,val_loss\n1,1.0,1.2\n2,0.5,0.7\n3,0.25,0.42\n"
 
     first = client.post("/api/artifacts", files={"files": ("metrics.csv", content, "text/csv")})
@@ -426,12 +428,12 @@ def test_previously_broken_assets_return_real_payloads(artifact_id, kind, render
 
 
 def test_grad_shafranov_fixture_and_report_are_data_derived():
-    manifest_path = Path(api_module.GS_ROOT) / "manifest.json"
+    manifest_path = Path(GS_ROOT) / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert len(manifest["files"]) == 57
     assert manifest["geometries"]["circular"]["grid_shape"] == [151, 241]
     for item in manifest["files"]:
-        path = Path(api_module.GS_ROOT) / item["path"]
+        path = Path(GS_ROOT) / item["path"]
         assert path.is_file()
         assert path.stat().st_size == item["size_bytes"]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
@@ -451,7 +453,7 @@ def test_grad_shafranov_fixture_and_report_are_data_derived():
 
 
 def test_miller_npz_is_a_real_temporal_physical_field_and_report_source():
-    fixture = Path(api_module.DATA_DIR) / "miller_tokamak_timeseries_240frames.npz"
+    fixture = Path(DATA_DIR) / "miller_tokamak_timeseries_240frames.npz"
     assert fixture.is_file()
     assert fixture.stat().st_size > 40_000_000
     assert hashlib.sha256(fixture.read_bytes()).hexdigest() == "bafe7524066a74e7c8b3416ea88a13739cae6ead3bcf6c68c7fc8fa961361b23"

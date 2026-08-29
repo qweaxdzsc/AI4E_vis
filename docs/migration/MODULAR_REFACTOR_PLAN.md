@@ -105,5 +105,8 @@
   8 个用例全部通过；未实现的脚本持久化仍明确返回未就绪，不伪造功能。
 - `visTaskManage` 的方法 Schema 与 VisualizationSpec Router、`reportDesigner` 的草稿 Router
   已从旧入口迁入一级模块，迁移后模块、契约和架构组合测试为 `50 passed`。
-- 当前待完成：拆除 `api_app.py` 上帝入口、迁移报告/Quarto根文件、补齐其余一级模块实现与测试、
-  删除 `react-vite` 兼容链接、更新便携清单与文档、运行全量后端/前端/Playwright/SQLite验收。
+- 数据集解析/画像管线与各业务 Router 已迁入所属一级模块；旧 FastAPI 上帝入口已删除，
+  `backend/server/api.py` 只负责注册模块 Router 和技术健康检查。新入口组合测试为
+  `53 passed`，覆盖 `visIO`、`visTaskManage`、`visDatasets`、API 契约与架构门禁。
+- 当前待完成：审计并删除剩余旧源码与缓存、更新便携清单、运行全量后端/前端、真实服务、
+  Playwright 和 SQLite 验收，并在删除后再次执行完整回归。
