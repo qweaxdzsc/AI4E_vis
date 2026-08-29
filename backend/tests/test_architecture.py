@@ -6,10 +6,12 @@
 from __future__ import annotations
 
 import ast
+import re
 from pathlib import Path
 
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
+REPOSITORY_ROOT = BACKEND_ROOT.parent
 MODULES_ROOT = BACKEND_ROOT / "modules"
 MODULE_NAMES = {
     "visTaskManage", "visGeometry", "visDatasets", "visPhysField",
@@ -116,3 +118,36 @@ def test_server_is_composition_only() -> None:
     forbidden_tokens = ("sqlite3", ".execute(", "select ", "insert ", "update ", "delete ")
     assert not any(token in lowered for token in forbidden_tokens)
     assert "include_router" in source
+
+
+def test_context_index_and_project_rules_are_complete() -> None:
+    """上下文索引与前后端专项规则必须存在，且内部相对链接可解析。"""
+
+    context_root = REPOSITORY_ROOT / ".context"
+    required_context = {
+        "INDEX.md", "api-registry.md", "modules/backend-architecture.md",
+        "modules/frontend-architecture.md", "modules/task-data-io.md",
+        "modules/geometry-figure-convertor.md", "modules/physical-field-engine.md",
+        "modules/reporting.md", "modules/automation-mcp.md",
+        "modules/storage-observability.md",
+    }
+    assert required_context <= {
+        str(path.relative_to(context_root)) for path in context_root.rglob("*.md")
+    }
+
+    # 每个 Markdown 相对链接都必须指向现存文档或源码，防止索引随重构静默失效。
+    broken_links: list[str] = []
+    for document in context_root.rglob("*.md"):
+        for target_text in re.findall(r"\[[^]]*\]\(([^)#]+)(?:#[^)]+)?\)", _source(document)):
+            if "://" in target_text:
+                continue
+            if not (document.parent / target_text).resolve().exists():
+                broken_links.append(f"{document.relative_to(context_root)} -> {target_text}")
+    assert broken_links == []
+
+    rules_root = REPOSITORY_ROOT / ".cursor" / "rules"
+    backend_rule = _source(rules_root / "ai4e-vis-backend.mdc")
+    frontend_rule = _source(rules_root / "ai4e-vis-frontend.mdc")
+    assert "globs: backend/**/*.py" in backend_rule
+    assert "globs: frontend/src/**/*.{js,jsx,css}" in frontend_rule
+    assert "SPDM" not in backend_rule + frontend_rule

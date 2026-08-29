@@ -2,6 +2,17 @@
 
 本文件是仓库内前后端开发、重构和测试的唯一权威入口。所有模块必须遵守“一级业务模块高内聚、二级业务共享基座、公共技术能力下沉 Infrastructure”的原则。
 
+## 阅读入口
+
+新任务先读本文件，再读 [`.context/INDEX.md`](.context/INDEX.md)。接口归属查
+[`.context/api-registry.md`](.context/api-registry.md)，前后端写法与业务代码指针按索引进入
+`.context/modules/`，不要先全库盲搜。`.context` 记录导航和已验证事实，产品行为仍以用户当前
+指令与 `docs/PRD/` 为准。
+
+文件专项规范位于 `.cursor/rules/`：后端加载 `ai4e-vis-backend.mdc`，前端加载
+`ai4e-vis-frontend.mdc`，制定实施方案时加载 `plan-business-alignment.mdc`。模块边界、公开
+接口、路由、运行存储或测试入口发生变化时，必须同步对应 `.context` 索引。
+
 ## 一级业务模块
 
 后端固定包含 `visTaskManage`、`visGeometry`、`visDatasets`、`visPhysField`、`visFigure`、`visIO`、`visConvertor`、`automation`、`MCP`、`reportManage`、`reportDesigner`、`visEngine` 十二个一级模块。前端只建立当前具有用户界面的同名模块。

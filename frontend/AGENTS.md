@@ -1,6 +1,8 @@
 # AI4E_Vis 前端开发规范
 
 本文件补充仓库根 `AGENTS.md`，适用于 `frontend/**`。发生冲突时以根规范和用户当前要求为准。
+开始修改前同时读取 `.cursor/rules/ai4e-vis-frontend.mdc` 与
+`.context/modules/frontend-architecture.md`；路由或公开门面变化时同步相应 `.context` 索引。
 
 ## 模块优先
 

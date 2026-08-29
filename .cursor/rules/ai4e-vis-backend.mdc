@@ -1,0 +1,20 @@
+---
+description: AI4E_Vis 后端业务模块、持久化、注释与测试规范
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# AI4E_Vis 后端规范
+
+- 业务代码只放 `backend/modules/<一级模块>`；进程装配归 `server`，无业务技术能力归 `infrastructure`。
+- 十二个一级模块是可拆分边界；跨模块只能导入目标模块 `__init__.py` 的公开接口，禁止访问内部 Repository、SQL 或私有 Domain。
+- 小模块按需使用 `api.py`、`application.py`、`domain.py`、`repository.py`，不为凑 DDD 形式制造空壳文件。
+- Router 只做 HTTP 输入输出、依赖注入和错误映射；Application 编排用例和事务；Domain 保存纯规则；Repository 独占本模块表、SQL 与映射。
+- Router 禁止 SQL；Domain 禁止提交事务；`server` 禁止业务迁移；Repository 使用 `infrastructure.persistence` 的 SQLite 连接和事务原语。
+- `visPhysField/modules/*` 只放二级业务逻辑，共享一级 Router、Application、Repository、Trame 会话和数据库；禁止二级 Router、Repository、Server、端口。
+- `visEngine` 只放 VTK/数值内核、缓存和性能原语，禁止 FastAPI、Trame Server、URL、SQLite、资产、任务和报告语义。
+- 运行文件只写 `var/`；数据库只存相对 storage key；内置案例读 `resources/`，测试夹具读 `fixtures/`。
+- 每个 Python 文件须有中文模块 Docstring；公开类/函数/方法须有中文 Docstring。长流程按业务阶段写中文子块注释，复杂 SQL 说明表所有权、事务、索引和并发理由。
+- 测试必须使用临时 SQLite 或副本。模块变更先跑 `backend/tests/modules/test_<module>.py`，跨模块再跑契约/架构测试，最终才跑全量。
+
+详细导航见 `.context/INDEX.md` 与 `.context/modules/backend-architecture.md`。
