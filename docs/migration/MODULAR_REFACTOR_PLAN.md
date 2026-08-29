@@ -98,5 +98,12 @@
   引用归零后删除。
 - 前端测试环境固定为兼容 Node 20 的 `jsdom 26.1.0`；删除旧页面后架构检查通过、Vitest
   `11 passed`、生产构建通过。
+- 前端全局业务文件已进一步收口：共享组件与 Hook 进入 `infrastructure`，几何查看器进入
+  `visGeometry`，案例预览/术语/目录回退进入 `visTaskManage`，报告文档纯逻辑进入
+  `reportDesigner`；无引用的旧全局 API、Mock 与演示组件已删除。
+- `visGeometry`、`visFigure`、`visEngine`、`automation` 和 `MCP` 已增加独立模块测试，当前
+  8 个用例全部通过；未实现的脚本持久化仍明确返回未就绪，不伪造功能。
+- `visTaskManage` 的方法 Schema 与 VisualizationSpec Router、`reportDesigner` 的草稿 Router
+  已从旧入口迁入一级模块，迁移后模块、契约和架构组合测试为 `50 passed`。
 - 当前待完成：拆除 `api_app.py` 上帝入口、迁移报告/Quarto根文件、补齐其余一级模块实现与测试、
   删除 `react-vite` 兼容链接、更新便携清单与文档、运行全量后端/前端/Playwright/SQLite验收。

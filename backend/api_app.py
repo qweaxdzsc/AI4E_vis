@@ -39,11 +39,12 @@ from fastapi import Body, FastAPI, File, Form, HTTPException, Request, UploadFil
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
-from modules.visTaskManage.catalog import FUNCTIONS, KINDS, canonical_function, catalog_response, function_response
+from modules.visTaskManage.catalog import FUNCTIONS, KINDS, canonical_function, catalog_response
 from modules.visTaskManage.examples import CASES, example_payload
 from modules.reportManage.gradShafranovReport import REPORT_ID as GS_REPORT_ID, ROOT as GS_ROOT, build_report as build_gs_report, report_list_item as gs_report_list_item
 from modules.reportManage.millerReport import REPORT_ID as MILLER_REPORT_ID, build_report as build_miller_report, report_list_item as miller_report_list_item
 from modules.reportDesigner import get_draft, replace_draft
+from modules.reportDesigner.api import router as report_designer_router
 from modules.reportManage import (
     create_export, create_report, duplicate_report, freeze_reader_snapshot,
     freeze_report, get_export, get_report_version, list_reports as stored_reports,
@@ -57,9 +58,10 @@ from modules.visIO import (
     create_visualization, get_visualization, latest_visualization,
     list_visualizations as stored_visualizations,
 )
-from modules.visTaskManage import append_version, create_spec, get_version, list_specs, list_versions
+from modules.visTaskManage import append_version, create_spec, list_versions
 from modules.reportManage.builtinReports import REPORT_DOCUMENTS, REPORTS
-from modules.visTaskManage.parameterRegistry import enrich_function, enrich_recommendations, normalize_and_validate
+from modules.visTaskManage.parameterRegistry import enrich_recommendations, normalize_and_validate
+from modules.visTaskManage.api import router as vis_task_manage_router
 from modules.reportManage.quarto import EXPORT_ROOT, quarto_health, start_export
 from infrastructure.config import runtime_paths
 
@@ -1188,6 +1190,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(vis_task_manage_router)
+app.include_router(report_designer_router)
 
 
 def _size_label(size: int) -> str:
@@ -1441,13 +1445,6 @@ def api_catalog():
         for kind in payload["kinds"]
     ]
     return payload
-
-
-@app.get("/api/specs")
-def api_specs():
-    response = function_response()
-    response["functions"] = [enrich_function(item) for item in response["functions"]]
-    return response
 
 
 @app.get("/api/examples/{artifact_id}")
@@ -1721,73 +1718,6 @@ def api_visualization(visualization_id: str):
         raise HTTPException(404, f"未知可视化: {visualization_id}") from exc
 
 
-def _validate_spec_payload(payload: dict) -> dict:
-    required = ["artifact_id", "function_id", "kind"]
-    missing = [key for key in required if not payload.get(key)]
-    if missing:
-        raise HTTPException(422, detail={"code": "SPEC_FIELDS_REQUIRED", "fields": missing})
-    kind = next((item for item in KINDS if item["id"] == payload["kind"]), None)
-    if kind is None:
-        raise HTTPException(422, detail={"code": "UNKNOWN_KIND", "field": "kind"})
-    normalized_function = canonical_function(payload["function_id"])
-    fn = next((item for item in FUNCTIONS if item["id"] == normalized_function), None)
-    legal = [item["id"] for item in FUNCTIONS if payload["kind"] in item["compatible_kinds"]]
-    if fn is None or payload["kind"] not in fn["compatible_kinds"]:
-        raise HTTPException(422, detail={"code": "INCOMPATIBLE_FUNCTION", "field": "function_id", "legal_alternatives": legal})
-    clean = {key: payload[key] for key in required}
-    clean["function_id"] = normalized_function
-    clean["params"] = payload.get("params", {})
-    if not isinstance(clean["params"], dict):
-        raise HTTPException(422, detail={"code": "INVALID_PARAMS", "field": "params"})
-    return clean
-
-
-@app.get("/api/visualization-specs")
-def api_visualization_specs():
-    return {"items": list_specs()}
-
-
-@app.post("/api/visualization-specs", status_code=201)
-def api_create_visualization_spec(payload: dict = Body(...)):
-    clean = _validate_spec_payload(payload)
-    spec_id = payload.get("spec_id") or f"vspec-{uuid.uuid4().hex[:8]}"
-    try:
-        return create_spec(spec_id, clean, payload.get("created_by", "原力"))
-    except FileExistsError as exc:
-        raise HTTPException(409, detail={"code": "SPEC_ALREADY_EXISTS", "spec_id": spec_id}) from exc
-
-
-@app.get("/api/visualization-specs/{spec_id}/versions")
-def api_visualization_spec_versions(spec_id: str):
-    items = list_versions(spec_id)
-    if not items:
-        raise HTTPException(404, f"未知 VisualizationSpec: {spec_id}")
-    return {"items": items}
-
-
-@app.get("/api/visualization-specs/{spec_id}/versions/{version}")
-def api_visualization_spec_version(spec_id: str, version: int):
-    try:
-        return get_version(spec_id, version)
-    except KeyError as exc:
-        raise HTTPException(404, f"未知 VisualizationSpec 版本: {spec_id}@{version}") from exc
-
-
-@app.post("/api/visualization-specs/{spec_id}/versions", status_code=201)
-def api_append_visualization_spec(spec_id: str, payload: dict = Body(...)):
-    clean = _validate_spec_payload(payload)
-    base_version = payload.get("base_version")
-    if not isinstance(base_version, int):
-        raise HTTPException(422, detail={"code": "BASE_VERSION_REQUIRED", "field": "base_version"})
-    try:
-        return append_version(spec_id, base_version, clean, payload.get("created_by", "原力"))
-    except KeyError as exc:
-        raise HTTPException(404, f"未知 VisualizationSpec: {spec_id}") from exc
-    except RuntimeError as exc:
-        latest = list_versions(spec_id)[0]["version"]
-        raise HTTPException(409, detail={"code": "STALE_BASE_VERSION", "expected": latest, "received": base_version}) from exc
-
-
 @app.get("/api/reports")
 def api_reports():
     persisted = stored_reports()
@@ -1842,31 +1772,6 @@ def api_report_snapshot(snapshot_report_id: str, version: int):
     if document.get("document_type") != "reader-snapshot-v1":
         raise HTTPException(404, "报告导出快照不存在")
     return document["report_payload"]
-
-
-@app.get("/api/reports/{report_id}/draft")
-def api_report_draft(report_id: str):
-    try:
-        return get_draft(report_id)
-    except KeyError as exc:
-        raise HTTPException(404, f"未知可编辑报告: {report_id}") from exc
-
-
-@app.patch("/api/reports/{report_id}/draft")
-def api_update_report_draft(report_id: str, payload: dict = Body(...)):
-    base_revision = payload.get("base_revision")
-    if not isinstance(base_revision, int):
-        raise HTTPException(422, detail={"code": "BASE_REVISION_REQUIRED", "field": "base_revision"})
-    try:
-        return replace_draft(report_id, base_revision, payload.get("document"))
-    except KeyError as exc:
-        raise HTTPException(404, f"未知可编辑报告: {report_id}") from exc
-    except PermissionError as exc:
-        raise HTTPException(409, detail={"code": "REPORT_READ_ONLY", "message": "内置报告需要复制后编辑"}) from exc
-    except RuntimeError as exc:
-        raise HTTPException(409, detail={"code": "STALE_DRAFT_REVISION", "expected": int(str(exc)), "received": base_revision}) from exc
-    except ValueError as exc:
-        raise HTTPException(422, detail={"code": "INVALID_REPORT_DOCUMENT", "errors": exc.args[0]}) from exc
 
 
 @app.post("/api/reports/{report_id}/versions", status_code=201)
