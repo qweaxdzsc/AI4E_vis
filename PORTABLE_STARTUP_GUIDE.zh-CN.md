@@ -39,7 +39,7 @@ cd AI4E_Vis
 ```text
 AI4E_Vis/
 ├── backend/
-├── react-vite/
+├── frontend/
 ├── docs/
 ├── run_project.py
 └── README.md
@@ -49,7 +49,7 @@ AI4E_Vis/
 
 ```bash
 pwd
-ls run_project.py backend/requirements.txt react-vite/package-lock.json
+ls run_project.py backend/requirements.txt frontend/package-lock.json
 ```
 
 ## 3. 检查基础软件
@@ -100,7 +100,7 @@ backend/.venv/bin/python -c "import fastapi, vtk, trame, pyarrow; print('Python 
 为避免新电脑已有的 `~/.npm` 缓存权限或残留文件影响安装，本项目首次安装固定使用一个独立缓存目录。以下命令同时适用于 macOS 和 Linux，请整段执行，不要改回单独运行 `npm ci`：
 
 ```bash
-cd react-vite
+cd frontend
 QODER_NPM_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/qoder-npm"
 mkdir -p "$QODER_NPM_CACHE"
 npm_config_cache="$QODER_NPM_CACHE" npm config get cache
@@ -118,7 +118,7 @@ cd ..
 只有需要下载“当前报告”的 HTML/PDF，或运行 Playwright 端到端测试时，才需要安装 Chromium：
 
 ```bash
-cd react-vite
+cd frontend
 QODER_NPM_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/qoder-npm"
 npm_config_cache="$QODER_NPM_CACHE" npx playwright install chromium
 cd ..
@@ -127,7 +127,7 @@ cd ..
 Linux 如果 Chromium 缺少系统库，改用：
 
 ```bash
-cd react-vite
+cd frontend
 QODER_NPM_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/qoder-npm"
 npm_config_cache="$QODER_NPM_CACHE" npx playwright install --with-deps chromium
 cd ..
@@ -270,10 +270,10 @@ tail -n 80 backend/state/runtime/frontend.log
 
 如果错误路径位于 `~/.npm/_cacache`，说明是当前电脑的 npm 默认缓存权限异常或内容损坏，并非项目依赖缺失。常见原因是以前运行过 `sudo npm ...`，使缓存中的部分文件归 root 所有。
 
-不要使用 `sudo npm ci`、`npm ci --force`，也不要直接删除整个 `~/.npm`。回到 `react-vite` 目录，使用本指南约定的独立缓存重试：
+不要使用 `sudo npm ci`、`npm ci --force`，也不要直接删除整个 `~/.npm`。回到 `frontend` 目录，使用本指南约定的独立缓存重试：
 
 ```bash
-cd react-vite
+cd frontend
 QODER_NPM_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/qoder-npm"
 mkdir -p "$QODER_NPM_CACHE"
 npm_config_cache="$QODER_NPM_CACHE" npm config get cache
@@ -285,7 +285,7 @@ cd ..
 如果仍失败，保留完整输出并检查最后 50 行：
 
 ```bash
-cd react-vite
+cd frontend
 QODER_NPM_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/qoder-npm"
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm_config_cache="$QODER_NPM_CACHE" npm ci 2>&1 | tail -50
 cd ..
@@ -302,10 +302,10 @@ npm cache verify
 
 ### 10.3 `npm ci` 报 package.json 与 package-lock.json 不同步
 
-如果出现 `npm error code EUSAGE`，并列出 `Missing: @esbuild/... from lock file`，说明使用的是修复前的便携包锁文件。新版便携包已经补齐 Vitest/Vite 所需的跨平台 esbuild 条目。旧目录无需重新复制数据，可在 `react-vite` 中执行一次普通安装来修复本机锁文件并完成安装：
+如果出现 `npm error code EUSAGE`，并列出 `Missing: @esbuild/... from lock file`，说明使用的是修复前的便携包锁文件。新版便携包已经补齐 Vitest/Vite 所需的跨平台 esbuild 条目。旧目录无需重新复制数据，可在 `frontend` 中执行一次普通安装来修复本机锁文件并完成安装：
 
 ```bash
-cd react-vite
+cd frontend
 QODER_NPM_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/qoder-npm"
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm_config_cache="$QODER_NPM_CACHE" npm install
 test -x node_modules/.bin/vite && echo "Vite 安装成功"
@@ -349,7 +349,7 @@ backend/.venv/bin/python run_project.py restart
 
 ```bash
 curl http://127.0.0.1:8091/api/quarto/health
-cd react-vite
+cd frontend
 QODER_NPM_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/qoder-npm"
 npm_config_cache="$QODER_NPM_CACHE" npx playwright install chromium
 cd ..
@@ -384,7 +384,7 @@ curl -i http://127.0.0.1:8091/api/health
 ```bash
 cd backend
 .venv/bin/python -m pytest tests -q
-cd ../react-vite
+cd ../frontend
 npm test -- --run
 npm run build
 cd ..
@@ -393,7 +393,7 @@ cd ..
 浏览器端到端测试会额外启动隔离端口：
 
 ```bash
-cd react-vite
+cd frontend
 npx playwright test
 cd ..
 ```

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-import quarto_service
+from modules.reportManage import quarto as quarto_service
 from modules.reportDesigner import replace_draft
 from modules.reportManage import create_export, create_report, freeze_report
 

@@ -35,8 +35,8 @@ def test_maintenance_defaults_to_a_non_destructive_plan():
 
 def test_frontend_lock_is_complete_for_clean_cross_platform_npm_install():
     root = Path(__file__).resolve().parents[2]
-    package = json.loads((root / "react-vite" / "package.json").read_text(encoding="utf-8"))
-    lock = json.loads((root / "react-vite" / "package-lock.json").read_text(encoding="utf-8"))
+    package = json.loads((root / "frontend" / "package.json").read_text(encoding="utf-8"))
+    lock = json.loads((root / "frontend" / "package-lock.json").read_text(encoding="utf-8"))
 
     locked_root = lock["packages"][""]
     assert locked_root["dependencies"] == package["dependencies"]

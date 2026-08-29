@@ -43,7 +43,7 @@ def check() -> dict:
         "source_and_business_data_bytes": size,
         "source_and_business_data_mib": round(size / 1048576, 2),
         "forbidden": forbidden,
-        "reinstall": ["Python dependencies from backend/requirements.txt", "npm dependencies from react-vite/package-lock.json", "Quarto 1.10.18 via backend/scripts/install_quarto.py"],
+        "reinstall": ["Python dependencies from backend/requirements.txt", "npm dependencies from frontend/package-lock.json", "Quarto 1.10.18 via backend/scripts/install_quarto.py"],
     }
 
 

@@ -41,8 +41,8 @@ from fastapi.responses import FileResponse
 
 from modules.visTaskManage.catalog import FUNCTIONS, KINDS, canonical_function, catalog_response, function_response
 from modules.visTaskManage.examples import CASES, example_payload
-from gs_report import REPORT_ID as GS_REPORT_ID, ROOT as GS_ROOT, build_report as build_gs_report, report_list_item as gs_report_list_item
-from miller_report import REPORT_ID as MILLER_REPORT_ID, build_report as build_miller_report, report_list_item as miller_report_list_item
+from modules.reportManage.gradShafranovReport import REPORT_ID as GS_REPORT_ID, ROOT as GS_ROOT, build_report as build_gs_report, report_list_item as gs_report_list_item
+from modules.reportManage.millerReport import REPORT_ID as MILLER_REPORT_ID, build_report as build_miller_report, report_list_item as miller_report_list_item
 from modules.reportDesigner import get_draft, replace_draft
 from modules.reportManage import (
     create_export, create_report, duplicate_report, freeze_reader_snapshot,
@@ -58,9 +58,9 @@ from modules.visIO import (
     list_visualizations as stored_visualizations,
 )
 from modules.visTaskManage import append_version, create_spec, get_version, list_specs, list_versions
-from report_data import REPORT_DOCUMENTS, REPORTS
+from modules.reportManage.builtinReports import REPORT_DOCUMENTS, REPORTS
 from modules.visTaskManage.parameterRegistry import enrich_function, enrich_recommendations, normalize_and_validate
-from quarto_service import EXPORT_ROOT, quarto_health, start_export
+from modules.reportManage.quarto import EXPORT_ROOT, quarto_health, start_export
 from infrastructure.config import runtime_paths
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1533,7 +1533,7 @@ def api_renderer_health():
         "renderers": {
             "echarts-svg": {"state": "live", "mode": "client"},
             "perspective": {"state": "live", "mode": "client"},
-            "o3dv": {"state": "live" if os.path.exists(os.path.join(HERE, "..", "react-vite", "public", "3dviewer", "o3dv.min.js")) else "offline", "mode": "self-hosted"},
+            "o3dv": {"state": "live" if os.path.exists(os.path.join(HERE, "..", "frontend", "public", "3dviewer", "o3dv.min.js")) else "offline", "mode": "self-hosted"},
             "trame-vtkjs": {"state": "live" if trame_live else "offline", "mode": "service", "fallback": "data-derived-inline"},
         },
     }

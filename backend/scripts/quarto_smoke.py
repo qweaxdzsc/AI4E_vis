@@ -77,7 +77,7 @@ def main() -> None:
         # logs long enough to publish them as job artifacts. Production does
         # not set this flag and compacts the reproducible project immediately.
         os.environ["QODER_KEEP_EXPORT_PROJECT"] = "1"
-        import quarto_service
+        from modules.reportManage import quarto as quarto_service
         from api_app import _example_for_stored, recommend_artifact
         from modules.reportDesigner import replace_draft
         from modules.reportManage import create_export, create_report, freeze_report, get_export
@@ -143,7 +143,7 @@ def main() -> None:
         )
         frontend_process = subprocess.Popen(
             ["npm", "run", "dev", "--", "--host", "127.0.0.1", "--port", str(frontend_port)],
-            cwd=backend.parent / "react-vite", env=service_env, stdout=frontend_log,
+            cwd=backend.parent / "frontend", env=service_env, stdout=frontend_log,
             stderr=subprocess.STDOUT, text=True,
         )
         try:

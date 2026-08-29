@@ -22,11 +22,13 @@ from modules.visIO import get_visualization
 from modules.visConvertor import convert_to_glb
 from modules.reportManage import get_export, get_report_version
 from modules.reportManage.repository import update_export
+from infrastructure.config import runtime_paths
 
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-EXPORT_ROOT = HERE / "state" / "report_exports"
+MODULE_ROOT = Path(__file__).resolve().parent
+BACKEND_ROOT = MODULE_ROOT.parents[1]
+ROOT = BACKEND_ROOT.parent
+EXPORT_ROOT = runtime_paths().exports / "reports"
 QUARTO_VERSION = "1.10.18"
 FRONTEND_BASE = os.environ.get("QODER_FRONTEND_BASE", "http://127.0.0.1:5275")
 _EXECUTOR = ThreadPoolExecutor(max_workers=1, thread_name_prefix="quarto-export")
@@ -35,18 +37,22 @@ _RUNNING_LOCK = threading.Lock()
 
 
 def find_quarto() -> str | None:
+    """按显式配置、系统路径和项目工具目录依次查找锁定版本的 Quarto。"""
+
     explicit = os.environ.get("QUARTO_BIN")
     if explicit and Path(explicit).is_file():
         return explicit
     system = shutil.which("quarto")
     if system:
         return system
-    tool_root = HERE / ".tools" / "quarto" / QUARTO_VERSION
+    tool_root = BACKEND_ROOT / ".tools" / "quarto" / QUARTO_VERSION
     candidates = [tool_root / "bin" / "quarto", *tool_root.glob("**/bin/quarto")]
     return str(next((path for path in candidates if path.is_file()), "")) or None
 
 
 def quarto_health() -> dict[str, Any]:
+    """检查 Quarto 可执行文件、版本和 Typst 导出能力并返回结构化状态。"""
+
     binary = find_quarto()
     if not binary:
         return {
@@ -85,12 +91,10 @@ def _remove_path(path: Path) -> None:
 
 
 def compact_export_directory(export_id: str, *, output_path: str | None = None, failed: bool = False) -> dict[str, Any]:
-    """Remove reproducible Quarto intermediates while preserving downloadable output.
+    """删除可重建的 Quarto 中间目录，同时保留下载产物和诊断日志。
 
-    Portable HTML keeps its ZIP outside ``project``. PDF keeps only the PDF in
-    ``project/output``. Connected HTML keeps all of ``project/output`` because
-    its relative assets are part of the runnable result. Logs live beside the
-    project and are always retained.
+    便携 HTML 的 ZIP 位于 ``project`` 外；PDF 只保留最终文件；连接式 HTML 保留
+    ``project/output`` 中维持相对资源关系所需的内容。日志始终保留在项目目录旁。
     """
     root = (EXPORT_ROOT / export_id).resolve()
     export_root = EXPORT_ROOT.resolve()
@@ -207,7 +211,7 @@ def _capture_visualization_static(
     """
 
     node = shutil.which("node")
-    script = ROOT / "react-vite" / "scripts" / "capture-visualization.mjs"
+    script = ROOT / "frontend" / "scripts" / "capture-visualization.mjs"
     if not node or not script.is_file():
         return None, "STATIC_CAPTURE_RUNTIME_MISSING"
     target_dir = project_dir / "assets" / "static"
@@ -219,7 +223,7 @@ def _capture_visualization_static(
     url = f"{FRONTEND_BASE.rstrip('/')}/#/visualizations/{visualization['visualization_id']}?embed=1"
     result = subprocess.run(
         [node, str(script), url, str(target), str(width), str(height)],
-        cwd=ROOT / "react-vite", capture_output=True, text=True, timeout=120, check=False,
+        cwd=ROOT / "frontend", capture_output=True, text=True, timeout=120, check=False,
     )
     if result.returncode != 0 or not target.is_file() or target.stat().st_size < 1024:
         message = _capture_error_summary(result.stderr, result.stdout)
@@ -246,7 +250,7 @@ def _capture_reader_report(export: dict[str, Any], document: dict[str, Any]) -> 
     """Capture the exact React report reader that corresponds to a frozen API payload."""
 
     node = shutil.which("node")
-    script = ROOT / "react-vite" / "scripts" / "capture-report.mjs"
+    script = ROOT / "frontend" / "scripts" / "capture-report.mjs"
     if not node or not script.is_file():
         raise RuntimeError("REPORT_CAPTURE_RUNTIME_MISSING")
     source_report_id = str(document.get("source_report_id") or "report")
@@ -261,7 +265,7 @@ def _capture_reader_report(export: dict[str, Any], document: dict[str, Any]) -> 
     )
     result = subprocess.run(
         [node, str(script), route, str(target), export["format"]],
-        cwd=ROOT / "react-vite", capture_output=True, text=True, timeout=240, check=False,
+        cwd=ROOT / "frontend", capture_output=True, text=True, timeout=240, check=False,
     )
     if result.returncode != 0 or not target.is_file() or target.stat().st_size < 1024:
         raise RuntimeError(f"REPORT_CAPTURE_FAILED: {_capture_error_summary(result.stderr, result.stdout)}")
@@ -328,7 +332,7 @@ def _visualization_html(visualization: dict[str, Any], project_dir: Path, *, por
             convert_to_glb(str(source_path), str(model_target))
         viewer_target = project_dir / "assets" / "o3dv"
         if not viewer_target.exists():
-            shutil.copytree(ROOT / "react-vite" / "public" / "3dviewer", viewer_target)
+            shutil.copytree(ROOT / "frontend" / "public" / "3dviewer", viewer_target)
         frame = f'assets/o3dv/embed.html#model={html.escape("../models/" + model_target.name)}'
         return (
             f'<figure class="qoder-o3dv"><iframe src="{frame}" title="{title}"></iframe><figcaption>{source}</figcaption></figure>',
@@ -466,7 +470,7 @@ video,img{max-width:100%;height:auto}@media(max-width:720px){.columns{display:bl
 
 def _copy_runtime_assets(project_dir: Path) -> None:
     """Copy pinned local renderer runtimes; no CDN is used by portable HTML."""
-    modules = ROOT / "react-vite" / "node_modules"
+    modules = ROOT / "frontend" / "node_modules"
     assets = project_dir / "assets"
     copies = {
         modules / "echarts" / "dist" / "echarts.min.js": assets / "echarts.min.js",
@@ -574,6 +578,8 @@ def _write_project(export: dict[str, Any]) -> tuple[Path, dict[str, Any]]:
 
 
 def run_export(export_id: str) -> None:
+    """执行一个持久化导出任务，并逐阶段写回成功产物或可重试错误。"""
+
     with _RUNNING_LOCK:
         if export_id in _RUNNING:
             return
@@ -656,4 +662,6 @@ def run_export(export_id: str) -> None:
 
 
 def start_export(export_id: str) -> None:
+    """把导出任务提交到单工作线程，防止多个 Quarto 进程争抢资源。"""
+
     _EXECUTOR.submit(run_export, export_id)

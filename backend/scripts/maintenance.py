@@ -19,12 +19,12 @@ CACHE_TARGETS = (
     BACKEND / ".pytest_cache",
     BACKEND / "__pycache__",
     BACKEND / "cache",
-    ROOT / "react-vite" / "dist",
-    ROOT / "react-vite" / "test-results",
-    ROOT / "react-vite" / "playwright-report",
+    ROOT / "frontend" / "dist",
+    ROOT / "frontend" / "test-results",
+    ROOT / "frontend" / "playwright-report",
     # Dependency download/install trees stay in place; only their generated
     # bytecode and Vite pre-bundle caches are safe to rebuild on demand.
-    ROOT / "react-vite" / "node_modules" / ".vite",
+    ROOT / "frontend" / "node_modules" / ".vite",
 )
 VENV_ROOT = BACKEND / ".venv"
 

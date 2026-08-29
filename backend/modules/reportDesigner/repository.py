@@ -35,6 +35,35 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _initialize_draft_storage() -> None:
+    """确保报告草稿表存在，同时不创建版本和导出等报告管理表。
+
+    两个报告限界上下文暂时共用原有 ``reports`` 表以保持数据库兼容；本模块只声明并
+    使用草稿所需列。``CREATE TABLE IF NOT EXISTS`` 使只读内置报告在空测试库中能够
+    正确返回“不存在”，而不是泄漏 SQLite 的缺表异常。
+    """
+
+    with _connect() as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS reports (
+              report_id TEXT PRIMARY KEY,
+              title TEXT NOT NULL,
+              author TEXT NOT NULL,
+              status TEXT NOT NULL,
+              origin TEXT NOT NULL,
+              editable INTEGER NOT NULL,
+              brief_json TEXT NOT NULL,
+              draft_json TEXT NOT NULL,
+              draft_revision INTEGER NOT NULL,
+              current_version INTEGER,
+              created_at TEXT NOT NULL,
+              updated_at TEXT NOT NULL
+            )
+            """
+        )
+
+
 def _report_row(row: sqlite3.Row) -> dict[str, Any]:
     """把报告表记录转换为前端草稿接口所需的业务对象。"""
 
@@ -52,6 +81,7 @@ def _report_row(row: sqlite3.Row) -> dict[str, Any]:
 def get_draft(report_id: str) -> dict[str, Any]:
     """读取报告当前草稿与修订号；报告不存在时抛出 ``KeyError``。"""
 
+    _initialize_draft_storage()
     with _connect() as conn:
         row = conn.execute("SELECT * FROM reports WHERE report_id=?", (report_id,)).fetchone()
     if row is None:
@@ -69,6 +99,7 @@ def replace_draft(report_id: str, base_revision: int, document: dict[str, Any]) 
     errors = validate_document(document)
     if errors:
         raise ValueError(errors)
+    _initialize_draft_storage()
     now = _now()
     with _connect() as conn:
         row = conn.execute(

@@ -69,7 +69,7 @@ python3 backend/scripts/create_portable_bundle.py --output /tmp/AI4E_Vis-portabl
 ```bash
 python3.13 -m venv backend/.venv
 backend/.venv/bin/python -m pip install -r backend/requirements.txt
-cd react-vite && npm ci && cd ..
+cd frontend && npm ci && cd ..
 backend/.venv/bin/python backend/scripts/install_quarto.py
 backend/.venv/bin/python run_project.py start
 ```

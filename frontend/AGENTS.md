@@ -9,7 +9,7 @@ This project was handed off from QoderWork Canvas to Qoder.
 
 - Source: QoderWork Canvas
 - Generated at: 2026-08-22T09:17:37.926Z
-- Project root: react-vite
+- Project root: frontend
 - Canvas frame id: react-preview
 - Canvas frame title: React Preview
 - Canvas frame kind: localhost
@@ -22,26 +22,26 @@ This project was handed off from QoderWork Canvas to Qoder.
 
 ### Source Files
 
-- react-vite/react-vite/dist/assets/index-DO1etFml.js (other)
-- react-vite/react-vite/dist/assets/index-DzrcCbzU.css (style)
-- react-vite/react-vite/package-lock.json (other)
-- react-vite/react-vite/package.json (config)
-- react-vite/react-vite/src/App.jsx#App (route)
-- react-vite/react-vite/src/components/ChartPrimitives.jsx (component)
-- react-vite/react-vite/src/components/EmbedFrame.jsx (component)
-- react-vite/react-vite/src/components/ExportManifest.jsx (component)
-- react-vite/react-vite/src/config/backend.js (other)
-- react-vite/react-vite/src/data/mockData.js (other)
-- react-vite/react-vite/src/main.jsx (entry)
-- react-vite/react-vite/src/pages/ArtifactDetail.jsx (other)
-- react-vite/react-vite/src/pages/DataAssets.jsx (other)
-- react-vite/react-vite/src/pages/Recommendations.jsx (other)
-- react-vite/react-vite/src/pages/ReportViewer.jsx (other)
-- react-vite/react-vite/src/pages/Reports.jsx (other)
-- react-vite/react-vite/src/pages/SpecEditor.jsx (other)
-- react-vite/react-vite/src/qoder-design-runtime.jsx (other)
-- react-vite/react-vite/src/styles.css (style)
-- react-vite/react-vite/vite.config.js (config)
+- frontend/frontend/dist/assets/index-DO1etFml.js (other)
+- frontend/frontend/dist/assets/index-DzrcCbzU.css (style)
+- frontend/frontend/package-lock.json (other)
+- frontend/frontend/package.json (config)
+- frontend/frontend/src/App.jsx#App (route)
+- frontend/frontend/src/components/ChartPrimitives.jsx (component)
+- frontend/frontend/src/components/EmbedFrame.jsx (component)
+- frontend/frontend/src/components/ExportManifest.jsx (component)
+- frontend/frontend/src/config/backend.js (other)
+- frontend/frontend/src/data/mockData.js (other)
+- frontend/frontend/src/main.jsx (entry)
+- frontend/frontend/src/pages/ArtifactDetail.jsx (other)
+- frontend/frontend/src/pages/DataAssets.jsx (other)
+- frontend/frontend/src/pages/Recommendations.jsx (other)
+- frontend/frontend/src/pages/ReportViewer.jsx (other)
+- frontend/frontend/src/pages/Reports.jsx (other)
+- frontend/frontend/src/pages/SpecEditor.jsx (other)
+- frontend/frontend/src/qoder-design-runtime.jsx (other)
+- frontend/frontend/src/styles.css (style)
+- frontend/frontend/vite.config.js (config)
 
 ### Editing Rules
 

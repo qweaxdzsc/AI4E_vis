@@ -19,7 +19,7 @@ from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parents[1]
 PROJECT = BACKEND.parent
-FRONTEND = PROJECT / "react-vite"
+FRONTEND = PROJECT / "frontend"
 EXPORT_ROOT = BACKEND / "state" / "report_exports"
 DB_PATH = BACKEND / "state" / "ai4e_vis.sqlite3"
 QUARTO_ROOT = BACKEND / ".tools" / "quarto" / "1.10.18"

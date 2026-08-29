@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE / "fixtures" / "gs"
+BACKEND_ROOT = Path(__file__).resolve().parents[2]
+ROOT = BACKEND_ROOT / "fixtures" / "gs"
 MANIFEST_PATH = ROOT / "manifest.json"
 REPORT_ID = "rep-gs-pino-2026-0823"
 
@@ -42,6 +42,8 @@ def _training_series(model: str, maximum: int = 120) -> dict:
 
 
 def report_list_item() -> dict:
+    """返回 Grad–Shafranov 内置审计报告的列表摘要。"""
+
     return {
         "id": REPORT_ID,
         "title": "PINO Grad–Shafranov 多几何泛化审计报告",
@@ -54,6 +56,8 @@ def report_list_item() -> dict:
 
 
 def build_report(base_url: str) -> dict:
+    """从固化 fixture 重算模型和几何指标并构建可阅读审计报告。"""
+
     manifest = _manifest()
     model_rows = []
     for model, metrics in manifest["models"].items():

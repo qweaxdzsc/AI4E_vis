@@ -94,7 +94,7 @@ window.addEventListener("click", (event) => {
 }, true)
 
 createRoot(document.getElementById("root")).render(
-  <React.StrictMode data-qoder-id="qel-react-strictmode-768d8241" data-qoder-source="{&quot;qoderId&quot;:&quot;qel-react-strictmode-768d8241&quot;,&quot;filePath&quot;:&quot;react-vite/src/qoder-design-runtime.jsx&quot;,&quot;componentName&quot;:&quot;Unknown&quot;,&quot;elementRole&quot;:&quot;react-strictmode&quot;,&quot;loc&quot;:{&quot;line&quot;:97,&quot;column&quot;:3}}">
-    <App  data-qoder-id="qel-app-3dbd7413" data-qoder-source="{&quot;qoderId&quot;:&quot;qel-app-3dbd7413&quot;,&quot;filePath&quot;:&quot;react-vite/src/qoder-design-runtime.jsx&quot;,&quot;componentName&quot;:&quot;Unknown&quot;,&quot;elementRole&quot;:&quot;app&quot;,&quot;loc&quot;:{&quot;line&quot;:98,&quot;column&quot;:5}}"/>
+  <React.StrictMode data-qoder-id="qel-react-strictmode-768d8241" data-qoder-source="{&quot;qoderId&quot;:&quot;qel-react-strictmode-768d8241&quot;,&quot;filePath&quot;:&quot;frontend/src/qoder-design-runtime.jsx&quot;,&quot;componentName&quot;:&quot;Unknown&quot;,&quot;elementRole&quot;:&quot;react-strictmode&quot;,&quot;loc&quot;:{&quot;line&quot;:97,&quot;column&quot;:3}}">
+    <App  data-qoder-id="qel-app-3dbd7413" data-qoder-source="{&quot;qoderId&quot;:&quot;qel-app-3dbd7413&quot;,&quot;filePath&quot;:&quot;frontend/src/qoder-design-runtime.jsx&quot;,&quot;componentName&quot;:&quot;Unknown&quot;,&quot;elementRole&quot;:&quot;app&quot;,&quot;loc&quot;:{&quot;line&quot;:98,&quot;column&quot;:5}}"/>
   </React.StrictMode>,
 )

@@ -116,7 +116,7 @@ def _preflight() -> None:
     if not node_modules.is_dir():
         missing.append(
             "前端依赖不存在：请按 PORTABLE_STARTUP_GUIDE.zh-CN.md 第 5.1 节"
-            "在 react-vite 中完成 npm ci"
+            "在 frontend 中完成 npm ci"
         )
     elif not vite_bin.is_file():
         missing.append(

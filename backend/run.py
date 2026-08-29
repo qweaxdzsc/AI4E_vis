@@ -38,7 +38,7 @@ def main():
 
     sys.path.insert(0, HERE)
     from generate_data import DATA_DIR, generate_all
-    from quarto_service import quarto_health
+    from modules.reportManage.quarto import quarto_health
 
     need = [
         "cfd_wing_pressure_surface.csv",   # A-1024 PLT · table

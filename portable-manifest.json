@@ -618,262 +618,262 @@
       "sha256": "d5b3e49da53dc3c9fc390e9b6e9e6c69bfef77a84d568bbdd611725bae4a2ed0"
     },
     {
-      "path": "react-vite/canvas-design.html",
+      "path": "frontend/canvas-design.html",
       "bytes": 2264,
       "sha256": "e28780c26787d4ee06de4e088f91165f2ed9ac611255ada15074015f1e02163b"
     },
     {
-      "path": "react-vite/index.html",
+      "path": "frontend/index.html",
       "bytes": 2179,
       "sha256": "54ca70f1ad9901753b04db84c3266c072affb551ad2a35cb7cf44dda0ee72294"
     },
     {
-      "path": "react-vite/playwright.config.js",
+      "path": "frontend/playwright.config.js",
       "bytes": 1797,
       "sha256": "8270ce11036ac341b99652e5fcd1662ff027be39e72414253ec50d8a05b9226f"
     },
     {
-      "path": "react-vite/vite.config.js",
+      "path": "frontend/vite.config.js",
       "bytes": 587,
       "sha256": "7627ac2d793178c38d8adabb022080c3c5295d2fd53ce166fd0a48fd9c63b3f7"
     },
     {
-      "path": "react-vite/package-lock.json",
+      "path": "frontend/package-lock.json",
       "bytes": 294398,
       "sha256": "4b576d3c836be7ad5de2cc9c39878693e5aa1aa3a928f57b6a9a92ec6325072d"
     },
     {
-      "path": "react-vite/package.json",
+      "path": "frontend/package.json",
       "bytes": 1200,
       "sha256": "df2e896a96693c1c58f900f4f6c2c873eca8bcd02c4f0c75a588247cb7fbdd6a"
     },
     {
-      "path": "react-vite/AGENTS.md",
+      "path": "frontend/AGENTS.md",
       "bytes": 2310,
       "sha256": "f064e5ab9b4df2b582f57c33cd5eccf9df8c9f88972d3563d35c1785e8ee1d48"
     },
     {
-      "path": "react-vite/canvas-selection-bridge.js",
+      "path": "frontend/canvas-selection-bridge.js",
       "bytes": 52829,
       "sha256": "516d83042d086aa99bf6961deccc38bf47b7035b85ab168381658be65b0de9f8"
     },
     {
-      "path": "react-vite/public/canvas-selection-bridge.js",
+      "path": "frontend/public/canvas-selection-bridge.js",
       "bytes": 52829,
       "sha256": "516d83042d086aa99bf6961deccc38bf47b7035b85ab168381658be65b0de9f8"
     },
     {
-      "path": "react-vite/public/3dviewer/o3dv.license.md",
+      "path": "frontend/public/3dviewer/o3dv.license.md",
       "bytes": 1091,
       "sha256": "1927cc1a53b4ee5a4fb8213b21c4ed5b2a412f5aa314fb8777edccc1f3e5749e"
     },
     {
-      "path": "react-vite/public/3dviewer/o3dv.min.js",
+      "path": "frontend/public/3dviewer/o3dv.min.js",
       "bytes": 1058042,
       "sha256": "3b3bf3ad87a6bb697c001db40c0640674849b20e27c7e58abf29a64691c00b08"
     },
     {
-      "path": "react-vite/public/3dviewer/embed.html",
+      "path": "frontend/public/3dviewer/embed.html",
       "bytes": 11286,
       "sha256": "a5b8142963caab66858787c786023aa31cc7259efd12c87c0e97c963eacfec40"
     },
     {
-      "path": "react-vite/scripts/capture-visualization.mjs",
+      "path": "frontend/scripts/capture-visualization.mjs",
       "bytes": 2071,
       "sha256": "b4b95310ba143b3c0e49644f9ff5fc912ed9076e67b8be71503b61300ce97a4b"
     },
     {
-      "path": "react-vite/scripts/capture-report.mjs",
+      "path": "frontend/scripts/capture-report.mjs",
       "bytes": 6187,
       "sha256": "ce1658a2b98cbacd68dd8526dc69bef467532e9d39f3bac53b82b03485839403"
     },
     {
-      "path": "react-vite/e2e/upload-recommend-draw.spec.js",
+      "path": "frontend/e2e/upload-recommend-draw.spec.js",
       "bytes": 15515,
       "sha256": "6c34160c235285d97427452fdf84a1700b1b180656c06b038605271c1a19d8fa"
     },
     {
-      "path": "react-vite/src/qoder-design-runtime.jsx",
+      "path": "frontend/src/qoder-design-runtime.jsx",
       "bytes": 3558,
       "sha256": "8ca392f358f86e1ec5f2ad7b02929ba70ee71d0413b4f202cac1a12cbcf3f447"
     },
     {
-      "path": "react-vite/src/styles.css",
+      "path": "frontend/src/styles.css",
       "bytes": 60036,
       "sha256": "c958f999f58bcbbc48a587eeae66f2b05227822447af813a1681372ed1a61664"
     },
     {
-      "path": "react-vite/src/main.jsx",
+      "path": "frontend/src/main.jsx",
       "bytes": 886,
       "sha256": "41f21cff07e63f63fbdd02ceb57bf6892bb5786db41b6e773b29e7a279f73b61"
     },
     {
-      "path": "react-vite/src/App.jsx",
+      "path": "frontend/src/App.jsx",
       "bytes": 9100,
       "sha256": "81f05a5479024183e6cd152fbf9568b68a8e3d9d7862f086e7be10ecf470c385"
     },
     {
-      "path": "react-vite/src/App 2.jsx",
+      "path": "frontend/src/App 2.jsx",
       "bytes": 37148,
       "sha256": "4e435cbc33aea8713c017b93657a97c7050c075f4073d7951824ecefb06055e2"
     },
     {
-      "path": "react-vite/src/test/contracts.test.jsx",
+      "path": "frontend/src/test/contracts.test.jsx",
       "bytes": 7593,
       "sha256": "d8d5203f143c0af215cd49077dae9b925b468e94ebad96398904a3b873362436"
     },
     {
-      "path": "react-vite/src/test/setup.js",
+      "path": "frontend/src/test/setup.js",
       "bytes": 573,
       "sha256": "23dacd2fc2af16f7a6df16a29aba5c1141dcdf18b5b46cf6504a7d0d487252fb"
     },
     {
-      "path": "react-vite/src/config/backend.js",
+      "path": "frontend/src/config/backend.js",
       "bytes": 11304,
       "sha256": "2bccdbd34f60e8285e576c68774e458d2fb5884bf5b8ddaf91bfc7e5b87c441d"
     },
     {
-      "path": "react-vite/src/config/terminology.js",
+      "path": "frontend/src/config/terminology.js",
       "bytes": 553,
       "sha256": "30c7274a8e505fddde47bcf40518fcbab2250fb7780fa66cb3aff02ba4cceca3"
     },
     {
-      "path": "react-vite/src/components/EmbedFrame.jsx",
+      "path": "frontend/src/components/EmbedFrame.jsx",
       "bytes": 13125,
       "sha256": "7a257ac866f483f27bc1fb5bc78fdd3728187bb93d1960b68be0978c99eb0f5c"
     },
     {
-      "path": "react-vite/src/components/ChartPrimitives.jsx",
+      "path": "frontend/src/components/ChartPrimitives.jsx",
       "bytes": 37986,
       "sha256": "622eae4c86b6cfd0bb25f7cf310c9a390ac0741aff2c62ffcade8bd4ce7e10b2"
     },
     {
-      "path": "react-vite/src/components/GEOViewer.jsx",
+      "path": "frontend/src/components/GEOViewer.jsx",
       "bytes": 13822,
       "sha256": "d9c096bed28f91f007da03ae5aa85581f84766c2cfbc550350a6651b4f40d995"
     },
     {
-      "path": "react-vite/src/components/ExportManifest.jsx",
+      "path": "frontend/src/components/ExportManifest.jsx",
       "bytes": 35707,
       "sha256": "84107d8aa7b2fdaac573a3576ea26fe65e1e2187c5d331498f53b1ede47a9ad5"
     },
     {
-      "path": "react-vite/src/components/renderers/ReactFlowRenderer.jsx",
+      "path": "frontend/src/components/renderers/ReactFlowRenderer.jsx",
       "bytes": 1223,
       "sha256": "ec7ee67a6d037c9220fd51cbc71774abb477c3697f9284059a419a2792fb3de6"
     },
     {
-      "path": "react-vite/src/components/renderers/EChartsRenderer.jsx",
+      "path": "frontend/src/components/renderers/EChartsRenderer.jsx",
       "bytes": 9770,
       "sha256": "aab07b85f163c8001f98af9b9bf6697c11abe37f9b7d7a713f476807b1e28603"
     },
     {
-      "path": "react-vite/src/components/renderers/VegaRenderer.jsx",
+      "path": "frontend/src/components/renderers/VegaRenderer.jsx",
       "bytes": 1769,
       "sha256": "8efabd60396cf250fed0dc662c2a08092ef67287963d056aae8fce26ac6fad34"
     },
     {
-      "path": "react-vite/src/components/renderers/PlotlyRenderer.jsx",
+      "path": "frontend/src/components/renderers/PlotlyRenderer.jsx",
       "bytes": 3337,
       "sha256": "e70eb0e70c3739f82db412d097b3411fec5c63ee10807f3c9f45597b04a0ab04"
     },
     {
-      "path": "react-vite/src/components/v2/ConnectionStatus.jsx",
+      "path": "frontend/src/components/v2/ConnectionStatus.jsx",
       "bytes": 944,
       "sha256": "5fcbbddc3b9822b3601ecfdb4c50f622b272c09368724d8fc610b95881ec02e8"
     },
     {
-      "path": "react-vite/src/components/v2/ExamplePreview.jsx",
+      "path": "frontend/src/components/v2/ExamplePreview.jsx",
       "bytes": 12358,
       "sha256": "154410d6ccc57b5cb00573e35d25ca031a5b124158168f382c338885597f3a68"
     },
     {
-      "path": "react-vite/src/components/v2/PageTitle.jsx",
+      "path": "frontend/src/components/v2/PageTitle.jsx",
       "bytes": 396,
       "sha256": "50d7bc2fc87c9937940d5efe9a7254fed1a04042c958c75c9cd4059a0b454a42"
     },
     {
-      "path": "react-vite/src/hooks/useRemoteSnapshot.js",
+      "path": "frontend/src/hooks/useRemoteSnapshot.js",
       "bytes": 1691,
       "sha256": "e7f6f0cb2287784fc1307f2678c0e58c8e1dda4b3e0c084095ef927fbce41e0f"
     },
     {
-      "path": "react-vite/src/lib/reportDocument.js",
+      "path": "frontend/src/lib/reportDocument.js",
       "bytes": 7204,
       "sha256": "3fafc3275edce1be1e098bb0bd2efafa7894ef32460dfb7a4640f82a8c0a0a90"
     },
     {
-      "path": "react-vite/src/data/fallbackV2.js",
+      "path": "frontend/src/data/fallbackV2.js",
       "bytes": 12919,
       "sha256": "4662da4081472b945a343867af5b3721aae96e31b8f2a211a1ea7d69f52f863e"
     },
     {
-      "path": "react-vite/src/data/mockData.js",
+      "path": "frontend/src/data/mockData.js",
       "bytes": 59105,
       "sha256": "8a15589d15c4078f1e56c93819883927ad0076d61833512e33c546e9d965de4a"
     },
     {
-      "path": "react-vite/src/pages/Recommendations.jsx",
+      "path": "frontend/src/pages/Recommendations.jsx",
       "bytes": 64308,
       "sha256": "122c596e6be08ad822aeddcc89c8ba79ddb073240b721f7ccc0430d58a60372f"
     },
     {
-      "path": "react-vite/src/pages/SpecEditor.jsx",
+      "path": "frontend/src/pages/SpecEditor.jsx",
       "bytes": 61105,
       "sha256": "0c748556980e802bffdb74d70b3fb98e8725545eacc7f98527692ca73107a001"
     },
     {
-      "path": "react-vite/src/pages/DataAssets.jsx",
+      "path": "frontend/src/pages/DataAssets.jsx",
       "bytes": 10919,
       "sha256": "556c0b0d3e99118ff0a7e9b66a8dd0f0b11a81a14ac8be37d87077e7ceba9328"
     },
     {
-      "path": "react-vite/src/pages/ArtifactDetail.jsx",
+      "path": "frontend/src/pages/ArtifactDetail.jsx",
       "bytes": 12723,
       "sha256": "86edd739c1c3334f89db49f1564e070e00acaafec4607a79d91747ce5aa61703"
     },
     {
-      "path": "react-vite/src/pages/Reports.jsx",
+      "path": "frontend/src/pages/Reports.jsx",
       "bytes": 34082,
       "sha256": "321f504b248fbd20f3525f374e09bbacb7070489f5a7789c3f2c0bea6520a640"
     },
     {
-      "path": "react-vite/src/pages/ReportViewer.jsx",
+      "path": "frontend/src/pages/ReportViewer.jsx",
       "bytes": 40115,
       "sha256": "842a888d56e8e82696f4a025401739cda6d9304095cc463d7c03198c45122fb4"
     },
     {
-      "path": "react-vite/src/pages/v2/ReportPage.jsx",
+      "path": "frontend/src/pages/v2/ReportPage.jsx",
       "bytes": 19544,
       "sha256": "295f122b7cdd339423377b5be45e6e01ae1fb6a7ae746de3e9649a35741c8832"
     },
     {
-      "path": "react-vite/src/pages/v2/ReportComposerPage.jsx",
+      "path": "frontend/src/pages/v2/ReportComposerPage.jsx",
       "bytes": 22427,
       "sha256": "ba38565caebaa2e60834e12a1e7d934801834fc442c3f0583799c9aad1e1c4a9"
     },
     {
-      "path": "react-vite/src/pages/v2/VisualizationConfiguratorPage.jsx",
+      "path": "frontend/src/pages/v2/VisualizationConfiguratorPage.jsx",
       "bytes": 15756,
       "sha256": "4325c46775428ce110cbc28986877f4883c83a5b03b10e9c34bebc9470ff1c1a"
     },
     {
-      "path": "react-vite/src/pages/v2/SpecsPage.jsx",
+      "path": "frontend/src/pages/v2/SpecsPage.jsx",
       "bytes": 10343,
       "sha256": "602d9db2d3bc175aa2e5353bc702dca4dc526c7e63155f358b64c8a3bdfc6165"
     },
     {
-      "path": "react-vite/src/pages/v2/RecommendationsPage.jsx",
+      "path": "frontend/src/pages/v2/RecommendationsPage.jsx",
       "bytes": 7145,
       "sha256": "22e49fe3331400ae73c82b528a83b74509f36dcc428b0a2fc48a14d4e9b4094c"
     },
     {
-      "path": "react-vite/src/pages/v2/ExamplePage.jsx",
+      "path": "frontend/src/pages/v2/ExamplePage.jsx",
       "bytes": 711,
       "sha256": "a320fd31d5f00e43f235e35043e8744dc3240120ae8d742c9476c3d076bb072d"
     },
     {
-      "path": "react-vite/src/pages/v2/ReportsPage.jsx",
+      "path": "frontend/src/pages/v2/ReportsPage.jsx",
       "bytes": 7349,
       "sha256": "5a0d697a107da99ec8c1e888a5c0980361c93943b1ba47cc3331f741a08cb589"
     },

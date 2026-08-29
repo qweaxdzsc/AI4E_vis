@@ -15,12 +15,14 @@ import numpy as np
 
 
 REPORT_ID = "rep-miller-tokamak-timeseries"
-ROOT = Path(__file__).resolve().parent / "data"
+ROOT = Path(__file__).resolve().parents[2] / "data"
 NPZ_PATH = ROOT / "miller_tokamak_timeseries_240frames.npz"
 SCRIPT_PATH = ROOT / "sources" / "export_miller_tokamak_timeseries.py"
 
 
 def report_list_item() -> dict:
+    """返回 Miller 时序场内置报告在报告中心使用的列表摘要。"""
+
     return {
         "id": REPORT_ID,
         "title": "Miller 托卡马克静电势时序场分析报告",
@@ -50,6 +52,8 @@ def _sample_matrix(values: np.ndarray, max_rows: int = 54, max_cols: int = 64) -
 
 @lru_cache(maxsize=4)
 def build_report(api_base: str) -> dict:
+    """从 240 帧 NPZ 原始数组重新计算并构建可追溯的 Miller 报告。"""
+
     with np.load(NPZ_PATH, allow_pickle=False) as arrays:
         frame = np.asarray(arrays["frame"], dtype=int)
         time = np.asarray(arrays["time_R_over_vti"], dtype=float)
