@@ -15,3 +15,10 @@
 `npm run check:architecture` 与 `npm run build` 已通过。当前 `npm test` 在用例启动前因
 Node、jsdom 与 undici 组合不兼容而终止：`webidl.util.markAsUncloneable is not a function`。
 这属于测试运行时基线问题，不能以“测试通过”表述，修复运行时后必须重新执行用例。
+
+## 重构完成后的复验
+
+2026-08-29 按 CI 的真实工作目录执行最终回归：后端在 `backend/` 下运行完整测试，结果为
+`82 passed, 1 skipped`；前端架构门禁通过，Vitest 为 `11 passed`，生产构建通过。仓库根
+直接执行 `pytest backend/tests` 不属于受支持入口，因为 Python 模块根目录是 `backend/`；
+CI 与本地验收均应先进入 `backend/`。
